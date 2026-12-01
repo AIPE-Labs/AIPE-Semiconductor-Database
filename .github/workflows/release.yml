@@ -1,0 +1,56 @@
+name: Release
+# After "V3 checks" succeeds on a push to main: if the version in pyproject.toml has no
+# tag yet and CHANGELOG.md has a section for it, tag that commit and publish a GitHub
+# Release with the changelog section as notes. Otherwise do nothing.
+#
+# It publishes nothing else: no package index, no dataset. A release created with the
+# workflow token starts no other workflow, and the Pages deployment is manual-only, so a
+# release never deploys the Data Explorer.
+on:
+  workflow_run:
+    workflows: ['V3 checks']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: >
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Decide
+        id: decide
+        run: |
+          version="$(python scripts/release_notes.py)"
+          tag="v${version}"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" > /dev/null; then
+            echo "Tag ${tag} exists; nothing to do."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          elif ! python scripts/release_notes.py "$RUNNER_TEMP/notes.md" > /dev/null; then
+            echo "CHANGELOG.md has no section for ${version}; nothing to do."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Tag and publish
+        if: steps.decide.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.decide.outputs.tag }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: >
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$SHA"
+          --title "AIPE Semiconductor Database ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"

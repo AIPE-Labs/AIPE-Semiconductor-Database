@@ -34,6 +34,9 @@
   without an implementation or a caller). Git history keeps them.
 - Capability ids added to `aipe.yaml`: `semiconductor-switch-loss-evaluation`,
   `semiconductor-position-screening`. The DAB ids are unchanged.
+- Release workflow (`.github/workflows/release.yml`, `scripts/release_notes.py`): after CI succeeds on `main`,
+  if `v<version>` has no tag and this file has a section for the version, the tag and a GitHub Release with
+  that section as notes are created. It publishes nothing else and does not deploy the Data Explorer.
 - New dependency: `aipe-core` 0.2.0 (installed from its git tag).
 
 ## 3.2.0 — Graduation: licence, agent and people entry points, contribution window (2026-11-28)
