@@ -16,6 +16,8 @@
     "semiconductor-query",
     "semiconductor-core-candidate-export",
     "semiconductor-loss-evaluation",
+    "semiconductor-switch-loss-evaluation",
+    "semiconductor-position-screening",
     "semiconductor-dab-screening",
     "semiconductor-measurement-requests",
     "candidate-device-import",
@@ -37,6 +39,10 @@
       "description": "AIPE DAB waveform summary (aipe-dab-waveform-summary/0.1) or sampled switch waveforms (HDF5) providing actual switch stress."
     },
     {
+      "name": "component-stress",
+      "description": "AIPE-Core 0.2.0 Component Stress document or Component Stress Set: the electrical stress of the switch positions of any topology."
+    },
+    {
       "name": "datasheet-transcription",
       "description": "Structured as-printed datasheet transcription (aipe-datasheet-transcription/0.1, YAML/JSON) for reviewable candidate records."
     }
@@ -50,6 +56,14 @@
       "name": "core-candidate",
       "description": "Candidate identity and source evidence for Engineering State 0.1.0.",
       "schema": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Core/v0.1.0/schemas/semiconductor.schema.json"
+    },
+    {
+      "name": "switch-loss-evaluation",
+      "description": "Loss of every switch position of a Component Stress document (aipe-switch-loss-evaluation/0.1): conduction, switching, loss over time, devices in parallel; worst case and weighted mean over a set; coverage list of unavailable quantities."
+    },
+    {
+      "name": "position-screening-report",
+      "description": "Evidence-tiered device ranking per switch class with the smallest qualifying number of devices in parallel (aipe-position-screening/0.1)."
     },
     {
       "name": "dab-loss-evaluation",
@@ -90,6 +104,8 @@
         "core-candidate-export",
         "dab-loss-evaluation",
         "dab-device-screening",
+        "semiconductor-switch-loss-evaluation",
+        "semiconductor-position-screening",
         "measurement-request-generation",
         "candidate-device-import",
         "semiconductor-mcp-server",
@@ -110,7 +126,8 @@
       "url": "https://www.python.org/",
       "limitations": [
         "Physical models require separate validation.",
-        "Loss evaluation uses manufacturer model/datasheet data; no measured evidence backs it."
+        "Loss evaluation uses manufacturer model/datasheet data; no measured evidence backs it.",
+      "Reverse-recovery energy is not evaluated: the records carry none."
       ]
     },
     {
@@ -254,6 +271,9 @@
       "tests/unit/test_measurement_requests.py",
       "tests/integration/test_dab_cli.py",
       "tests/integration/test_dab_examples.py",
+      "tests/integration/test_switch_loss.py",
+      "tests/integration/test_position_screening.py",
+      "tests/unit/test_layers.py",
       "tests/integration/test_agent_entry_point.py",
       "tests/integration/test_build_site.py",
       "tests/integration/test_contribution.py",
@@ -269,6 +289,9 @@
   },
   "documentation": [
     "README.md",
+    "docs/layers.md",
+    "docs/loss-evaluation.md",
+    "docs/inverter-100kw-evaluation.md",
     "docs/dab-loss-screening.md",
     "docs/core-integration.md",
     "docs/architecture.md",

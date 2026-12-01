@@ -29,8 +29,8 @@ Recipes identify algorithm version, parameters and integration-window rules.
 
 Supported metric names: Eon, Eoff, Err, Qrr, td_on, td_off, tr, tf, dv_dt, di_dt,
 Vds_peak, Id_peak and ringing_frequency. Scalars carry units, uncertainty, statistic,
-condition, source and dependencies. WaveformProcessor is an interface; no deskew,
-filtering or energy-integration algorithm is supplied yet.
+condition, source and dependencies. No deskew, filtering or energy-integration
+algorithm is supplied: contributors compute the metrics and describe the recipe.
 
 ```python
 from pathlib import Path

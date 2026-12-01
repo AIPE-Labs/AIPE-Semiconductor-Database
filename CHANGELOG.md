@@ -23,6 +23,17 @@
   thin layer over the same checks; its output is byte-identical on one interpreter.
 - `docs/inverter-100kw-evaluation.md` (generated): the evaluation and screening on AIPE-Core's 100 kW inverter
   fixture, the loss over the fundamental period, and nine places where the data cannot support the evaluation.
+- The two layers are documented and checked: `docs/layers.md`, `tests/unit/test_layers.py` (data-layer
+  modules do not import evaluation modules; evaluation code reads only the data layer's public interface and
+  never branches on a topology). `GUARD_TEMPERATURE_K` moved to `schema/constants.py`.
+- New documentation: `AGENTS.md`, `docs/loss-evaluation.md`; README rewritten for the repository as it is.
+  `tests/unit/test_docs_links.py` checks every relative Markdown link.
+- Removed, because nothing used them: the session reports `docs/phase2-report.md`, `docs/refactor-report.md`,
+  `docs/audit.md`, `docs/deletions.md`; `images/logo.png`; the placeholder modules `services/comparison`,
+  `services/fitting`, `importers/spice`, `importers/measurement` and `measurement/processing.py` (interfaces
+  without an implementation or a caller). Git history keeps them.
+- Capability ids added to `aipe.yaml`: `semiconductor-switch-loss-evaluation`,
+  `semiconductor-position-screening`. The DAB ids are unchanged.
 - New dependency: `aipe-core` 0.2.0 (installed from its git tag).
 
 ## 3.2.0 — Graduation: licence, agent and people entry points, contribution window (2026-11-28)
