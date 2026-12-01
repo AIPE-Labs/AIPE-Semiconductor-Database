@@ -363,3 +363,50 @@ def test_cli_accepts_a_stress_document_and_a_set(tmp_path):
     assert group["input_kind"] == "component-stress-set"
     assert group["result"]["worst_member"] == "member.rated"
     assert group["result"]["members"][0]["loss"]["classes"][1]["result"]["n_parallel"] == 2
+
+
+# -- hand-over to a thermal model -------------------------------------------------------------
+
+
+def test_thermal_handover_is_per_device_over_temperature(repo, inverter):
+    from aipe_devices.services.loss.document import thermal_handover
+
+    device = repo.get("wolfspeed_cbb021m12fm3")
+    temperatures = (298.15, 398.15, 448.15)
+    handover = thermal_handover(
+        inverter, Realisation(device, 3), temperatures, windows=12, gate_resistance_on=2.5
+    )
+    assert handover["schema"] == "aipe-device-loss-handover/0.1"
+    (entry,) = handover["classes"]
+    assert (
+        entry["n_parallel"] == 3 and len(entry["positions"]) == 6 and entry["groups"] == ["bridge"]
+    )
+    profile = entry["loss"]["profile_at_tj"]
+    assert profile["period_s"] == 0.02
+    assert [row["tj_C"] for row in profile["rows"]] == pytest.approx([25.0, 125.0, 175.0])
+    assert all(len(row["power_W"]) == 12 for row in profile["rows"])
+    # Per device: a third of the position loss evaluated directly.
+    position = SwitchLossEvaluator(
+        inverter.switch_classes["class.bridge-switch"], n_parallel=3
+    ).evaluate_detailed(
+        device=device, operating_point=point(gate_resistance_on=2.5), profile_windows=12
+    )
+    mean = sum(profile["rows"][1]["power_W"]) / 12
+    assert mean == pytest.approx(position.total_loss / 3, rel=1e-9)
+    assert "reverse_recovery_not_included" in entry["flags"]
+    means = [sum(row["power_W"]) for row in profile["rows"]]
+    assert means == sorted(means)  # hotter junction, higher loss
+    table = thermal_handover(inverter, Realisation(device, 3), temperatures)
+    rows = table["classes"][0]["loss"]["power_W_at_tj"]
+    assert rows[1]["power_W"] == pytest.approx(mean, rel=1e-9)
+
+
+def test_thermal_handover_skips_temperatures_outside_the_tables(repo, inverter):
+    from aipe_devices.services.loss.document import thermal_handover
+
+    device = repo.get("wolfspeed_cbb021m12fm3")
+    handover = thermal_handover(inverter, Realisation(device, 3), (398.15, 600.0))
+    entry = handover["classes"][0]
+    assert [row["tj_C"] for row in entry["loss"]["power_W_at_tj"]] == pytest.approx([125.0])
+    assert entry["skipped"][0]["tj_C"] == pytest.approx(326.85)
+    assert "outside the source envelope" in entry["skipped"][0]["reason"]
