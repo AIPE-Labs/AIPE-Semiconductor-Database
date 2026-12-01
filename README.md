@@ -100,7 +100,8 @@ validated, reviewed). See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 - [Limitations and roadmap](docs/limitations.md)
 - [Architecture and invariants](docs/architecture.md) · [Core integration](docs/core-integration.md) ·
   [Conventions compared with Core and the magnetics schema](docs/conventions-comparison.md)
-- [DAB loss evaluation and screening](docs/dab-loss-screening.md) ·
+- [100 kW inverter: evaluation and data limits](docs/inverter-100kw-evaluation.md) ·
+  [DAB loss evaluation and screening](docs/dab-loss-screening.md) ·
   [Phase-2 library import and Explorer](docs/phase2.md) ·
   [Measurement partner interface](docs/measurement.md) · [Migration](docs/migration.md)
 - [JSON Schemas](docs/schemas/) · [Candidate records](data/candidates/README.md) · [Audit](docs/audit.md) ·
