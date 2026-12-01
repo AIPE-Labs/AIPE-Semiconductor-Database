@@ -22,7 +22,8 @@ def write(path, text):
     path.write_text(text + "\n", encoding="utf-8")
 
 
-def main():
+def main(output=None):
+    output = OUTPUT if output is None else Path(output)
     summary = json.loads(SUMMARY.read_text(encoding="utf-8"))
     repo = JsonDeviceRepository(ROOT / "data/canonical")
     thermal = ThermalEvaluator()
@@ -77,7 +78,7 @@ def main():
             },
         }
         write(
-            OUTPUT / f"dab_losses_{device.identity.part_number}_{switch}.json",
+            output / f"dab_losses_{device.identity.part_number}_{switch}.json",
             json.dumps(payload, indent=2),
         )
         headroom = (
@@ -85,7 +86,7 @@ def main():
         )
         request = generate_dab_measurement_requests(device, result, thermal_headroom=headroom)
         write(
-            OUTPUT / f"measurement_request_{device.identity.part_number}_{switch}.json",
+            output / f"measurement_request_{device.identity.part_number}_{switch}.json",
             request.model_dump_json(indent=2, by_alias=True),
         )
     pool = build_pool(load_candidates(ROOT / "data/candidates/records"), repo)
@@ -93,7 +94,7 @@ def main():
         rth_case_to_sink=RTH_CS, rth_sink_to_ambient=RTH_SA, ambient_temperature=AMBIENT
     )
     report = DABScreening(summary, settings).screen(pool)
-    write(OUTPUT / "dab_screening.json", report.model_dump_json(indent=2, by_alias=True))
+    write(output / "dab_screening.json", report.model_dump_json(indent=2, by_alias=True))
     print(f"Wrote DAB examples to {OUTPUT}")
 
 

@@ -12,7 +12,12 @@ license = "MIT"
 license-files = ["LICENSE", "LICENSING.md"]
 authors = [{ name = "Fulong Li" }, { name = "AIPE Semiconductor Database contributors" }]
 requires-python = ">=3.10"
-dependencies = ["pydantic>=2.10,<3"]
+# aipe-core carries the Component Stress contract read by the evaluation layer
+# (services/loss, services/selection). The data layer needs pydantic only.
+dependencies = [
+    "pydantic>=2.10,<3",
+    "aipe-core[validation] @ git+https://github.com/AIPE-Labs/AIPE-Core@v0.2.0",
+]
 
 [project.optional-dependencies]
 matlab = ["scipy>=1.11"]
