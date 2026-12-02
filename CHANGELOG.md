@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 3.3.0 — Topology-free loss evaluation and screening on AIPE-Core 0.2.0 (2026-12-02)
+
+No change to the domain schema (3.0.0) or to any data file. The DAB commands and their outputs are unchanged.
 
 - Topology-free loss evaluation. `services/loss/switch.py` (`SwitchLossEvaluator`) evaluates one switch position
   from an AIPE-Core 0.2.0 Component Stress record (`aipe_core.SwitchStress`) without reading the topology: exact
