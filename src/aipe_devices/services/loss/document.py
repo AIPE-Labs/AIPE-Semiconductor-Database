@@ -210,3 +210,98 @@ def evaluate_set(
         complete=all(d.complete for d in losses.values()),
         notes=tuple(notes),
     )
+
+
+HANDOVER_SCHEMA = "aipe-device-loss-handover/0.1"
+
+
+def thermal_handover(
+    document,
+    realisation: Realisation | dict[str, Realisation],
+    junction_temperatures: tuple[float, ...],
+    *,
+    windows: int = 0,
+    gate_resistance_on: float | None = None,
+    gate_resistance_off: float | None = None,
+    policy: EnvelopePolicy | None = None,
+    reverse_conduction: ReversePolicy = "gate_aware",
+) -> dict:
+    """Loss per DEVICE over junction temperature, in the form a thermal model reads.
+
+    For every switch class the loss of one device (the position loss divided by the
+    number in parallel) is evaluated at each of ``junction_temperatures`` (K). With
+    ``windows`` > 0 the result is the loss in that many equal parts of the repetition
+    period (``profile_at_tj``), otherwise the mean loss (``power_W_at_tj``). The ``loss``
+    object uses the keys of AIPE-Thermal-Design 0.3.0: ``tj_C`` in degrees Celsius,
+    ``power_W`` in watts, ``period_s`` in seconds. A temperature outside a table's range
+    is left out and named in ``skipped``; nothing is extrapolated unless the policy allows.
+    """
+    from .switch import operating_point
+
+    if not junction_temperatures:
+        raise ValueError("At least one junction temperature is required")
+    entries = []
+    for class_id, chosen in _realisations(document, realisation).items():
+        stress = document.switch_classes[class_id]
+        slots = document.members(class_id)
+        evaluator = SwitchLossEvaluator(
+            stress,
+            n_parallel=chosen.n_parallel,
+            policy=policy,
+            reverse_conduction=reverse_conduction,
+        )
+        rows, skipped, flags, gaps = [], [], [], []
+        for tj in sorted(junction_temperatures):
+            try:
+                result = evaluator.evaluate_detailed(
+                    device=chosen.device,
+                    operating_point=operating_point(
+                        junction_temperature=tj,
+                        gate_resistance_on=gate_resistance_on,
+                        gate_resistance_off=gate_resistance_off,
+                    ),
+                    profile_windows=windows,
+                )
+            except ValueError as exc:
+                skipped.append({"tj_C": tj - 273.15, "reason": str(exc)})
+                continue
+            if result.total_loss is None:
+                skipped.append({"tj_C": tj - 273.15, "reason": "a loss term has no evidence"})
+                continue
+            flags.extend(result.components[-1].flags)
+            gaps.extend(
+                f"{c.quantity} ({c.status})" for c in result.coverage if c.status != "exact"
+            )
+            power = (
+                [w.total / chosen.n_parallel for w in result.profile]
+                if windows
+                else result.total_loss / chosen.n_parallel
+            )
+            rows.append({"tj_C": tj - 273.15, "power_W": power})
+        if not rows:
+            loss = None
+        elif windows:
+            loss = {"profile_at_tj": {"period_s": stress.period, "rows": rows}}
+        else:
+            loss = {"power_W_at_tj": rows}
+        entries.append(
+            {
+                "symmetry_class": class_id,
+                "positions": [slot.id for slot in slots],
+                "groups": list(dict.fromkeys(slot.group for slot in slots if slot.group)),
+                "device_id": chosen.device.device_id,
+                "n_parallel": chosen.n_parallel,
+                "basis": "one device; a position holds n_parallel devices sharing its current equally",
+                "loss": loss,
+                "skipped": skipped,
+                "flags": list(dict.fromkeys(flags)),
+                "coverage_gaps": list(dict.fromkeys(gaps)),
+            }
+        )
+    return {
+        "schema": HANDOVER_SCHEMA,
+        "stress_id": document.id,
+        "elements": "one loss per device; switch and diode are not separated (the records give "
+        "one junction-to-case network and do not say which die carries reverse current)",
+        "classes": entries,
+    }
