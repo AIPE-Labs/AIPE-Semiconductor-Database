@@ -7,6 +7,7 @@ from aipe_devices.storage.artifact_store import atomic_write
 
 DAB_COMMANDS = (
     "switch-losses",
+    "switch-screen",
     "dab-losses",
     "dab-screen",
     "measurement-requests",
@@ -72,6 +73,32 @@ def register_dab_commands(commands):
     switch.add_argument("--profile", type=int, default=0, help="Loss-over-time windows per period")
     switch.add_argument("--repository", type=Path, default=Path("data/canonical"))
     switch.add_argument("--output", type=Path)
+    position = commands.add_parser(
+        "switch-screen",
+        help="Screen devices for every switch class of a Component Stress file or set; the "
+        "number in parallel is searched",
+    )
+    position.add_argument("--stress", type=Path, required=True)
+    position.add_argument("--candidates", type=Path, default=Path("data/candidates/records"))
+    position.add_argument("--repository", type=Path, default=Path("data/canonical"))
+    position.add_argument("--include-canonical", nargs="*", default=[], help="Extra canonical IDs")
+    position.add_argument(
+        "--parallel", type=int, nargs="+", default=[1, 2, 3, 4, 6, 8], help="Counts to try"
+    )
+    position.add_argument("--tj", type=float, default=398.15, help="Evaluation Tj, K")
+    position.add_argument("--rg-on", type=float, default=2.0, help="Ohm")
+    position.add_argument("--rg-off", type=float, default=2.0, help="Ohm")
+    position.add_argument("--derating", type=float, default=0.70)
+    position.add_argument("--tj-limit", type=float, default=398.15, help="Design Tj limit, K")
+    position.add_argument(
+        "--rth-cs", type=float, required=True, help="Case to sink per device, K/W"
+    )
+    position.add_argument(
+        "--rth-sa", type=float, required=True, help="Sink to ambient per position, K/W"
+    )
+    position.add_argument("--ambient", type=float, default=313.15, help="K")
+    position.add_argument("--allow-extrapolation", action="store_true")
+    position.add_argument("--output", type=Path)
     screen = commands.add_parser("dab-screen", help="Rank candidate devices per DAB bridge")
     screen.add_argument("--summary", type=Path, required=True)
     screen.add_argument(
@@ -268,9 +295,42 @@ def _switch_losses(args):
     return {"schema": SCHEMA, "input_kind": kind, "result": result.model_dump(mode="json")}
 
 
+def _switch_screen(args):
+    import aipe_core
+
+    from aipe_devices.importers.datasheet import load_candidates
+    from aipe_devices.repository.json_repository import JsonDeviceRepository
+    from aipe_devices.services.selection import PositionScreening, ScreeningSettings, build_pool
+
+    repository = JsonDeviceRepository(args.repository)
+    pool = build_pool(load_candidates(args.candidates), repository, args.include_canonical)
+    settings = ScreeningSettings(
+        junction_temperature=args.tj,
+        gate_resistance_on=args.rg_on,
+        gate_resistance_off=args.rg_off,
+        derating_limit=args.derating,
+        rth_case_to_sink=args.rth_cs,
+        rth_sink_to_ambient=args.rth_sa,
+        ambient_temperature=args.ambient,
+        design_tj_limit=args.tj_limit,
+        allow_extrapolation=args.allow_extrapolation,
+    )
+    screening = PositionScreening(settings, args.parallel)
+    kind = aipe_core.document_kind(aipe_core.load(args.stress))
+    if kind == "component-stress-set":
+        report = screening.screen_set(aipe_core.load_stress_set(args.stress), pool)
+    elif kind == "component-stress":
+        report = screening.screen_document(aipe_core.load_component_stress(args.stress), pool)
+    else:
+        raise SystemExit(f"{args.stress} is a {kind} document, not a Component Stress")
+    return report.model_dump_json(indent=2, by_alias=True)
+
+
 def handle_dab_command(args):
     if args.command == "switch-losses":
         _emit(_switch_losses(args), args.output)
+    elif args.command == "switch-screen":
+        _emit(_switch_screen(args), args.output)
     elif args.command == "dab-losses":
         device, result, stress = _evaluate(args)
         payload = {
