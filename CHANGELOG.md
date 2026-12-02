@@ -14,6 +14,16 @@
   are unchanged: tests reproduce the committed `examples/dab` files and the screening recorded by AIPE-Workflows
   for the 10 kW DAB to a relative tolerance of 1e-12 (the last digit depends on the Python version, because
   Python 3.12 changed the accuracy of `sum()`).
+- Topology-free screening. `services/selection/position.py`: the checks (voltage derating, current rating,
+  loss, junction temperature, confidence tier) read a `Requirement` of one switch position instead of a DAB
+  bridge, and `PositionScreening` screens every switch class of a Component Stress document or set. The number
+  of devices in parallel is a search variable: for each device the smallest count that passes every gate is
+  reported, with the reason each smaller count failed. A set is screened on the member with the highest rms
+  current and scored on the weighted mean. CLI `aipe-devices switch-screen`. `services/selection/dab.py` is a
+  thin layer over the same checks; its output is byte-identical on one interpreter.
+- `scripts/generate_inverter_report.py` writes a report of the evaluation and screening on AIPE-Core's 100 kW
+  inverter fixture. The report itself is not committed while the rights in the manufacturer model data are
+  being clarified.
 - New dependency: `aipe-core` 0.2.0 (installed from its git tag).
 
 ## 3.2.0 — Graduation: licence, agent and people entry points, contribution window (2026-11-28)
