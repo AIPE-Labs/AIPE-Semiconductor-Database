@@ -38,6 +38,13 @@
 - Release workflow (`.github/workflows/release.yml`, `scripts/release_notes.py`): after CI succeeds on `main`,
   if `v<version>` has no tag and this file has a section for the version, the tag and a GitHub Release with
   that section as notes are created. It publishes nothing else and does not deploy the Data Explorer.
+- `thermal_handover` (`services/loss/document.py`, CLI `switch-losses --handover-tj`): the loss per device over
+  junction temperature, as a mean or over the repetition period, in the form AIPE-Thermal-Design 0.3.0 reads.
+- `docs/high-power-coverage.md`: a report on covering the high-power end (rights of manufacturer models and
+  open datasets, what the record format lacks for a module). Nothing was imported.
+- `aipe.yaml`: `compatibility.core` and the `aipe.core` dependency are `0.2.x` (the evaluation layer reads the
+  Core 0.2.0 Component Stress); `compatibility.engineering_state` stays `0.1.x`, because the Core candidate
+  export still writes the 0.1.0 Engineering State entry.
 - New dependency: `aipe-core` 0.2.0 (installed from its git tag).
 
 ## 3.2.0 — Graduation: licence, agent and people entry points, contribution window (2026-11-28)

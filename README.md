@@ -113,7 +113,8 @@ validated, reviewed). See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 - [Limitations and roadmap](docs/limitations.md)
 - [Architecture and invariants](docs/architecture.md) · [Core integration](docs/core-integration.md) ·
   [Conventions compared with Core and the magnetics schema](docs/conventions-comparison.md)
-- [DAB loss evaluation and screening](docs/dab-loss-screening.md) ·
+- [Covering the high-power end: rights and format gaps](docs/high-power-coverage.md) ·
+  [DAB loss evaluation and screening](docs/dab-loss-screening.md) ·
   [Phase-2 library import and Explorer](docs/phase2.md) ·
   [Measurement partner interface](docs/measurement.md) · [Migration](docs/migration.md)
 - [JSON Schemas](docs/schemas/) · [Candidate records](data/candidates/README.md)

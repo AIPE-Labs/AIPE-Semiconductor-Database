@@ -81,6 +81,23 @@ Ranking: tier A before tier B, then by position loss. The count is the smallest 
 qualifies, not an optimum. A set is screened on the member with the highest rms current
 of the class; `weighted_mean_loss` scores each ranked realisation over the weighted members.
 
+## Hand-over to a thermal model
+
+```python
+from aipe_devices.services.loss.document import thermal_handover
+
+handover = thermal_handover(document, Realisation(device, 3), (298.15, 398.15, 448.15), windows=12)
+handover["classes"][0]["loss"]    # {"profile_at_tj": {"period_s": 0.02, "rows": [{"tj_C": 25.0, "power_W": [...]}, ...]}}
+```
+
+The loss is **per device** (the position loss divided by the number in parallel), at each
+junction temperature asked for, as the mean (`power_W_at_tj`) or, with `windows`, over
+the repetition period (`profile_at_tj`). The `loss` object has the keys that
+AIPE-Thermal-Design 0.3.0 reads. Temperatures outside a table are left out and listed
+under `skipped`. Switch and diode are not separated: see
+[high-power-coverage.md](high-power-coverage.md). Command line:
+`aipe-devices switch-losses --stress FILE --device ID --parallel N --tj K --handover-tj K K K [--profile N]`.
+
 ## Command line
 
 ```sh

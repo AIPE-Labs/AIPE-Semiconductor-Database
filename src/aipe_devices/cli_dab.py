@@ -71,6 +71,14 @@ def register_dab_commands(commands):
         "--reverse-policy", choices=["gate_aware", "body_diode", "channel"], default="gate_aware"
     )
     switch.add_argument("--profile", type=int, default=0, help="Loss-over-time windows per period")
+    switch.add_argument(
+        "--handover-tj",
+        type=float,
+        nargs="+",
+        metavar="K",
+        help="Emit the per-device loss hand-over for a thermal model at these junction "
+        "temperatures instead of the evaluation (with --profile: loss over time)",
+    )
     switch.add_argument("--repository", type=Path, default=Path("data/canonical"))
     switch.add_argument("--output", type=Path)
     position = commands.add_parser(
@@ -282,6 +290,20 @@ def _switch_losses(args):
         "policy": EnvelopePolicy(allow_extrapolation=args.allow_extrapolation),
         "reverse_conduction": args.reverse_policy,
     }
+    if args.handover_tj:
+        from aipe_devices.services.loss.document import thermal_handover
+
+        if kind != "component-stress":
+            raise SystemExit("--handover-tj needs a single Component Stress document")
+        return thermal_handover(
+            aipe_core.load_component_stress(args.stress),
+            realisation,
+            tuple(args.handover_tj),
+            windows=args.profile,
+            gate_resistance_on=args.rg_on,
+            gate_resistance_off=args.rg_off,
+            **options,
+        )
     if kind == "component-stress-set":
         stress_set = aipe_core.load_stress_set(args.stress)
         result = evaluate_set(stress_set, realisation, op, **options)
