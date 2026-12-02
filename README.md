@@ -1,31 +1,34 @@
 # AIPE — Semiconductor Database
 
-AIPE Semiconductor Database is the canonical power-semiconductor data infrastructure of **AI for Power
-Engineering**. The Python package `aipe-devices` gives manufacturer models, datasheets, laboratory
-measurements and derived results one versioned semantic vocabulary with explicit units, operating conditions
-and evidence lineage, so that device comparison, converter evaluation and AI-assisted design rest on
-traceable data. Its `aipe.yaml` advertises the capabilities to AIPE-Registry; the domain schema is 3.0.0 and
-a documented mapping relates device identity and evidence to the AIPE-Core Engineering State 0.1.0.
+AIPE Semiconductor Database is the power-semiconductor part of **AI for Power Engineering**. The Python
+package `aipe-devices` does two things, kept apart inside the repository:
 
-## Features
+- a **data layer**: device records with explicit units, operating conditions, source and rights status,
+  served to people (a read-only web page) and to AI agents (a read-only MCP server) from the same files;
+- an **evaluation layer**: loss of a switch position and device screening, computed from those records and
+  from the electrical stress that AIPE-Core's Component Stress contract describes, for any topology.
 
-- Canonical corpus of 163 Wolfspeed SiC devices (119 discrete, 44 module models) rebuilt from the preserved
-  manufacturer XML, which is kept byte-identical under `data/raw/`
-- Pydantic domain models for Si MOSFET, IGBT, SiC and GaN identities, packages, sample/lot distinctions,
-  reliability records and market observations
-- Import adapters (PLECS XML, Excel/CSV/JSON libraries, datasheet transcriptions) with SI normalisation and
-  schema plus engineering validation; exporters to PLECS, MATLAB and JSON
-- Services: coverage analysis, bounded 1-D and N-D interpolation, Cauer/Foster thermal models,
-  dual-active-bridge switch-loss evaluation, evidence-tiered device screening and prioritised measurement
-  requests
-- Measurement-partner interface (`MeasurementRequest` / `MeasurementPackage`) and a renderer-neutral Device
-  Explorer API
-- Append-only repository: manufacturer and measured evidence is never overwritten
+Its `aipe.yaml` advertises the capabilities to AIPE-Registry. The domain schema is 3.0.0.
+
+## What is in it
+
+- 163 device records, all Wolfspeed SiC (119 discrete, 44 module models), rebuilt from the manufacturer's
+  simulation model files, which are kept byte-identical under `data/raw/`. They are model values, not
+  measurements, and their redistribution rights are not established.
+- 19 unreviewed datasheet transcriptions (Infineon, onsemi, ROHM, STMicroelectronics, Microchip, Wolfspeed)
+  under `data/candidates/`; the only records with voltage and current ratings.
+- No laboratory measurement yet. A [contribution window](CONTRIBUTING.md) is open.
+- Loss evaluation of one switch position from a Component Stress record: conduction, switching, the loss
+  over time, any number of devices in parallel; evaluation over a set of operating points (worst case and
+  weighted mean); device screening with the parallel count as a search variable. Every quantity the records
+  cannot support is reported as a gap, never estimated.
+- Importers (PLECS XML, Excel/CSV/JSON libraries, datasheet transcriptions), exporters (PLECS, MATLAB,
+  JSON), coverage analysis, thermal network services and a measurement-package format.
 
 ## Installation
 
-Python 3.10 or newer; Pydantic is the only core runtime dependency. Source datasets stay in the checkout
-and are not bundled into the wheel.
+Python 3.10 or newer. Runtime dependencies: Pydantic, and AIPE-Core 0.2.0 (installed from its git tag) for
+the evaluation layer. Source datasets stay in the checkout and are not bundled into the wheel.
 
 ```sh
 python -m pip install -e '.[dev]'
@@ -44,9 +47,14 @@ print(CoverageAnalyzer().analyze(device))
 print([d.device_id for d in repo.search("C2M0025")])
 ```
 
+Loss of every switch position of a Component Stress file, and a screening that searches the number of
+devices in parallel (any topology; the files below are AIPE-Core's examples):
+
 ```sh
-aipe-devices validate-package examples/measurement_package/manifest.json
-pytest -q
+aipe-devices switch-losses --stress tests/fixtures/core-0.2.0/inverter-100kw/component-stress.json \
+    --device wolfspeed_cab450m12xm3 --tj 398.15 --profile 12
+aipe-devices switch-screen --stress tests/fixtures/core-0.2.0/inverter-100kw/component-stress.json \
+    --rth-cs 0.1 --rth-sa 0.05
 ```
 
 ### For AI agents (Claude Code, Codex, any MCP client)
@@ -69,8 +77,11 @@ claude plugin install aipe-semiconductor-database@aipe-semiconductor-database
 Codex uses `codex plugin marketplace add` and `codex plugin add` with the same names. Tools, result fields and
 setup are described in [docs/agents.md](docs/agents.md).
 
-Export, PLECS import, legacy migration, library import, the Device Explorer and the DAB loss-evaluation
-commands are described in [docs/usage.md](docs/usage.md).
+A read-only web page shows the same records to people:
+<https://aipe-labs.github.io/AIPE-Semiconductor-Database/>.
+
+Export, PLECS import, legacy migration, library import and the DAB commands are described in
+[docs/usage.md](docs/usage.md); the evaluation layer in [docs/loss-evaluation.md](docs/loss-evaluation.md).
 
 ## Contributing data
 
@@ -95,16 +106,17 @@ validated, reviewed). See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 
 ## Documentation
 
+- [The two layers: data and evaluation](docs/layers.md) · [Guidance for agents working here](AGENTS.md)
 - [Agents: MCP server, plugins and skill](docs/agents.md) · [Data Explorer (static site)](site/README.md)
-- [Usage: query, export, import, migration, measurement packages, Device Explorer, DAB losses](docs/usage.md)
+- [Loss evaluation and screening from a Component Stress](docs/loss-evaluation.md)
+- [Usage: query, export, import, migration, measurement packages, Device Explorer, DAB commands](docs/usage.md)
 - [Limitations and roadmap](docs/limitations.md)
 - [Architecture and invariants](docs/architecture.md) · [Core integration](docs/core-integration.md) ·
   [Conventions compared with Core and the magnetics schema](docs/conventions-comparison.md)
 - [DAB loss evaluation and screening](docs/dab-loss-screening.md) ·
   [Phase-2 library import and Explorer](docs/phase2.md) ·
   [Measurement partner interface](docs/measurement.md) · [Migration](docs/migration.md)
-- [JSON Schemas](docs/schemas/) · [Candidate records](data/candidates/README.md) · [Audit](docs/audit.md) ·
-  [Refactor report](docs/refactor-report.md)
+- [JSON Schemas](docs/schemas/) · [Candidate records](data/candidates/README.md)
 - [Contributing data](CONTRIBUTING.md) · [Wanted measurements](docs/wanted-measurements.md) ·
   [Intended dataset layout](docs/dataset-layout.md)
 - [CHANGELOG.md](CHANGELOG.md) · [LICENSING.md](LICENSING.md) · [Capability manifest](aipe.yaml)

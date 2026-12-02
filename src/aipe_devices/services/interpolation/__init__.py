@@ -21,10 +21,8 @@ from aipe_devices.domain.curves import Curve, ScalarRecord
 from aipe_devices.domain.provenance import Dependency, Provenance
 from aipe_devices.domain.quality import Quality
 from aipe_devices.domain.quantities import Quantity
+from aipe_devices.schema.constants import GUARD_TEMPERATURE_K
 from aipe_devices.schema.enums import Freshness, Lifecycle, Origin
-
-GUARD_TEMPERATURE_K = 773.15
-"""Junction-temperature source points at or above 500 degC are model guard rows."""
 
 RECIPE_ND = ("linear-nd", "1.0")
 

@@ -125,9 +125,16 @@ copied into this repository; the caller's original file is left intact. Import p
 hash, timestamp, version, and row/column conversion locators. Large raw scientific artifacts and the original
 Wolfspeed evidence retain their existing storage policy.
 
-See the [Phase-2 guide and examples](phase2.md), [implementation report](phase2-report.md), and
+See the [Phase-2 guide and examples](phase2.md) and
 [generated example outputs](../examples/phase2/). The Explorer is an API/CLI foundation; no production GUI,
 implicit interpolation, or laboratory execution is included.
+
+## Loss evaluation and screening for any topology
+
+Since 3.3.0 the loss evaluation and the screening read an AIPE-Core Component Stress file and no longer
+depend on the topology: `aipe-devices switch-losses` and `aipe-devices switch-screen`, described in
+[loss-evaluation.md](loss-evaluation.md). The DAB commands below remain and give the same results as before;
+they are a thin layer over the same code for the DAB waveform summary.
 
 ## DAB loss evaluation, screening and measurement requests
 
@@ -146,7 +153,7 @@ aipe-devices import-candidates data/candidates/sic-dab-shortlist-2026-10-21.yaml
 ```
 
 `runs/dab-l1-nominal-ic/summary.json` is the summary written by an `aipe-sim dab run` of
-[AIPE-Simulation-Skills](https://github.com/FulongLi/AIPE-Simulation-Skills); the outputs generated from the
+[AIPE-Simulation-Skills](https://github.com/AIPE-Labs/AIPE-Simulation-Skills); the outputs generated from the
 nominal run are checked in under [`examples/dab/`](../examples/dab/).
 
 For the nominal 10 kW run (800 V -> 400 V, 100 kHz) the primary C3M0075120K position evaluates to 10.4 W

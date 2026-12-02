@@ -22,5 +22,5 @@
 Future iterations should resolve source-axis ambiguities, add reviewed operating envelopes and
 multidimensional evaluations, validate exports in PLECS, implement DPT processing and artifact backends, and
 add measured/rating/capacitance datasets. See [architecture](architecture.md),
-[DAB guide](dab-loss-screening.md), [audit](audit.md), [deliverables](refactor-report.md),
+[loss evaluation](loss-evaluation.md), [DAB guide](dab-loss-screening.md),
 [breaking changes](../CHANGELOG.md) and [licensing notes](../LICENSING.md).

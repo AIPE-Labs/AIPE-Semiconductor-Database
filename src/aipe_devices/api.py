@@ -21,7 +21,7 @@ from aipe_devices.contribution import (
 )
 from aipe_devices.domain.device import CHARACTERISTICS
 from aipe_devices.normalizers.units import normalize
-from aipe_devices.services.interpolation import GUARD_TEMPERATURE_K
+from aipe_devices.schema.constants import GUARD_TEMPERATURE_K
 
 DATA_ENV = "AIPE_DEVICES_DATA"
 MAX_ROWS = 5000
