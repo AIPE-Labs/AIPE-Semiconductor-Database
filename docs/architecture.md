@@ -122,11 +122,13 @@ aging, failure-rate and mission-profile metrics. MarketObservation is an indepen
 time series with quantity/currency/stock/lead-time/source; prices are not device constants.
 
 Coverage, invalidation, bounded 1D and N-D interpolation with an explicit envelope
-policy, coverage comparison, Cauer/Foster thermal responses, an electro-thermal fixed
-point, a DAB switch-position `LossEvaluator`, a datasheet transcription importer for
-unreviewed candidates, evidence-tiered DAB screening and prioritised measurement requests
-are implemented (see `docs/dab-loss-screening.md`). ModelFitter, WaveformProcessor,
-MarketRepository and SPICE importers are contracts. No production solver, filtering,
+policy, Cauer/Foster thermal responses, an electro-thermal fixed point, a
+topology-free switch-position `LossEvaluator` with a DAB layer over it, a datasheet
+transcription importer for unreviewed candidates, evidence-tiered screening and
+prioritised measurement requests are implemented (see `docs/loss-evaluation.md` and
+`docs/dab-loss-screening.md`). The package is organised in two layers, described in
+`docs/layers.md`. No model fitter, waveform processor, market repository or SPICE
+importer exists. No production solver, filtering,
 lifetime prediction or full module transient model is implied. Candidate records live in
 `data/candidates/` with `candidate_` IDs and never in the canonical corpus.
 
