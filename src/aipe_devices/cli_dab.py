@@ -5,7 +5,13 @@ from pathlib import Path
 
 from aipe_devices.storage.artifact_store import atomic_write
 
-DAB_COMMANDS = ("dab-losses", "dab-screen", "measurement-requests", "import-candidates")
+DAB_COMMANDS = (
+    "switch-losses",
+    "dab-losses",
+    "dab-screen",
+    "measurement-requests",
+    "import-candidates",
+)
 
 
 def _operating_arguments(parser, *, require_point: bool):
@@ -41,6 +47,31 @@ def register_dab_commands(commands):
     _thermal_arguments(losses, required=False)
     losses.add_argument("--output", type=Path)
 
+    switch = commands.add_parser(
+        "switch-losses",
+        help="Loss of every switch position of an AIPE-Core Component Stress file or set "
+        "(any topology)",
+    )
+    switch.add_argument("--stress", type=Path, required=True, help="Component Stress (set) JSON")
+    switch.add_argument("--device", help="Canonical device ID used for every switch class")
+    switch.add_argument("--parallel", type=int, default=1, help="Devices in parallel per position")
+    switch.add_argument(
+        "--assign",
+        action="append",
+        default=[],
+        metavar="CLASS=DEVICE[:N]",
+        help="Device and parallel count of one symmetry class; repeatable",
+    )
+    switch.add_argument("--tj", type=float, required=True, help="Junction temperature, K")
+    switch.add_argument("--rg-on", type=float, default=None, help="Ohm")
+    switch.add_argument("--rg-off", type=float, default=None, help="Ohm")
+    switch.add_argument("--allow-extrapolation", action="store_true")
+    switch.add_argument(
+        "--reverse-policy", choices=["gate_aware", "body_diode", "channel"], default="gate_aware"
+    )
+    switch.add_argument("--profile", type=int, default=0, help="Loss-over-time windows per period")
+    switch.add_argument("--repository", type=Path, default=Path("data/canonical"))
+    switch.add_argument("--output", type=Path)
     screen = commands.add_parser("dab-screen", help="Rank candidate devices per DAB bridge")
     screen.add_argument("--summary", type=Path, required=True)
     screen.add_argument(
@@ -189,8 +220,58 @@ def _thermal_block(device, result, args, stress):
     }
 
 
+def _switch_losses(args):
+    import aipe_core
+
+    from aipe_devices.repository.json_repository import JsonDeviceRepository
+    from aipe_devices.services.interpolation import EnvelopePolicy
+    from aipe_devices.services.loss.document import (
+        SCHEMA,
+        Realisation,
+        evaluate_document,
+        evaluate_set,
+    )
+    from aipe_devices.services.loss.switch import operating_point
+
+    repository = JsonDeviceRepository(args.repository)
+    raw = aipe_core.load(args.stress)
+    kind = aipe_core.document_kind(raw)
+    if args.assign:
+        realisation = {}
+        for item in args.assign:
+            class_id, _, spec = item.partition("=")
+            device_id, _, count = spec.partition(":")
+            realisation[class_id] = Realisation(repository.get(device_id), int(count or 1))
+    elif args.device:
+        realisation = Realisation(repository.get(args.device), args.parallel)
+    else:
+        raise SystemExit("switch-losses needs --device or --assign")
+    op = operating_point(
+        junction_temperature=args.tj,
+        gate_resistance_on=args.rg_on,
+        gate_resistance_off=args.rg_off,
+    )
+    options = {
+        "policy": EnvelopePolicy(allow_extrapolation=args.allow_extrapolation),
+        "reverse_conduction": args.reverse_policy,
+    }
+    if kind == "component-stress-set":
+        stress_set = aipe_core.load_stress_set(args.stress)
+        result = evaluate_set(stress_set, realisation, op, **options)
+    elif kind == "component-stress":
+        document = aipe_core.load_component_stress(args.stress)
+        result = evaluate_document(
+            document, realisation, op, profile_windows=args.profile, **options
+        )
+    else:
+        raise SystemExit(f"{args.stress} is a {kind} document, not a Component Stress")
+    return {"schema": SCHEMA, "input_kind": kind, "result": result.model_dump(mode="json")}
+
+
 def handle_dab_command(args):
-    if args.command == "dab-losses":
+    if args.command == "switch-losses":
+        _emit(_switch_losses(args), args.output)
+    elif args.command == "dab-losses":
         device, result, stress = _evaluate(args)
         payload = {
             "schema": "aipe-dab-loss-evaluation/0.1",

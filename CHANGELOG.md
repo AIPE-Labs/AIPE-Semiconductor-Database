@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+- Topology-free loss evaluation. `services/loss/switch.py` (`SwitchLossEvaluator`) evaluates one switch position
+  from an AIPE-Core 0.2.0 Component Stress record (`aipe_core.SwitchStress`) without reading the topology: exact
+  conduction integral over the piecewise-linear current (channel and gate-off diode conduction told apart by the
+  gate flag), switching energy per event at the event's own voltage, and the loss over time
+  (`profile_windows`) that a thermal model needs for junction-temperature ripple. `n_parallel` devices share the
+  position current. Reverse-recovery events are reported as a coverage gap: the records carry no Err or Qrr.
+- `services/loss/document.py`: `evaluate_document` (every switch class of a document, times its positions) and
+  `evaluate_set` (worst case and weighted mean over an AIPE-Core `StressSet`). CLI `aipe-devices switch-losses`.
+- `services/loss/dab.py` is now a thin layer over the same evaluator for the DAB waveform summary. Its results
+  are unchanged: tests reproduce the committed `examples/dab` files and the screening recorded by AIPE-Workflows
+  for the 10 kW DAB to a relative tolerance of 1e-12 (the last digit depends on the Python version, because
+  Python 3.12 changed the accuracy of `sum()`).
+- New dependency: `aipe-core` 0.2.0 (installed from its git tag).
+
 ## 3.2.0 — Graduation: licence, agent and people entry points, contribution window (2026-11-28)
 
 No change to the domain schema (3.0.0) or to any data file. Nothing in the existing Python API is removed.

@@ -9,7 +9,9 @@ from aipe_devices.domain.device import PowerSemiconductorDevice
 class LossEvaluator(Protocol):
     """Loss contract; converter topology and switching policy must be explicit.
 
-    ``aipe_devices.services.loss.dab.DABLossEvaluator`` implements it for a DAB switch position.
+    ``aipe_devices.services.loss.switch.SwitchLossEvaluator`` implements it for a switch
+    position of any topology from an AIPE-Core Component Stress;
+    ``aipe_devices.services.loss.dab.DABLossEvaluator`` is its layer for a DAB waveform summary.
     """
 
     def evaluate(
