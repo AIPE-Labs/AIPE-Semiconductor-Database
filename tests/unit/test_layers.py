@@ -23,7 +23,7 @@ PUBLIC = (
     "storage.artifact_store",
     "api",
 )
-BOTH = {"cli"}  # the command-line dispatcher
+BOTH = {"cli", "selftest"}  # the command-line dispatcher and the installation self-test
 
 
 def inside(module, prefixes):

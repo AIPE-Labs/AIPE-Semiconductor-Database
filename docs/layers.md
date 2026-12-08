@@ -19,7 +19,9 @@ loss or chooses a device.
 | `visualization/`, `explorer.py` | Chart specifications of stored curves |
 
 Data: `data/raw/` (original files), `data/canonical/` (the corpus), `data/candidates/`
-(datasheet transcriptions), `data/contributed/` (community data).
+(datasheet transcriptions), `data/contributed/` (community data), `data/rights.json` (the
+repository owner's determinations about third-party data). A built wheel carries the
+canonical and candidate records and the rights register as `aipe_devices/_bundled`.
 
 ## Evaluation layer: loss and screening
 
@@ -50,7 +52,9 @@ It reads records; it never writes them.
    `ComponentStress`, `StressSet`). Evaluation code does not read the topology label of
    a stress document. The two `dab.py` modules exist only to read the older DAB
    summary; they contain no loss physics and no screening rule of their own.
-4. `cli.py` is the one module that knows both layers: it dispatches the commands.
+4. `cli.py` and `selftest.py` are the two modules that know both layers: the first
+   dispatches the commands, the second checks an installation (records present, one loss
+   point reproduced).
 
 Why it matters: the data layer can be served, published and reviewed without the
 evaluation code being correct, and the evaluation code can be replaced or moved without

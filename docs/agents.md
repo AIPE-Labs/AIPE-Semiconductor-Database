@@ -5,17 +5,17 @@ Agents read the database through a local, read-only MCP server. It serves the sa
 
 ## Setup
 
-The Python package contains code only. The data stay in the repository because the manufacturer data's
-redistribution rights are not established ([LICENSING.md](../LICENSING.md)), so the server reads a clone:
+A release of the package carries the device records (the canonical records, the datasheet candidates and the
+rights register; not the original manufacturer files), so one line is enough:
 
 ```sh
-git clone https://github.com/AIPE-Labs/AIPE-Semiconductor-Database.git
-cd AIPE-Semiconductor-Database
-python -m pip install -e '.[mcp]'
+python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.0"
+aipe-devices self-test            # records present, a known device found, one loss point reproduced
 aipe-devices-mcp --self-test      # lists the tools and exits
 ```
 
-With another install layout, set `AIPE_DEVICES_DATA` to the clone's `data/` directory.
+In a clone, `python -m pip install -e '.[mcp]'` reads the clone's `data/` directory. `AIPE_DEVICES_DATA` set to a
+`data/` directory overrides both.
 
 | Host | Commands |
 | --- | --- |
@@ -54,7 +54,7 @@ Bare numbers, unknown axes and misspelled tool arguments are refused.
 | `review_status` | `unreviewed` until a person has checked the record |
 | `quality_flags` | For example `manufacturer_model_not_measurement`, `candidate_not_canonical`, `absent:...` |
 | `sources[]` | Name, kind, URL or archived file with SHA-256 |
-| `sources[].rights` | `status` (`not_established` or `stated_by_owner`), owner, licence, redistribution and commercial-use permission |
+| `sources[].rights` | `status` (`not_established`, `stated_by_owner`, `redistribution_permitted_by_repository_owner` or, for contributed data, `open_licence`), owner, licence, redistribution and commercial-use permission; a `determination` block (who, when, basis) where the status rests on the repository owner's determination in `data/rights.json` |
 | `uncertainty`, `statistic` | Present where the source gives them; otherwise `null` / `unspecified` |
 
 Model tables from simulation files contain guard points outside the operating range. `get_values` leaves out

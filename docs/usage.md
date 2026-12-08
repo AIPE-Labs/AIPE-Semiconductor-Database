@@ -15,8 +15,10 @@ ruff check src tests scripts
 ruff format --check src tests scripts
 ```
 
-For runtime only, use `pip install -e .`. Source datasets stay in the checkout and are not bundled into the
-Python wheel.
+For runtime only, use `pip install -e .`. A built wheel bundles the canonical records, the candidate records and
+the rights register (`setup.py`); the original manufacturer files stay in the checkout. Reading commands look
+for records in `$AIPE_DEVICES_DATA`, then in the installed package, then in the checkout
+(`aipe-devices self-test` reports which).
 
 ## Query and export
 

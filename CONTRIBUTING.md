@@ -89,7 +89,7 @@ no laboratory measurement at all yet, so any measurement of a listed device is n
 
 ### Manufacturers: rights for data already here
 
-Manufacturer model files in this repository are marked "rights not established". A rights
+For manufacturer data in this repository, `LICENSING.md` says what is known about the rights of each source. A rights
 holder can state the terms, or ask for correction or removal, with the form
 [Grant or clarify rights](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/issues/new?template=grant-rights.yml).
 

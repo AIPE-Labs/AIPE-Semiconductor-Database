@@ -1,6 +1,10 @@
 # Covering the high-power end: what it would take
 
-Status: report only, 2026-12-01. Nothing was imported and no rights status was changed.
+Status: report only, 2026-12-01. Nothing was imported and no rights status was changed by
+this report. Update of 2026-12-08: the repository owner has since determined that the
+Wolfspeed model data may be redistributed (`LICENSING.md`, `data/rights.json`); the
+section "A finding about the data already here" below records what was found before that
+determination and is kept as written.
 The rule stays: nothing with unclear rights is imported.
 
 ## How the survey was done, and its limit
@@ -19,7 +23,7 @@ itself. They are leads to confirm at the source before anything is decided on th
 - No IGBT, no Si device, no second manufacturer among the model records.
 - On AIPE-Core's 100 kW inverter example, 35 records can be evaluated with one device per
   position (28 modules) and none of the 44 modules can be ranked, for lack of ratings
-  (`python scripts/generate_inverter_report.py` writes the full evaluation locally).
+  ([inverter-100kw-evaluation.md](inverter-100kw-evaluation.md)).
 
 ## Rights: what was found
 

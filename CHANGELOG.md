@@ -1,5 +1,32 @@
 # Changelog
 
+## 3.4.0 — One-line start, rights record of the Wolfspeed model data, inverter report (2026-12-08)
+
+No change to the domain schema (3.0.0) or to any record. The DAB commands and their outputs are unchanged.
+
+- **Rights record.** According to the repository owner's determination of 2026-12-08, the Wolfspeed model data
+  (the PLECS model files, the records normalised from them and the earlier conversions) may be redistributed.
+  The determination is recorded in `data/rights.json` and `LICENSING.md`, with what it does not say: the
+  maintaining sessions have not read the manufacturer's terms at their source, no licence is named and no
+  permission by the manufacturer is recorded. Wolfspeed remains the named source and owner; AIPE is not
+  affiliated with or endorsed by Wolfspeed. The records are unchanged (their rights fields keep what the source
+  stated, which is nothing); the query interface, the MCP server and the Data Explorer report the new rights
+  status `redistribution_permitted_by_repository_owner`. The datasheet candidates stay `not_established`.
+- **The package carries the records.** A built wheel bundles the 163 canonical records, the candidate records
+  and the rights register (`setup.py`; wheel about 1.4 MB, about 11 MB installed). The original manufacturer
+  files and `legacy/` are not bundled. Records are looked for in `$AIPE_DEVICES_DATA`, then in the installed
+  package, then in a checkout.
+- **`aipe-devices self-test`**: records present, a known device found, one loss point reproduced against a
+  stored value; fails when the records are absent or a table has changed. **`aipe-devices devices`** lists
+  devices with data class, collection and rights status. Reading commands (`switch-losses`, `switch-screen`,
+  `dab-losses`, `dab-screen`, `measurement-requests`, `explore`) no longer need to run inside a checkout.
+- `aipe.yaml`: `quickstart` (one-line install from the release tag, self-test, first command, MCP server,
+  plugin, entry points) and `tasks`, for AIPE-Registry 0.3.0; CI validates the manifest against the Registry
+  index at `v0.3.0` (`scripts/check_manifest.py`).
+- `docs/inverter-100kw-evaluation.md` (generated, checked in CI): the evaluation and screening on AIPE-Core's
+  100 kW inverter example with the places where the data stop.
+- Package licence expression: `MIT AND LicenseRef-AIPE-Manufacturer-Data` (the wheel is no longer code only).
+
 ## 3.3.0 — Topology-free loss evaluation and screening on AIPE-Core 0.2.0 (2026-12-02)
 
 No change to the domain schema (3.0.0) or to any data file. The DAB commands and their outputs are unchanged.

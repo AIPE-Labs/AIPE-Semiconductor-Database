@@ -11,7 +11,15 @@ SKIP = ("http://", "https://", "mailto:", "#")
 def markdown_files():
     for path in sorted(ROOT.rglob("*.md")):
         relative = path.relative_to(ROOT).parts
-        if relative[0] in {".git", "legacy", "_site", ".pytest_cache", "node_modules"}:
+        if relative[0] in {
+            ".git",
+            "legacy",
+            "_site",
+            ".pytest_cache",
+            "node_modules",
+            "build",
+            "dist",
+        }:
             continue
         if any(part.endswith(".egg-info") for part in relative):
             continue

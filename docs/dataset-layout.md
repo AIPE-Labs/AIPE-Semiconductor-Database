@@ -1,10 +1,10 @@
 # Intended layout of a published dataset
 
-Status: intention only. No dataset is published and no publishing pipeline exists,
-because nothing in the repository is redistributable yet: the manufacturer data's rights
-are not established ([LICENSING.md](../LICENSING.md)). This note fixes where the first
-redistributable data will go, so that the layout does not have to be invented under time
-pressure. It follows the AIPE Magnetics Dataset on Hugging Face.
+Status: intention only. No dataset is published and no publishing pipeline exists. Publishing the
+semiconductor data as a dataset on another host has not been decided by the repository owner
+([LICENSING.md](../LICENSING.md)). This note fixes where redistributable data would go, so that the
+layout does not have to be invented under time pressure. It follows the AIPE Magnetics Dataset on
+Hugging Face.
 
 ```text
 AIPE-Labs/AIPE-Semiconductor-Dataset
@@ -22,8 +22,9 @@ AIPE-Labs/AIPE-Semiconductor-Dataset
   `normalized/v3/<contribution-id>/`), or a manufacturer id once that manufacturer has
   granted redistribution.
 - Each subtree keeps its own licence; nothing is relicensed by being in the dataset.
-- Only sources whose rights status is an open licence or an explicit grant are published.
-  Records with status `not_established` are never included.
+- Only sources whose rights status permits redistribution are published (an open licence, a
+  statement by the data owner, or a determination of the repository owner recorded in
+  `data/rights.json`). Records with status `not_established` are never included.
 - Proposed `tabular` configs: `scalar_values`, `curve_points`, `thermal_networks`,
   `contributions`.
 

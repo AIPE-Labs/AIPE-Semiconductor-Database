@@ -57,6 +57,24 @@ def import_wolfspeed(raw_root, repository_root):
     }
 
 
+def _resolve_data_defaults(args):
+    """Reading commands default to the installed or checked-out records (see ``api.default_data_root``)."""
+    needs_repository = getattr(args, "repository", "absent") is None
+    needs_candidates = getattr(args, "candidates", "absent") is None
+    if not (needs_repository or needs_candidates):
+        return
+    from aipe_devices.api import QueryError, default_data_root
+
+    try:
+        root = default_data_root()
+    except QueryError as exc:
+        raise SystemExit(f"{exc.code}: {exc.message}") from None
+    if needs_repository:
+        args.repository = root / "canonical"
+    if needs_candidates:
+        args.candidates = root / "candidates" / "records"
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="AIPE V3 data tools")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -66,6 +84,20 @@ def main(argv=None):
     importer.add_argument("raw_root", type=Path)
     importer.add_argument("repository", type=Path)
     importer.add_argument("--report", type=Path, required=True)
+    commands.add_parser(
+        "self-test",
+        help="Check an installation: records present, a known device found, one loss point "
+        "reproduced. Needs no checkout",
+    )
+    listing = commands.add_parser(
+        "devices", help="List device records with data class, collection and rights status"
+    )
+    listing.add_argument("--query", help="Text in part number, manufacturer or device ID")
+    listing.add_argument("--manufacturer")
+    listing.add_argument("--technology")
+    listing.add_argument("--integration", choices=["discrete", "module"])
+    listing.add_argument("--collection", choices=["canonical", "candidate"])
+    listing.add_argument("--limit", type=int, default=20)
     validator = commands.add_parser("validate-package")
     validator.add_argument("manifest", type=Path)
     contribution = commands.add_parser(
@@ -94,7 +126,7 @@ def main(argv=None):
     explorer = commands.add_parser(
         "explore", help="Renderer-neutral device search, summary, raw data, and visualization"
     )
-    explorer.add_argument("--repository", type=Path, default=Path("data/canonical"))
+    explorer.add_argument("--repository", type=Path, default=None)
     explorer.add_argument("--search", default="")
     explorer.add_argument("--device")
     explorer.add_argument("--curves", action="store_true")
@@ -107,6 +139,33 @@ def main(argv=None):
 
     register_dab_commands(commands)
     args = parser.parse_args(argv)
+    if args.command == "self-test":
+        from aipe_devices.selftest import run
+
+        report = run()
+        print(json.dumps(report, indent=2))
+        raise SystemExit(0 if report["ok"] else 1)
+    if args.command == "devices":
+        from aipe_devices.api import Database, QueryError
+
+        try:
+            database = Database()
+            rows = database.list_devices(
+                query=args.query,
+                manufacturer=args.manufacturer,
+                technology=args.technology,
+                integration=args.integration,
+                collection=args.collection,
+                limit=args.limit,
+            )
+            for row in rows:
+                sources = database.get_device(row["device_id"])["sources"]
+                row["rights_status"] = sorted({s["rights"]["status"] for s in sources})
+        except QueryError as exc:
+            raise SystemExit(f"{exc.code}: {exc.message}") from None
+        print(json.dumps(rows, indent=2))
+        return
+    _resolve_data_defaults(args)
     if args.command in DAB_COMMANDS:
         handle_dab_command(args)
         return

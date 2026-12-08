@@ -23,7 +23,7 @@ model: the electrical stress arrives as an AIPE-Core Component Stress.
 | `examples/` | Generated examples and format demonstrations |
 | `tests/fixtures/` | Includes byte-identical copies from AIPE-Core and AIPE-Workflows; see its README |
 | `site/`, `skills/`, `plugins/` | The Data Explorer, the lookup skill and the Claude Code / Codex plugins |
-| `docs/` | Documentation; `wanted-measurements.md` is generated |
+| `docs/` | Documentation; `wanted-measurements.md` and `inverter-100kw-evaluation.md` are generated |
 | `aipe.yaml` | Capability manifest read by AIPE-Registry |
 
 ## Commands
@@ -33,17 +33,21 @@ python -m pip install -e '.[dev]'
 ruff check src tests scripts examples && ruff format --check src tests scripts examples
 pytest -q
 python scripts/generate_wanted.py --check
+python scripts/generate_inverter_report.py --check
+aipe-devices self-test
 python scripts/sync_plugin_skills.py --check
 aipe-devices validate-contribution --allow-synthetic examples/contribution/*/
 ```
 
 ## Rules
 
-- **Rights.** The manufacturer data's redistribution rights are not established. Do not
-  publish these files, the records derived from them, or new documents and examples that
-  reproduce values computed from them, anywhere outside this repository or in it,
-  do not bundle them into the wheel, and do not change a rights field without a statement
-  from the owner. Nothing with unclear rights is imported. See `LICENSING.md`.
+- **Rights.** Manufacturer data keep their owners' rights. The Wolfspeed model data may be
+  redistributed by the repository owner's determination of 2026-12-08 (`data/rights.json`,
+  `LICENSING.md`); the datasheet candidates' rights are not established. Do not name a
+  licence for manufacturer data, do not write that a manufacturer granted permission, and
+  do not change a rights field or the rights register without a statement from the owner.
+  Nothing with unclear rights is imported. Not decided, so not to be started: a dataset
+  on another host and publication on a package index.
 - **Never invent device data.** A missing value stays missing; nothing is estimated,
   interpolated into a record, or filled from memory. Model values are never labelled as
   measurements. Contributed data are never labelled reviewed before a named person has
@@ -56,7 +60,7 @@ aipe-devices validate-contribution --allow-synthetic examples/contribution/*/
 - **The DAB results must not change.** `dab-losses` and `dab-screen` are recorded by
   AIPE-Workflows. `tests/integration/test_switch_loss.py` reproduces those records; keep
   it green, and keep the capability ids and output schemas that mention `dab`.
-- **Generated files** (`docs/wanted-measurements.md`,
+- **Generated files** (`docs/wanted-measurements.md`, `docs/inverter-100kw-evaluation.md`,
   `examples/`, the plugin copies of the skill) are changed through their generator.
 - **Units.** SI and kelvin in records and results; quantities are `{value, unit}`.
 - **Schema.** Domain schema 3.0.0 is the format of every record in the tree. A change of

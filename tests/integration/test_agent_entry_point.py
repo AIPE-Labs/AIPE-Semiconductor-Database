@@ -29,6 +29,8 @@ def test_summary_states_classes_and_rights(db):
     }
     assert summary["measured_records"] == 0
     assert "not established" in summary["rights"]
+    (determination,) = summary["rights_determinations"]
+    assert determination["determined_on"] == "2026-12-08" and determination["license"] is None
 
 
 def test_every_value_carries_unit_class_source_and_rights(db):
@@ -40,8 +42,14 @@ def test_every_value_carries_unit_class_source_and_rights(db):
             assert record["data_class"] != "unknown"
             assert record["review_status"] == "unreviewed"
             assert record["sources"], entry["record_id"]
-            assert all(s["rights"]["status"] == "not_established" for s in record["sources"])
+            expected = (
+                "redistribution_permitted_by_repository_owner"
+                if device["collection"] == "canonical"
+                else "not_established"
+            )
+            assert all(s["rights"]["status"] == expected for s in record["sources"])
             assert all(s["rights"]["note"] for s in record["sources"])
+            assert all(s["rights"]["license"] is None for s in record["sources"])
             assert isinstance(record["condition"], dict)
             if record["kind"] == "scalar":
                 assert record["unit"] and isinstance(record["value"], float)
@@ -127,7 +135,7 @@ def test_canonical_provenance_names_the_archived_file(db):
 
 def test_missing_data_directory_explains_the_setup(tmp_path, monkeypatch):
     monkeypatch.setenv("AIPE_DEVICES_DATA", str(tmp_path))
-    with pytest.raises(QueryError, match="pip install -e"):
+    with pytest.raises(QueryError, match="No device records"):
         Database()
 
 
@@ -171,7 +179,9 @@ def test_mcp_tools_answer_and_refuse_unknown_arguments():
             )
             payload = json.loads(good.content[0].text)
             assert payload["data_class"] == "manufacturer_model"
-            assert payload["sources"][0]["rights"]["status"] == "not_established"
+            rights = payload["sources"][0]["rights"]
+            assert rights["status"] == "redistribution_permitted_by_repository_owner"
+            assert rights["determination"]["determined_on"] == "2026-12-08"
             typo = await client.call_tool(
                 "get_device",
                 {"device": "C2M0025120D", "devcie": "x"},
