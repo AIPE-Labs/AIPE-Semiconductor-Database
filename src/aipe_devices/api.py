@@ -63,21 +63,27 @@ class QueryError(ValueError):
 
 
 def default_data_root() -> Path:
-    """``$AIPE_DEVICES_DATA`` or the ``data/`` directory of the checkout this package runs from.
+    """Where the records are read from, in this order.
 
-    The wheel bundles no dataset (the manufacturer data's redistribution rights are not
-    established), so a plain ``pip install`` has nothing to serve until this is set.
+    1. ``$AIPE_DEVICES_DATA``, when set: a ``data/`` directory of a checkout.
+    2. The records bundled with an installed package (``aipe_devices/_bundled``): the
+       canonical records, the candidate records and the rights register. The original
+       manufacturer files are not bundled.
+    3. The ``data/`` directory of the checkout this package runs from (editable install).
     """
     env = os.environ.get(DATA_ENV)
-    root = Path(env) if env else Path(__file__).resolve().parents[2] / "data"
-    if not (root / "canonical").is_dir():
-        raise QueryError(
-            "data_not_found",
-            f"No data directory at {root}. Clone "
-            "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database and install it with "
-            f"`pip install -e '.[mcp]'`, or set {DATA_ENV} to the checkout's data/ directory.",
-        )
-    return root
+    here = Path(__file__).resolve()
+    candidates = [Path(env)] if env else [here.parent / "_bundled", here.parents[2] / "data"]
+    for root in candidates:
+        if (root / "canonical").is_dir() and any((root / "canonical").glob("*.json")):
+            return root
+    raise QueryError(
+        "data_not_found",
+        f"No device records at {', '.join(str(c) for c in candidates)}. Install a release "
+        "(the wheel carries the records), or clone "
+        "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database and set "
+        f"{DATA_ENV} to its data/ directory.",
+    )
 
 
 def parse_range(text: str, unit: str) -> tuple[float, float]:
@@ -120,21 +126,39 @@ def _condition(condition: dict) -> dict:
     return out
 
 
-def _rights(access: dict) -> dict:
+def _rights(access: dict, determination: dict | None = None) -> dict:
+    """Rights of one source: what its owner stated, else a determination of the repository
+    owner (``data/rights.json``), else ``not_established``."""
     established = (
         access.get("license") is not None or access.get("redistribution_allowed") is not None
     )
+    if established or determination is None:
+        return {
+            "status": "stated_by_owner" if established else "not_established",
+            "owner": access.get("owner"),
+            "license": access.get("license"),
+            "redistribution_allowed": access.get("redistribution_allowed"),
+            "commercial_use_allowed": access.get("commercial_use_allowed"),
+            "note": None if established else RIGHTS_NOTE,
+        }
     return {
-        "status": "stated_by_owner" if established else "not_established",
+        "status": determination["status"],
         "owner": access.get("owner"),
-        "license": access.get("license"),
-        "redistribution_allowed": access.get("redistribution_allowed"),
-        "commercial_use_allowed": access.get("commercial_use_allowed"),
-        "note": None if established else RIGHTS_NOTE,
+        "license": None,
+        "redistribution_allowed": True,
+        "commercial_use_allowed": determination.get("commercial_use_allowed"),
+        "note": f"{determination['statement']} {determination['not_verified']} "
+        f"{determination['attribution']}",
+        "determination": {
+            "id": determination["id"],
+            "determined_by": determination["determined_by"],
+            "determined_on": determination["determined_on"],
+            "basis": determination.get("basis"),
+        },
     }
 
 
-def _source(source: dict) -> dict:
+def _source(source: dict, rights: dict | None = None) -> dict:
     artifact = source.get("artifact") or {}
     return {
         "id": source["id"],
@@ -143,7 +167,7 @@ def _source(source: dict) -> dict:
         "url": source.get("url"),
         "file": artifact.get("uri"),
         "sha256": artifact.get("checksum"),
-        "rights": _rights(source.get("access", {})),
+        "rights": rights if rights is not None else _rights(source.get("access", {})),
     }
 
 
@@ -266,6 +290,32 @@ class Database:
         return out
 
     @cached_property
+    def _determinations(self) -> list[dict]:
+        path = self.root / "rights.json"
+        if not path.is_file():
+            return []
+        return json.loads(path.read_text(encoding="utf-8"))["determinations"]
+
+    def _source_rights(self, collection: str, source: dict) -> dict:
+        access = source.get("access", {})
+        for determination in self._determinations:
+            scope = determination["applies_to"]
+            if (
+                scope["collection"] == collection
+                and scope["source_kind"] == source["kind"]
+                and determination["data_owner"] == access.get("owner")
+            ):
+                return _rights(access, determination)
+        return _rights(access)
+
+    def _sources(self, collection: str, sources) -> list[dict]:
+        return [_source(s, self._source_rights(collection, s)) for s in sources]
+
+    def rights_register(self) -> list[dict]:
+        """Determinations of the repository owner about third-party data (``data/rights.json``)."""
+        return list(self._determinations)
+
+    @cached_property
     def _devices(self) -> dict[str, tuple[str, dict]]:
         devices = {}
         for collection, (folder, _) in COLLECTIONS.items():
@@ -335,7 +385,9 @@ class Database:
             "statistic": record.get("statistic", "unspecified"),
             "uncertainty": record.get("uncertainty"),
             "condition": _condition(record.get("condition", {})),
-            "sources": [_source(sources[i]) for i in provenance["source_ids"] if i in sources],
+            "sources": self._sources(
+                collection, [sources[i] for i in provenance["source_ids"] if i in sources]
+            ),
             "source_locators": provenance.get("source_locators", []),
         }
         if kind == "scalar":
@@ -408,9 +460,13 @@ class Database:
                 for v in self.get_contribution(cid)["values"]
             ),
             "rights": (
-                "Code is MIT. " + RIGHTS_NOTE + " This applies to every record whose rights "
-                "status is 'not_established'. See LICENSING.md."
+                "Code is MIT. Every source carries a rights status. 'not_established': "
+                + RIGHTS_NOTE
+                + " 'redistribution_permitted_by_repository_owner': the repository owner has "
+                "determined that the data may be redistributed; this is not a licence and not a "
+                "statement by the data owner. See LICENSING.md and rights_determinations."
             ),
+            "rights_determinations": self.rights_register(),
             "limitations": [
                 "No record is a measurement unless its data_class is 'measured'.",
                 "No record has been reviewed by a person unless review_status says so.",
@@ -422,7 +478,7 @@ class Database:
         grouped: dict[tuple, dict] = {}
         for collection, device in self._devices.values():
             for source in device["provenance"]:
-                rights = _rights(source.get("access", {}))
+                rights = self._source_rights(collection, source)
                 key = (collection, source["kind"], rights["owner"], rights["status"])
                 entry = grouped.setdefault(
                     key,
@@ -502,7 +558,7 @@ class Database:
             "classification": data["classification"],
             "review_status": data["quality"]["review_status"],
             "quality_flags": data["quality"]["flags"],
-            "sources": [_source(source) for source in data["provenance"]],
+            "sources": self._sources(collection, data["provenance"]),
             "records": records,
             "contributions": [
                 {k: c[k] for k in ("contribution_id", "title", "contribution_status", "data_class")}
@@ -611,7 +667,7 @@ class Database:
                 "collection_meaning": COLLECTIONS[collection][1],
                 "review_status": data["quality"]["review_status"],
                 "quality_flags": data["quality"]["flags"],
-                "sources": [_source(source) for source in data["provenance"]],
+                "sources": self._sources(collection, data["provenance"]),
                 "models": [
                     {"id": m["id"], "format": m["format"], "data_class": m["provenance"]["origin"]}
                     for m in data.get("models", ())

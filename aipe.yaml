@@ -287,6 +287,65 @@
       "Candidate device records are unreviewed datasheet transcriptions and are not canonical evidence."
     ]
   },
+  "quickstart": {
+    "install": "python -m pip install \"aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.0\"",
+    "requires": [
+      "python>=3.10",
+      "git"
+    ],
+    "self_test": "aipe-devices self-test",
+    "first_command": "aipe-devices devices --query C3M0040120K",
+    "mcp": {
+      "command": "aipe-devices-mcp",
+      "transport": "stdio"
+    },
+    "plugins": [
+      {
+        "host": "claude-code",
+        "commands": [
+          "claude plugin marketplace add AIPE-Labs/AIPE-Semiconductor-Database",
+          "claude plugin install aipe-semiconductor-database@aipe-semiconductor-database"
+        ]
+      }
+    ],
+    "entry_points": [
+      {
+        "kind": "explorer",
+        "url": "https://aipe-labs.github.io/AIPE-Semiconductor-Database/"
+      },
+      {
+        "kind": "documentation",
+        "url": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/main/docs/agents.md"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "task": "Look up SiC device records (manufacturer model tables, datasheet values) with unit, conditions, source and rights status",
+      "capability": "semiconductor-query"
+    },
+    {
+      "task": "Evaluate conduction and switching loss of a device in a switch position from a Component Stress; reverse recovery is not evaluated",
+      "capability": "semiconductor-switch-loss-evaluation",
+      "next": [
+        "aipe.thermal-design"
+      ]
+    },
+    {
+      "task": "Choose device and parallel count for the switch positions of a Component Stress Set; only parts with datasheet ratings are ranked",
+      "capability": "semiconductor-position-screening",
+      "next": [
+        "aipe.thermal-design"
+      ]
+    },
+    {
+      "task": "Hand the loss of the chosen device over junction temperature and over the period to thermal design",
+      "capability": "semiconductor-switch-loss-evaluation",
+      "next": [
+        "aipe.thermal-design"
+      ]
+    }
+  ],
   "documentation": [
     "README.md",
     "docs/layers.md",

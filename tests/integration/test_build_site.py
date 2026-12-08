@@ -35,7 +35,12 @@ def test_every_device_file_states_source_and_rights(site):
     for path in sorted((site / "data/devices").glob("*.json")):
         device = json.loads(path.read_text(encoding="utf-8"))
         assert device["sources"] and device["review_status"] == "unreviewed"
-        assert all(s["rights"]["status"] == "not_established" for s in device["sources"])
+        expected = (
+            "redistribution_permitted_by_repository_owner"
+            if device["collection"] == "canonical"
+            else "not_established"
+        )
+        assert all(s["rights"]["status"] == expected for s in device["sources"])
         assert (ROOT / device["record_path"]).is_file()
         for record in device["records"]:
             assert record["data_class"] in {"manufacturer_model", "manufacturer_datasheet"}
@@ -56,8 +61,9 @@ def test_frontend_is_self_contained_and_states_the_rights(site):
     html = (site / "index.html").read_text(encoding="utf-8")
     script = (site / "assets/app.js").read_text(encoding="utf-8")
     assert (site / ".nojekyll").is_file() and not (site / "README.md").exists()
-    assert "redistribution rights are not established" in html
+    assert "not affiliated with or endorsed by" in html
     assert "Redistribution rights not established" in script
+    assert "not a licence and not a statement by" in script
     assert "Not reviewed by a person" in script
     external = set(re.findall(r'(?:src|href)="(https?://[^"/]+)', html))
     assert not [u for u in re.findall(r'<script[^>]+src="([^"]+)"', html) if u.startswith("http")]

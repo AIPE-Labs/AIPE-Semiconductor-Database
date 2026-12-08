@@ -20,8 +20,10 @@ The data are generated, never edited by hand. `scripts/build_site.py` reads the 
 What every device page states:
 
 - the source of the data: the archived original file with its SHA-256, or the datasheet with its URL;
-- that the redistribution rights are not established, with a link to `LICENSING.md` and to the issue tracker for
-  correction or removal requests;
+- the rights status of the source: for the Wolfspeed model records, that redistribution is permitted by the
+  repository owner's determination (with its date, and that it is neither a licence nor a statement by the
+  manufacturer); for datasheet candidates, that the rights are not established; each with a link to `LICENSING.md`
+  and to the issue tracker for correction or removal requests;
 - the data class of every value (manufacturer model, datasheet transcription, measurement) and that no person has
   reviewed the record;
 - the conditions the source stated; a condition that is absent is shown as "not stated by the source".

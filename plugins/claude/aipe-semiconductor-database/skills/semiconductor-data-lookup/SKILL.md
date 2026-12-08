@@ -22,7 +22,10 @@ You have the AIPE Semiconductor Database as MCP tools (`database_summary`, `list
    source did not state it: say so, do not assume a typical value.
 4. **Say what may be redistributed.** Each source has `rights.status`. `not_established` means the owner has
    given no licence: the value can be used for engineering work and cited, but must not be republished as a
-   dataset. This is the status of all manufacturer data today.
+   dataset; this is the status of the datasheet candidates. `redistribution_permitted_by_repository_owner`
+   (the Wolfspeed model records) means the repository owner has determined that the data may be redistributed:
+   repeat that it is the repository owner's determination, not a licence and not a statement by Wolfspeed, and
+   keep the attribution to Wolfspeed.
 5. **Review status.** `review_status: unreviewed` means no person has checked the record. Repeat it, and repeat
    quality flags such as `manufacturer_model_not_measurement`, `candidate_not_canonical` and `absent:...`.
 6. **Collections.** `canonical` records come from manufacturer model files archived in the repository.
@@ -46,6 +49,7 @@ You have the AIPE Semiconductor Database as MCP tools (`database_summary`, `list
 
 ## Setup
 
-The data are not bundled into the Python package, because the manufacturer data's redistribution rights are
-not established. Clone https://github.com/AIPE-Labs/AIPE-Semiconductor-Database and run
-`pip install -e '.[mcp]'` in the clone, or set `AIPE_DEVICES_DATA` to the clone's `data/` directory.
+A release of the package carries the device records:
+`pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@<tag>"`, then
+`aipe-devices self-test`. In a clone, `pip install -e '.[mcp]'` reads the clone's `data/` directory;
+`AIPE_DEVICES_DATA` overrides both.

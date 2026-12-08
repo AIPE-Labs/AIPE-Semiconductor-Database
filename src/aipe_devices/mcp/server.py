@@ -8,8 +8,8 @@
 * No loss calculation, interpolation or device selection: those are separate services.
 * Unknown or misspelled tool arguments are rejected instead of being dropped silently.
 
-The data are read from a checkout of the repository (``$AIPE_DEVICES_DATA`` or the
-``data/`` directory next to an editable install); the wheel bundles no dataset.
+The records are read from ``$AIPE_DEVICES_DATA``, else from the records bundled with an
+installed package, else from the ``data/`` directory of a checkout.
 
 Run: ``aipe-devices-mcp`` (or ``python -m aipe_devices.mcp.server``); ``--self-test``
 lists the tools.
@@ -34,7 +34,10 @@ INSTRUCTIONS = (
     "Contributed data are a class of their own: always report their contribution_status, and "
     "never call data 'reviewed' unless that status says so; attribute CC BY data as stated. "
     "Rights status 'not_established' means the owner has given no licence: use the value for "
-    "engineering work and cite the source, do not republish it as data. Report only values "
+    "engineering work and cite the source, do not republish it as data. "
+    "'redistribution_permitted_by_repository_owner' is the repository owner's determination, "
+    "not a licence and not a statement by the manufacturer: say so and keep the attribution. "
+    "Report only values "
     "present in tool results; never interpolate, extrapolate or fill a missing value. Give "
     "filter values with units, e.g. '25 degC' or '400 V..800 V'."
 )

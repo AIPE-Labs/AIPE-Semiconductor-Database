@@ -14,7 +14,8 @@ Its `aipe.yaml` advertises the capabilities to AIPE-Registry. The domain schema 
 
 - 163 device records, all Wolfspeed SiC (119 discrete, 44 module models), rebuilt from the manufacturer's
   simulation model files, which are kept byte-identical under `data/raw/`. They are model values, not
-  measurements, and their redistribution rights are not established.
+  measurements. Their redistribution is permitted by the repository owner's determination of 2026-12-08; no
+  licence is named ([LICENSING.md](LICENSING.md)).
 - 19 unreviewed datasheet transcriptions (Infineon, onsemi, ROHM, STMicroelectronics, Microchip, Wolfspeed)
   under `data/candidates/`; the only records with voltage and current ratings.
 - No laboratory measurement yet. A [contribution window](CONTRIBUTING.md) is open.
@@ -28,7 +29,16 @@ Its `aipe.yaml` advertises the capabilities to AIPE-Registry. The domain schema 
 ## Installation
 
 Python 3.10 or newer. Runtime dependencies: Pydantic, and AIPE-Core 0.2.0 (installed from its git tag) for
-the evaluation layer. Source datasets stay in the checkout and are not bundled into the wheel.
+the evaluation layer. A release carries the device records (not the original manufacturer files), so it works
+without a clone:
+
+```sh
+python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.0"
+aipe-devices self-test
+aipe-devices devices --query C3M0040120K
+```
+
+For development, from a clone:
 
 ```sh
 python -m pip install -e '.[dev]'
@@ -61,13 +71,9 @@ aipe-devices switch-screen --stress tests/fixtures/core-0.2.0/inverter-100kw/com
 
 A local, read-only MCP server gives agents the same records. Every value it returns carries its unit, the
 operating conditions the source stated, its data class (manufacturer model, datasheet transcription or
-measurement), its source and its rights status. The data are not bundled into the package, so work from a
-clone:
+measurement), its source and its rights status. After the install line above:
 
 ```sh
-git clone https://github.com/AIPE-Labs/AIPE-Semiconductor-Database.git
-cd AIPE-Semiconductor-Database
-python -m pip install -e '.[mcp]'
 aipe-devices-mcp --self-test
 
 claude plugin marketplace add AIPE-Labs/AIPE-Semiconductor-Database
@@ -93,15 +99,15 @@ validated, reviewed). See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 
 ## Project Information
 
-- Version: 3.3.0 (`pyproject.toml`, package `aipe-devices`; domain schema 3.0.0)
+- Version: 3.4.0 (`pyproject.toml`, package `aipe-devices`; domain schema 3.0.0)
 - Status: Alpha (`aipe.yaml`: status `active`, maturity `usable`; no measured evidence backs any loss
   result)
 - Developer: Fulong Li
 - Organisation: Spirit Connect / AIPE Labs
-- License: code [MIT](LICENSE). Manufacturer data in `data/raw/`, and the records derived from it, keep
-  Wolfspeed's rights; their redistribution and commercial-use rights are not established and nothing is
-  relicensed. AIPE's own data layer is CC BY 4.0 to the extent AIPE holds rights. See
-  [LICENSING.md](LICENSING.md).
+- License: code [MIT](LICENSE). Manufacturer data keep their owners' rights and nothing is relicensed. Wolfspeed
+  model data: redistribution permitted by the repository owner's determination of 2026-12-08, no licence named,
+  AIPE not affiliated with or endorsed by Wolfspeed. Datasheet candidates: rights not established. AIPE's own data
+  layer is CC BY 4.0 to the extent AIPE holds rights. See [LICENSING.md](LICENSING.md).
 - Repository: <https://github.com/AIPE-Labs/AIPE-Semiconductor-Database>
 
 ## Documentation
@@ -113,7 +119,8 @@ validated, reviewed). See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 - [Limitations and roadmap](docs/limitations.md)
 - [Architecture and invariants](docs/architecture.md) · [Core integration](docs/core-integration.md) ·
   [Conventions compared with Core and the magnetics schema](docs/conventions-comparison.md)
-- [Covering the high-power end: rights and format gaps](docs/high-power-coverage.md) ·
+- [100 kW inverter: evaluation and data limits](docs/inverter-100kw-evaluation.md) ·
+  [Covering the high-power end: rights and format gaps](docs/high-power-coverage.md) ·
   [DAB loss evaluation and screening](docs/dab-loss-screening.md) ·
   [Phase-2 library import and Explorer](docs/phase2.md) ·
   [Measurement partner interface](docs/measurement.md) · [Migration](docs/migration.md)

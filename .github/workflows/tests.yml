@@ -23,7 +23,14 @@ jobs:
           if [ ${#dirs[@]} -gt 0 ]; then aipe-devices validate-contribution "${dirs[@]}"; fi
           aipe-devices validate-contribution --allow-synthetic examples/contribution/*/
       - run: python scripts/generate_wanted.py --check
+      - run: python scripts/generate_inverter_report.py --check
       - run: python -m build
+      - run: aipe-devices self-test
+      - name: Manifest validates against AIPE-Registry v0.3.0
+        run: |
+          git clone --depth 1 --branch v0.3.0 https://github.com/AIPE-Labs/AIPE-Registry.git ../AIPE-Registry
+          python -m pip install pyyaml jsonschema
+          python scripts/check_manifest.py ../AIPE-Registry
       - name: Check Core projections against AIPE-Core v0.1.0
         run: |
           git clone --depth 1 --branch v0.1.0 https://github.com/AIPE-Labs/AIPE-Core.git ../AIPE-Core

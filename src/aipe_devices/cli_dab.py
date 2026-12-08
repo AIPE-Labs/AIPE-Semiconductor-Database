@@ -40,7 +40,7 @@ def register_dab_commands(commands):
     losses.add_argument("--summary", type=Path, required=True, help="AIPE waveform summary JSON")
     losses.add_argument("--switch", default="S1")
     _operating_arguments(losses, require_point=True)
-    losses.add_argument("--repository", type=Path, default=Path("data/canonical"))
+    losses.add_argument("--repository", type=Path, default=None)
     losses.add_argument("--waveforms", type=Path, help="HDF5 dataset for the waveform integral")
     losses.add_argument(
         "--reverse-policy", choices=["gate_aware", "body_diode", "channel"], default="gate_aware"
@@ -79,7 +79,7 @@ def register_dab_commands(commands):
         help="Emit the per-device loss hand-over for a thermal model at these junction "
         "temperatures instead of the evaluation (with --profile: loss over time)",
     )
-    switch.add_argument("--repository", type=Path, default=Path("data/canonical"))
+    switch.add_argument("--repository", type=Path, default=None)
     switch.add_argument("--output", type=Path)
     position = commands.add_parser(
         "switch-screen",
@@ -87,8 +87,8 @@ def register_dab_commands(commands):
         "number in parallel is searched",
     )
     position.add_argument("--stress", type=Path, required=True)
-    position.add_argument("--candidates", type=Path, default=Path("data/candidates/records"))
-    position.add_argument("--repository", type=Path, default=Path("data/canonical"))
+    position.add_argument("--candidates", type=Path, default=None)
+    position.add_argument("--repository", type=Path, default=None)
     position.add_argument("--include-canonical", nargs="*", default=[], help="Extra canonical IDs")
     position.add_argument(
         "--parallel", type=int, nargs="+", default=[1, 2, 3, 4, 6, 8], help="Counts to try"
@@ -112,10 +112,10 @@ def register_dab_commands(commands):
     screen.add_argument(
         "--candidates",
         type=Path,
-        default=Path("data/candidates/records"),
+        default=None,
         help="Candidate records directory or a datasheet transcription (YAML/JSON)",
     )
-    screen.add_argument("--repository", type=Path, default=Path("data/canonical"))
+    screen.add_argument("--repository", type=Path, default=None)
     screen.add_argument("--include-canonical", nargs="*", default=[], help="Extra canonical IDs")
     _operating_arguments(screen, require_point=False)
     screen.add_argument("--derating", type=float, default=0.70)
@@ -130,7 +130,7 @@ def register_dab_commands(commands):
     requests.add_argument("--summary", type=Path, required=True)
     requests.add_argument("--switch", default="S1")
     _operating_arguments(requests, require_point=True)
-    requests.add_argument("--repository", type=Path, default=Path("data/canonical"))
+    requests.add_argument("--repository", type=Path, default=None)
     requests.add_argument("--tj-limit", type=float, default=398.15)
     _thermal_arguments(requests, required=False)
     requests.add_argument("--sample")

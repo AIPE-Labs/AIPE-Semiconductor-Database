@@ -89,10 +89,22 @@
   function rightsLine(r) {
     if (r.status === "not_established")
       return "Rights not established" + (r.owner ? " (owner: " + esc(r.owner) + ")" : "") + ": no licence has been given.";
+    if (r.status === "redistribution_permitted_by_repository_owner")
+      return "Redistribution permitted by the repository owner's determination of " + esc(r.determination.determined_on) +
+        (r.owner ? " (data owner: " + esc(r.owner) + ")" : "") + "; no licence is named.";
     return "Licence: " + esc(r.license || "stated by owner") + (r.owner ? " (owner: " + esc(r.owner) + ")" : "") +
       (r.redistribution_allowed === true ? "; redistribution allowed" : r.redistribution_allowed === false ? "; redistribution not allowed" : "");
   }
   function rightsNotice(sources) {
+    var determined = sources.filter(function (s) { return s.rights.status === "redistribution_permitted_by_repository_owner"; });
+    if (determined.length) {
+      var r = determined[0].rights;
+      return '<div class="notice info"><strong>Source: ' + esc(r.owner) + ". Redistribution permitted by the repository owner's determination of " +
+        esc(r.determination.determined_on) + ".</strong> This is the repository owner's determination, not a licence and not a statement by " + esc(r.owner) +
+        "; the maintainers have not read the manufacturer's terms at their source. AIPE is not affiliated with or endorsed by " + esc(r.owner) +
+        ". The values are AIPE's rearrangement of the manufacturer's model data in SI units: model values, not measurements. Rights holders can request correction or removal through " +
+        '<a href="' + REPO + '/issues">an issue</a>. See <a href="' + REPO + '/blob/main/LICENSING.md">Licensing and data rights</a>.</div>';
+    }
     var open = sources.filter(function (s) { return s.rights.status === "not_established"; });
     if (!open.length) return "";
     var owners = open.map(function (s) { return s.rights.owner; }).filter(function (o, i, a) { return o && a.indexOf(o) === i; });
@@ -133,7 +145,7 @@
         stat("#/sources", "Reviewed by a person", s.reviewed_devices, "of " + (c.canonical.devices + c.candidate.devices) + " devices") +
         "</div>" +
         '<div class="notice"><strong>What this is not.</strong> None of these values is a measurement, and none has been checked by a person. ' +
-        "Manufacturer data keep their owners' rights, and their redistribution rights are not established; they are shown with their source, not republished as a dataset.</div>" +
+        "Manufacturer data keep their owners' rights; every device page states its source and what is known about the right to redistribute it.</div>" +
         '<div class="grid-2"><div class="card"><h2>For people</h2><p>Browse the <a href="#/devices">devices</a>, open a device to see its conduction and switching-loss tables, ' +
         "thermal network and datasheet values, and follow each value back to its original file or datasheet.</p></div>" +
         '<div class="card"><h2>For AI agents</h2><p>The same records are served by a local, read-only MCP server with plugins for Claude Code and Codex. ' +
@@ -289,7 +301,7 @@
       app.innerHTML = "<h1>Sources and rights</h1>" +
         '<p class="lead">Where the data come from and what is known about the right to reuse them.</p>' +
         '<div class="notice"><strong>Three things are licensed separately.</strong> The code is MIT. Manufacturer data keep whatever rights their owners gave; ' +
-        "for every source below those rights are not established, and nothing is relicensed. AIPE's own layer (selection, normalisation, flags) is CC BY 4.0 to the extent AIPE holds rights. " +
+        "the table says for each source what is known, and nothing is relicensed. AIPE's own layer (selection, normalisation, flags) is CC BY 4.0 to the extent AIPE holds rights. " +
         '<a href="' + REPO + '/blob/main/LICENSING.md">Full text</a>.</div>' +
         '<div class="table-wrap"><table><thead><tr><th>Owner</th><th>Kind</th><th>Record type</th><th class="num">Devices</th><th class="num">Original files archived</th><th>Rights</th></tr></thead><tbody>' +
         res[1].map(function (r) {
