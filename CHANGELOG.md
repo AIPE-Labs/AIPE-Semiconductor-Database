@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.4.1 — Core from PyPI, manifest follow-ups (2026-12-09)
+
+No change to code behaviour, to the domain schema or to any record.
+
+- `aipe-core` is now taken from PyPI (`aipe-core[validation]>=0.2.2,<0.3`) instead of its git tag, so the
+  dependency no longer needs git and follows the 0.2.x contract line. The self-test reproduces the stored loss
+  point with aipe-core 0.2.2.
+- `aipe.yaml`: the documentation entry point names the release tag instead of `main`; the plugin commands were
+  run with the Claude Code CLI in an isolated configuration directory (both exit 0).
+- CI validates the manifest with the plain validator of AIPE-Registry `v0.3.1`, together with AIPE-Core's
+  manifest; `scripts/check_manifest.py`, a workaround for a defect of Registry 0.3.0, is removed.
+
 ## 3.4.0 — One-line start, rights record of the Wolfspeed model data, inverter report (2026-12-08)
 
 No change to the domain schema (3.0.0) or to any record. The DAB commands and their outputs are unchanged.
