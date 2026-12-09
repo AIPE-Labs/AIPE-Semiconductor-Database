@@ -26,11 +26,12 @@ jobs:
       - run: python scripts/generate_inverter_report.py --check
       - run: python -m build
       - run: aipe-devices self-test
-      - name: Manifest validates against AIPE-Registry v0.3.0
+      - name: Manifest validates with AIPE-Registry v0.3.1 (together with Core's manifest)
         run: |
-          git clone --depth 1 --branch v0.3.0 https://github.com/AIPE-Labs/AIPE-Registry.git ../AIPE-Registry
+          git clone --depth 1 --branch v0.3.1 https://github.com/AIPE-Labs/AIPE-Registry.git ../AIPE-Registry
+          git clone --depth 1 --branch v0.2.2 https://github.com/AIPE-Labs/AIPE-Core.git ../AIPE-Core-manifest
           python -m pip install pyyaml jsonschema
-          python scripts/check_manifest.py ../AIPE-Registry
+          python ../AIPE-Registry/scripts/validate.py ../AIPE-Core-manifest/aipe.yaml aipe.yaml
       - name: Check Core projections against AIPE-Core v0.1.0
         run: |
           git clone --depth 1 --branch v0.1.0 https://github.com/AIPE-Labs/AIPE-Core.git ../AIPE-Core

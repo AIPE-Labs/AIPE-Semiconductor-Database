@@ -9,7 +9,7 @@ A release of the package carries the device records (the canonical records, the 
 rights register; not the original manufacturer files), so one line is enough:
 
 ```sh
-python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.0"
+python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"
 aipe-devices self-test            # records present, a known device found, one loss point reproduced
 aipe-devices-mcp --self-test      # lists the tools and exits
 ```

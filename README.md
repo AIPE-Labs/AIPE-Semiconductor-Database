@@ -28,12 +28,12 @@ Its `aipe.yaml` advertises the capabilities to AIPE-Registry. The domain schema 
 
 ## Installation
 
-Python 3.10 or newer. Runtime dependencies: Pydantic, and AIPE-Core 0.2.0 (installed from its git tag) for
-the evaluation layer. A release carries the device records (not the original manufacturer files), so it works
+Python 3.10 or newer. Runtime dependencies: Pydantic, and AIPE-Core 0.2.x (from PyPI) for the evaluation
+layer. A release carries the device records (not the original manufacturer files), so it works
 without a clone:
 
 ```sh
-python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.0"
+python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"
 aipe-devices self-test
 aipe-devices devices --query C3M0040120K
 ```
@@ -99,7 +99,7 @@ validated, reviewed). See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 
 ## Project Information
 
-- Version: 3.4.0 (`pyproject.toml`, package `aipe-devices`; domain schema 3.0.0)
+- Version: 3.4.1 (`pyproject.toml`, package `aipe-devices`; domain schema 3.0.0)
 - Status: Alpha (`aipe.yaml`: status `active`, maturity `usable`; no measured evidence backs any loss
   result)
 - Developer: Fulong Li
