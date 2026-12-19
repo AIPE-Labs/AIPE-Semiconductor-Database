@@ -58,8 +58,8 @@ parts need something in between: generated, uniform, and honest about who checke
 ## What the pilot measured
 
 - **Access.** Of 20 allowed hosts, datasheets could be read from 9 makers; 4 makers refuse
-  automated reading, 1 forbids it in robots.txt, 1 serves datasheets from a host that is not
-  allowed, 2 build their pages in the browser, and for 1 the robots.txt could not be read.
+  automated reading, 1 forbids it in robots.txt, 1 (Fuji Electric) hands out datasheets only
+  after the reader agrees to a licence agreement, 2 build their pages in the browser, and for 1 the robots.txt could not be read.
   Details per maker are in the register.
 - **Second reading.** 12 of the 30 transcribed datasheets were re-read by a reader that saw
   the pages and the field list only. 623 values were compared. No number read from the same

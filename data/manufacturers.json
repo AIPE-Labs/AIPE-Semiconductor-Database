@@ -18,7 +18,7 @@
     "needs_another_host": "The official site was read; its datasheets are served from a host that is not allowed in the collecting environment.",
     "site_reachable_datasheets_not_located": "The official site answers, but no datasheet link could be read from its pages without running its scripts.",
     "robots_not_readable": "Datasheets were returned, but the site's robots.txt could not be read, so collection is stopped until its rules are known.",
-    "source_not_retrievable_automatically": "The site refuses automated reading (robots.txt or bot protection). Datasheets would have to be downloaded by a person.",
+    "source_not_retrievable_automatically": "The site refuses automated reading (robots.txt or bot protection), or hands out its datasheets only after the reader agrees to terms. Datasheets would have to be downloaded by a person.",
     "source_reachable": "A datasheet was retrieved from the official site; none transcribed yet.",
     "pilot": "A few datasheets were transcribed in the pilot of 2026-12-19.",
     "in_progress": "Batches are being transcribed."
@@ -89,11 +89,11 @@
         "modules"
       ],
       "official_site": "https://www.fujielectric.com/",
-      "datasheets_at": "Product detail pages on https://products.fujielectric.com/en/semiconductor/detail/<PART>/ and the document library https://felib.fujielectric.co.jp/en/document_search?tab=semiconductor (both linked from the product-series pages on www.fujielectric.com)",
-      "parametric_tables_at": "https://products.fujielectric.com/en/semiconductor/search/parametric/ (linked from www.fujielectric.com; not reachable from here)",
+      "datasheets_at": "Each part page https://products.fujielectric.com/en/semiconductor/detail/<PART>/ links to a document page https://felib.fujielectric.co.jp/en/<...>/document_detail/<id>, where the PDF is downloaded after ticking 'I agree to the content' of the precautions for use (no login)",
+      "parametric_tables_at": "https://products.fujielectric.com/en/semiconductor/search/parametric/ (linked from www.fujielectric.com; not tried)",
       "access": {
         "checked_on": "2026-12-19",
-        "result": "www.fujielectric.com has no robots.txt (404) and its product-series pages were read. They list the parts but link to products.fujielectric.com and felib.fujielectric.co.jp for details and documents; neither host is allowed in this environment, so no datasheet was retrieved."
+        "result": "www.fujielectric.com and products.fujielectric.com have no robots.txt (404); felib.fujielectric.co.jp/robots.txt was read and does not disallow the document pages. One part page and its document page were read. The download is offered only after the reader agrees to Fuji Electric's 'Cautions for using Company Information and Company Software (License Agreement)'; without that the download address redirects to itself. An automated session cannot agree to a licence agreement for the repository owner, so no datasheet was retrieved."
       },
       "terms_of_reuse": {
         "status": "read",
@@ -103,31 +103,23 @@
         "note": "An excerpt, quoted as written. The page says more; read it at the URL. Not an interpretation and not a permission."
       },
       "rights_status": "not_established",
-      "status": "needs_another_host",
+      "status": "source_not_retrievable_automatically",
       "not_verified": [
         "country"
       ],
       "manual_download_links": [
         "https://products.fujielectric.com/en/semiconductor/detail/2MBI100XAA120-50/",
+        "https://felib.fujielectric.co.jp/en/M10013/M20088/document_detail/9a0fbed0-7f73-4032-95e4-cd405a9cbe31?region=en-glb",
         "https://products.fujielectric.com/en/semiconductor/detail/FGW40XS120C/",
         "https://felib.fujielectric.co.jp/en/document_search?tab=semiconductor&region=en-glb"
       ],
-      "hosts_needed": [
-        {
-          "host": "products.fujielectric.com",
-          "evidence": "https://www.fujielectric.com/products/semiconductors_devices/semiconductor/product_series/model_power_modules_igbt_2pack.html links to https://products.fujielectric.com/en/semiconductor/detail/2MBI100XAA120-50/"
-        },
-        {
-          "host": "felib.fujielectric.co.jp",
-          "evidence": "the same page links to https://felib.fujielectric.co.jp/en/document_search?tab=semiconductor&product1[1]=P10011&region=en-glb (document library)"
-        }
-      ],
+      "hosts_needed": [],
       "records": {
         "canonical": 0,
         "candidate": 0,
         "datasheet": 0
       },
-      "notes": "Technologies as listed on the product-series pages read on www.fujielectric.com (IGBT modules, SiC modules, discrete IGBT, SiC SBD, power MOSFET)."
+      "notes": "Technologies as listed on the product-series pages read on www.fujielectric.com (IGBT modules, SiC modules, discrete IGBT, SiC SBD, power MOSFET). The licence agreement shown on the datasheet download page (read on 2026-12-19 at the document page linked above) says: \"You can use \"Company Information\" or \"Company Software\" only when you are using Company's product or you are examining the use of Company's product.\" Quoted as written; an excerpt, not an interpretation."
     },
     {
       "id": "microchip",

@@ -11,10 +11,10 @@ Access was tested on 2026-12-19 from an automated session with an honest user ag
 | Status | Meaning | Makers |
 | --- | --- | --- |
 | `placeholder` | Listed; nothing tried (the maker's host is not allowed in the collecting environment). | 27 |
-| `needs_another_host` | The official site was read; its datasheets are served from a host that is not allowed in the collecting environment. | 1 |
+| `needs_another_host` | The official site was read; its datasheets are served from a host that is not allowed in the collecting environment. | 0 |
 | `site_reachable_datasheets_not_located` | The official site answers, but no datasheet link could be read from its pages without running its scripts. | 2 |
 | `robots_not_readable` | Datasheets were returned, but the site's robots.txt could not be read, so collection is stopped until its rules are known. | 1 |
-| `source_not_retrievable_automatically` | The site refuses automated reading (robots.txt or bot protection). Datasheets would have to be downloaded by a person. | 4 |
+| `source_not_retrievable_automatically` | The site refuses automated reading (robots.txt or bot protection), or hands out its datasheets only after the reader agrees to terms. Datasheets would have to be downloaded by a person. | 5 |
 | `source_reachable` | A datasheet was retrieved from the official site; none transcribed yet. | 0 |
 | `pilot` | A few datasheets were transcribed in the pilot of 2026-12-19. | 8 |
 | `in_progress` | Batches are being transcribed. | 0 |
@@ -26,7 +26,7 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 | Maker | Country | Technologies | Status | Records | Terms read |
 | --- | --- | --- | --- | --- | --- |
 | [Infineon Technologies AG](#infineon) | Germany? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, thyristor/diode, modules? | `pilot` | 0 / 4 / 10 | yes |
-| [Fuji Electric Co., Ltd.](#fuji-electric) | Japan? | IGBT, SiC MOSFET, SiC diode, superjunction MOSFET, Si MOSFET, thyristor/diode, modules | `needs_another_host` | 0 / 0 / 0 | yes |
+| [Fuji Electric Co., Ltd.](#fuji-electric) | Japan? | IGBT, SiC MOSFET, SiC diode, superjunction MOSFET, Si MOSFET, thyristor/diode, modules | `source_not_retrievable_automatically` | 0 / 0 / 0 | yes |
 | [Microchip Technology Inc.](#microchip)? | United States? | SiC MOSFET, SiC diode, IGBT, Si MOSFET, thyristor/diode, modules? | `source_not_retrievable_automatically` | 0 / 2 / 0 | not_read |
 | [onsemi](#onsemi) | United States? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, thyristor/diode, modules? | `pilot` | 0 / 3 / 5 | yes |
 | [STMicroelectronics](#stmicroelectronics)? | Switzerland? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, thyristor/diode, modules? | `robots_not_readable` | 0 / 2 / 0 | not_read |
@@ -90,19 +90,18 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 ### Fuji Electric Co., Ltd.
 
 - Official site: https://www.fujielectric.com/
-- Datasheets: Product detail pages on https://products.fujielectric.com/en/semiconductor/detail/<PART>/ and the document library https://felib.fujielectric.co.jp/en/document_search?tab=semiconductor (both linked from the product-series pages on www.fujielectric.com)
-- Parametric tables: https://products.fujielectric.com/en/semiconductor/search/parametric/ (linked from www.fujielectric.com; not reachable from here)
-- Access (2026-12-19): www.fujielectric.com has no robots.txt (404) and its product-series pages were read. They list the parts but link to products.fujielectric.com and felib.fujielectric.co.jp for details and documents; neither host is allowed in this environment, so no datasheet was retrieved.
+- Datasheets: Each part page https://products.fujielectric.com/en/semiconductor/detail/<PART>/ links to a document page https://felib.fujielectric.co.jp/en/<...>/document_detail/<id>, where the PDF is downloaded after ticking 'I agree to the content' of the precautions for use (no login)
+- Parametric tables: https://products.fujielectric.com/en/semiconductor/search/parametric/ (linked from www.fujielectric.com; not tried)
+- Access (2026-12-19): www.fujielectric.com and products.fujielectric.com have no robots.txt (404); felib.fujielectric.co.jp/robots.txt was read and does not disallow the document pages. One part page and its document page were read. The download is offered only after the reader agrees to Fuji Electric's 'Cautions for using Company Information and Company Software (License Agreement)'; without that the download address redirects to itself. An automated session cannot agree to a licence agreement for the repository owner, so no datasheet was retrieved.
 - The maker's terms, read on 2026-12-19 at https://www.fujielectric.com/other/copyright.html: "Please note that in accordance with the copyright law, you are not permitted to copy, modify, reproduce or otherwise dispose of any such contents without the prior written consent of Fuji Electric." An excerpt, quoted as written. The page says more; read it at the URL. Not an interpretation and not a permission.
 - Rights status: `not_established`
 - Not verified on an official page: country
-- Host needed: `products.fujielectric.com`. Evidence: https://www.fujielectric.com/products/semiconductors_devices/semiconductor/product_series/model_power_modules_igbt_2pack.html links to https://products.fujielectric.com/en/semiconductor/detail/2MBI100XAA120-50/
-- Host needed: `felib.fujielectric.co.jp`. Evidence: the same page links to https://felib.fujielectric.co.jp/en/document_search?tab=semiconductor&product1[1]=P10011&region=en-glb (document library)
 - Official links for a download by hand:
   - https://products.fujielectric.com/en/semiconductor/detail/2MBI100XAA120-50/
+  - https://felib.fujielectric.co.jp/en/M10013/M20088/document_detail/9a0fbed0-7f73-4032-95e4-cd405a9cbe31?region=en-glb
   - https://products.fujielectric.com/en/semiconductor/detail/FGW40XS120C/
   - https://felib.fujielectric.co.jp/en/document_search?tab=semiconductor&region=en-glb
-- Note: Technologies as listed on the product-series pages read on www.fujielectric.com (IGBT modules, SiC modules, discrete IGBT, SiC SBD, power MOSFET).
+- Note: Technologies as listed on the product-series pages read on www.fujielectric.com (IGBT modules, SiC modules, discrete IGBT, SiC SBD, power MOSFET). The licence agreement shown on the datasheet download page (read on 2026-12-19 at the document page linked above) says: "You can use "Company Information" or "Company Software" only when you are using Company's product or you are examining the use of Company's product." Quoted as written; an excerpt, not an interpretation.
 
 <a id="microchip"></a>
 
