@@ -45,7 +45,7 @@ def build(out: Path, data: Path | None = None, contributed: Path | None = None) 
     shutil.copytree(ROOT / "site", out, ignore=shutil.ignore_patterns("README.md"))
     devices = database.list_devices(limit=1000)
     summary = database.summary()
-    summary["reviewed_devices"] = sum(d["review_status"] != "unreviewed" for d in devices)
+    summary["reviewed_devices"] = sum(d["review_status"] == "reviewed" for d in devices)
     summary["build"] = {
         "commit": _git("rev-parse", "HEAD"),
         "date": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),

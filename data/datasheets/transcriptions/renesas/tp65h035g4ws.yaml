@@ -1,0 +1,767 @@
+schema: aipe-datasheet-transcription/0.2
+manufacturer: Renesas
+part_number: TP65H035G4WS
+technology: GaN
+integration: discrete
+package: TO-247 (3 lead, source tab)
+configuration: 'single switch (cascode: GaN HEMT with low-voltage silicon MOSFET)'
+datasheet:
+  url: https://www.renesas.com/en/document/dst/tp65h035g4ws-datasheet?r=25565393
+  document_id: TP65H035G4WS.v3.6
+  revision: v3.6
+  date: Jan 08, 2024
+  pages: 13
+  sha256: 6cd26bbd035c7907ba359abcb8ec1a429863d9b07a20d1bd52b4547f562a91fc
+  retrieved_on: '2026-12-19'
+transcribed_on: '2026-12-19'
+method: automated reading of the text layer (pdftotext -layout); page images consulted for unclear rows
+review:
+  status: machine_transcribed
+values:
+- quantity: vds_max
+  symbol: VDSS
+  max: 650
+  unit: V
+  conditions: {}
+  conditions_printed: Drain to source voltage (TJ = -55°C to 150°C)
+  locator:
+    page: 2
+    table: Absolute Maximum Ratings
+- quantity: vgs_max
+  symbol: VGSS
+  max: 20
+  unit: V
+  conditions: &id001
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Gate to source voltage, printed ±20; (Tc=25°C unless otherwise stated.)
+  locator: &id002
+    page: 2
+    table: Absolute Maximum Ratings
+  flags: &id003
+  - conditions_inherited_from_header
+- quantity: vgs_min
+  symbol: VGSS
+  min: -20
+  unit: V
+  conditions: *id001
+  conditions_printed: Gate to source voltage, printed ±20; (Tc=25°C unless otherwise stated.)
+  locator: *id002
+  flags: *id003
+- quantity: pd_max
+  symbol: PD
+  max: 156
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Maximum power dissipation @TC=25°C
+  locator:
+    page: 2
+    table: Absolute Maximum Ratings
+- quantity: id_max
+  symbol: ID
+  max: 46
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Continuous drain current @TC=25°C (c); c. For increased stability at high current operation,
+    see Circuit Implementation on page 3
+  locator:
+    page: 2
+    table: Absolute Maximum Ratings
+- quantity: id_max
+  symbol: ID
+  max: 29
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Continuous drain current @TC=100°C (c); c. For increased stability at high current operation,
+    see Circuit Implementation on page 3
+  locator:
+    page: 2
+    table: Absolute Maximum Ratings
+- quantity: id_pulse_max
+  symbol: IDM
+  max: 240
+  unit: A
+  conditions:
+    pulse_width:
+      value: 10
+      unit: µs
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Pulsed drain current (pulse width: 10µs); (Tc=25°C unless otherwise stated.)'
+  locator:
+    page: 2
+    table: Absolute Maximum Ratings
+  flags:
+  - conditions_inherited_from_header
+- quantity: tj_max
+  symbol: TJ
+  max: 150
+  unit: °C
+  conditions: {}
+  conditions_printed: Operating temperature, Junction, printed -55 to +150
+  locator:
+    page: 2
+    table: Absolute Maximum Ratings
+- quantity: tj_min
+  symbol: TJ
+  min: -55
+  unit: °C
+  conditions: {}
+  conditions_printed: Operating temperature, Junction, printed -55 to +150
+  locator:
+    page: 2
+    table: Absolute Maximum Ratings
+- quantity: rth_jc
+  symbol: RΘJC
+  typ: 0.8
+  unit: °C/W
+  conditions: {}
+  conditions_printed: Junction-to-case; column headed 'Typical'
+  locator:
+    page: 2
+    table: Thermal Resistance
+- quantity: rth_ja
+  symbol: RΘJA
+  typ: 40
+  unit: °C/W
+  conditions: {}
+  conditions_printed: Junction-to-ambient; column headed 'Typical'
+  locator:
+    page: 2
+    table: Thermal Resistance
+- quantity: vgs_th
+  symbol: VGS(th)
+  min: 3.3
+  typ: 4
+  max: 4.8
+  unit: V
+  conditions:
+    drain_current:
+      value: 1
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS=VGS, ID=1mA; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: rds_on
+  symbol: RDS(on)eff
+  typ: 35
+  max: 41
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 10
+      unit: V
+    drain_current:
+      value: 30
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS=10V, ID=30A; (f) Dynamic RDS(on), 100% tested; see Figures 20 and 21 for test circuit
+    and conditions; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+  note: printed as RDS(on)eff, the dynamic on-resistance
+- quantity: rds_on
+  symbol: RDS(on)eff
+  typ: 72
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 10
+      unit: V
+    drain_current:
+      value: 30
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: VGS=10V, ID=30A, TJ=150°C; (f) Dynamic RDS(on), 100% tested; see Figures 20 and 21 for test
+    circuit and conditions
+  locator:
+    page: 4
+    table: Electrical Parameters
+  note: printed as RDS(on)eff, the dynamic on-resistance
+- quantity: idss
+  symbol: IDSS
+  typ: 3
+  max: 30
+  unit: µA
+  conditions:
+    drain_source_voltage:
+      value: 650
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS=650V, VGS=0V; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: idss
+  symbol: IDSS
+  typ: 20
+  unit: µA
+  conditions:
+    drain_source_voltage:
+      value: 650
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: VDS=650V, VGS=0V, TJ=150°C
+  locator:
+    page: 4
+    table: Electrical Parameters
+- quantity: igss
+  symbol: IGSS
+  max: 400
+  unit: nA
+  conditions:
+    gate_voltage:
+      value: 20
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Gate-to-source forward leakage current, VGS=20V; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: igss
+  symbol: IGSS
+  max: -400
+  unit: nA
+  conditions:
+    gate_voltage:
+      value: -20
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Gate-to-source reverse leakage current, VGS=-20V; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+  note: the Max column prints -400
+- quantity: ciss
+  symbol: CISS
+  typ: 1500
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 400
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS=0V, VDS=400V, f=1MHz; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: coss
+  symbol: COSS
+  typ: 147
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 400
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS=0V, VDS=400V, f=1MHz; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: crss
+  symbol: CRSS
+  typ: 5
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 400
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS=0V, VDS=400V, f=1MHz; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: co_er
+  symbol: CO(er)
+  typ: 220
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS=0V, VDS=0V to 400V; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: co_tr
+  symbol: CO(tr)
+  typ: 380
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS=0V, VDS=0V to 400V; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: qg_total
+  symbol: QG
+  typ: 22
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 10
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    drain_current:
+      value: 32
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS=400V, VGS=0V to 10V, ID=32A; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgs
+  symbol: QGS
+  typ: 8.4
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 10
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    drain_current:
+      value: 32
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS=400V, VGS=0V to 10V, ID=32A; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgd
+  symbol: QGD
+  typ: 6.6
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 10
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    drain_current:
+      value: 32
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS=400V, VGS=0V to 10V, ID=32A; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: qoss
+  symbol: QOSS
+  typ: 150
+  unit: nC
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS=0V, VDS=0V to 400V; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_on
+  symbol: tD(on)
+  typ: 60
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 12
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance:
+      value: 30
+      unit: Ω
+    drain_current:
+      value: 32
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS=400V, VGS=0V to 12V, RG=30Ω, ID=32A, ZFB=240Ω at 100MHz (See Figure 15); (TJ=25°C unless
+    otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: tr
+  symbol: tR
+  typ: 10
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 12
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance:
+      value: 30
+      unit: Ω
+    drain_current:
+      value: 32
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS=400V, VGS=0V to 12V, RG=30Ω, ID=32A, ZFB=240Ω at 100MHz (See Figure 15); (TJ=25°C unless
+    otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_off
+  symbol: tD(off)
+  typ: 94
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 12
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance:
+      value: 30
+      unit: Ω
+    drain_current:
+      value: 32
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS=400V, VGS=0V to 12V, RG=30Ω, ID=32A, ZFB=240Ω at 100MHz (See Figure 15); (TJ=25°C unless
+    otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: tf
+  symbol: tF
+  typ: 10
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 12
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance:
+      value: 30
+      unit: Ω
+    drain_current:
+      value: 32
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS=400V, VGS=0V to 12V, RG=30Ω, ID=32A, ZFB=240Ω at 100MHz (See Figure 15); (TJ=25°C unless
+    otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+- quantity: eoff
+  symbol: Eoff
+  typ: 63
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 12
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance:
+      value: 30
+      unit: Ω
+    drain_current:
+      value: 32
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS=400V, VGS=0V to 12V, RG=30Ω, ID=32A, ZFB=180Ω at 100MHz; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+  note: the text layer drops the micro sign here; unit taken from the rendered page
+- quantity: eon
+  symbol: Eon
+  typ: 175
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 12
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance:
+      value: 30
+      unit: Ω
+    drain_current:
+      value: 32
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS=400V, VGS=0V to 12V, RG=30Ω, ID=32A, ZFB=180Ω at 100MHz; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 4
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+  note: the text layer drops the micro sign here; unit taken from the rendered page
+- quantity: vsd
+  symbol: VSD
+  typ: 1.8
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    source_current:
+      value: 32
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS=0V, IS=32A; (i) Includes dynamic RDS(on) effect; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 5
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+  note: printed as 'Reverse voltage'
+- quantity: vsd
+  symbol: VSD
+  typ: 1.3
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    source_current:
+      value: 16
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS=0V, IS=16A; (i) Includes dynamic RDS(on) effect; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 5
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+  note: printed as 'Reverse voltage'
+- quantity: trr
+  symbol: tRR
+  typ: 59
+  unit: ns
+  conditions:
+    source_current:
+      value: 32
+      unit: A
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IS=32A, VDD=400V, di/dt=1000A/µs; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 5
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+  note: the text layer prints di/dt=1000A/s; the rendered page prints A/µs
+- quantity: qrr
+  symbol: QRR
+  typ: 0
+  unit: nC
+  conditions:
+    source_current:
+      value: 32
+      unit: A
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IS=32A, VDD=400V, di/dt=1000A/µs; (TJ=25°C unless otherwise stated)
+  locator:
+    page: 5
+    table: Electrical Parameters
+  flags:
+  - conditions_inherited_from_header
+  note: the table prints 0; a note 'j. Excludes Qoss.' stands under the table without a marker on a row
+absent:
+- quantity: eoss
+  reason: stated_only_as_figure
+  note: Figure 6. Typical COSS Stored Energy
+- quantity: rg_internal
+  reason: not_stated_in_source
+  note: RG appears only as the external gate resistor of the test circuit
+- quantity: irrm
+  reason: not_stated_in_source
+notes:
+- Page 1 carries the line 'Specifications in this document are tentative and subject to change'.
+- 'Printed in tables but without a quantity key, not transcribed: transient drain to source voltage VDSS(TR) non-repetitive
+  800 V (a. In off-state, spike duration < 30ms, Non-repetitive) and repetitive 750 V (b. off-state, spike duration
+  <5µs); drain-source voltage VDSS(BL) min 650 V (VGS=0V); gate threshold temperature coefficient typ -6.5 mV/°C;
+  reverse current IS max 29.5 A (VGS=0V, TC=100°C, ≤25% duty cycle); case and storage temperature -55 to +150 °C;
+  the recommended external gate circuit on page 3.'
+- The on-resistance is printed as RDS(on)eff (dynamic on-resistance) and is entered as rds_on.
+- The Key Specifications on page 1 repeat VDSS 650 V, VDSS(TR) 800 V, RDS(on)eff max 41 mΩ, QOSS typ 150 nC, QG
+  typ 22 nC.
+- The text layer prints the units of Eoff and Eon as 'J' and of di/dt as 'A/s'; the rendered pages 4 and 5 print
+  µJ and A/µs.

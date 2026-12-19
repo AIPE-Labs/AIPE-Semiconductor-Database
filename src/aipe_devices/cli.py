@@ -96,7 +96,7 @@ def main(argv=None):
     listing.add_argument("--manufacturer")
     listing.add_argument("--technology")
     listing.add_argument("--integration", choices=["discrete", "module"])
-    listing.add_argument("--collection", choices=["canonical", "candidate"])
+    listing.add_argument("--collection", choices=["canonical", "candidate", "datasheet"])
     listing.add_argument("--limit", type=int, default=20)
     validator = commands.add_parser("validate-package")
     validator.add_argument("manifest", type=Path)

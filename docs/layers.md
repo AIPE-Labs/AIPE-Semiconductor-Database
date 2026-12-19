@@ -14,14 +14,17 @@ loss or chooses a device.
 | `normalizers/`, `importers/`, `exporters/`, `migration/` | Into and out of the record format: PLECS XML, library files, datasheet transcriptions; PLECS, MATLAB, JSON, Core candidate |
 | `repository/`, `storage/` | Reading and writing record files and artifacts |
 | `services/validation/`, `services/coverage/`, `services/lineage.py` | Checks on records: shape, engineering rules, what evidence is present, what depends on what |
+| `importers/datasheet/tier.py`, `manufacturers.py` | The datasheet tier (one transcription per datasheet, review status, absent reasons) and the manufacturer register |
 | `measurement/`, `contribution.py` | Measurement requests and packages; community contributions and their status |
 | `api.py`, `mcp/` | The read-only query interface and its MCP server |
 | `visualization/`, `explorer.py` | Chart specifications of stored curves |
 
 Data: `data/raw/` (original files), `data/canonical/` (the corpus), `data/candidates/`
-(datasheet transcriptions), `data/contributed/` (community data), `data/rights.json` (the
-repository owner's determinations about third-party data). A built wheel carries the
-canonical and candidate records and the rights register as `aipe_devices/_bundled`.
+(hand-curated datasheet transcriptions), `data/datasheets/` (the datasheet tier),
+`data/contributed/` (community data), `data/rights.json` (the repository owner's
+determinations about third-party data), `data/manufacturers.json` (the manufacturer
+register). A built wheel carries the canonical, candidate and datasheet records, the rights
+register and the manufacturer register as `aipe_devices/_bundled`.
 
 ## Evaluation layer: loss and screening
 

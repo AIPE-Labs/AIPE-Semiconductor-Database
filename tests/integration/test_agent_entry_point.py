@@ -40,7 +40,13 @@ def test_every_value_carries_unit_class_source_and_rights(db):
         for entry in device["records"]:
             record = db.get_values(item["device_id"], entry["record_id"], limit=1)
             assert record["data_class"] != "unknown"
-            assert record["review_status"] == "unreviewed"
+            # No record has been reviewed by a person; the datasheet tier says who checked it.
+            allowed = (
+                {"machine_transcribed", "sample_checked"}
+                if item["collection"] == "datasheet"
+                else {"unreviewed"}
+            )
+            assert record["review_status"] in allowed
             assert record["sources"], entry["record_id"]
             expected = (
                 "redistribution_permitted_by_repository_owner"

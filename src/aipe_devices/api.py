@@ -36,6 +36,13 @@ COLLECTIONS = {
         "candidates/records",
         "Unreviewed datasheet transcriptions. Never canonical evidence.",
     ),
+    "datasheet": (
+        "datasheets/records",
+        "Datasheet tier: values transcribed by machine from manufacturers' datasheets, one "
+        "record per datasheet. Never canonical evidence. review_status says who checked the "
+        "record: machine_transcribed (nobody), sample_checked (an automated second reading, "
+        "no person) or reviewed (a named person). Rights not established.",
+    ),
 }
 RIGHTS_NOTE = (
     "Redistribution and commercial-use rights are not established: the owner has given "
@@ -435,6 +442,10 @@ class Database:
                 "devices": len(items),
                 "manufacturers": sorted({d["identity"]["manufacturer"] for d in items}),
                 "records_by_data_class": classes,
+                "devices_by_review_status": {
+                    status: sum(d["quality"]["review_status"] == status for d in items)
+                    for status in sorted({d["quality"]["review_status"] for d in items})
+                },
             }
         return {
             "database": "AIPE Semiconductor Database",

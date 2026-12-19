@@ -14,7 +14,7 @@ def site(tmp_path_factory):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     out = tmp_path_factory.mktemp("site") / "out"
-    assert module.build(out)["devices"] == 182
+    assert module.build(out)["devices"] == 209
     return out
 
 
@@ -27,14 +27,14 @@ def test_summary_and_index(site):
     assert summary["measured_records"] == 0 and summary["reviewed_devices"] == 0
     assert summary["collections"]["canonical"]["devices"] == 163
     devices = read(site, "devices.json")
-    assert len(devices) == 182
+    assert len(devices) == 209
     assert all((site / "data/devices" / f"{d['device_id']}.json").is_file() for d in devices)
 
 
 def test_every_device_file_states_source_and_rights(site):
     for path in sorted((site / "data/devices").glob("*.json")):
         device = json.loads(path.read_text(encoding="utf-8"))
-        assert device["sources"] and device["review_status"] == "unreviewed"
+        assert device["sources"] and device["review_status"] != "reviewed"
         expected = (
             "redistribution_permitted_by_repository_owner"
             if device["collection"] == "canonical"
