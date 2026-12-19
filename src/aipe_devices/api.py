@@ -44,6 +44,21 @@ COLLECTIONS = {
         "no person) or reviewed (a named person). Rights not established.",
     ),
 }
+TIER_INDEX = "datasheets/index.json"
+TIER_NOT_INSTALLED = (
+    "The datasheet tier's records are not installed: the package carries only their index "
+    "(which parts exist, who checked them, what is missing). The values are in the data asset "
+    "of the release, aipe-semiconductor-data-<version>.zip on "
+    "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/releases ; unpack it and set "
+    "AIPE_DEVICES_DATA to its data/ directory. In a checkout, run "
+    "python scripts/generate_datasheet_records.py."
+)
+TERMS_NOTE = (
+    "The data owner's published terms were read and restrict reuse of its site content; no "
+    "consent was obtained and no licence is named. The terms are quoted with URL and date in "
+    "the manufacturer register. Use the value for your own engineering work and cite the "
+    "source; do not republish it as a dataset."
+)
 RIGHTS_NOTE = (
     "Redistribution and commercial-use rights are not established: the owner has given "
     "no licence. Use the value for your own engineering work and cite the source; do not "
@@ -313,7 +328,46 @@ class Database:
                 and determination["data_owner"] == access.get("owner")
             ):
                 return _rights(access, determination)
-        return _rights(access)
+        rights = _rights(access)
+        if rights["status"] == "not_established" and source["kind"] == "manufacturer":
+            if self._terms_restrict(access.get("owner") or ""):
+                rights = rights | {
+                    "status": "source_terms_restrict_reuse_no_consent",
+                    "note": TERMS_NOTE,
+                }
+        return rights
+
+    @cached_property
+    def _makers_with_restrictive_terms(self) -> list[tuple[str, str]]:
+        """(id, name) of makers whose own terms were read and restrict reuse (``manufacturers.json``)."""
+        path = self.root / "manufacturers.json"
+        if not path.is_file():
+            return []
+        return [
+            (maker["id"].replace("-", " "), maker["name"].casefold())
+            for maker in json.loads(path.read_text(encoding="utf-8"))["manufacturers"]
+            if maker["rights_status"] == "source_terms_restrict_reuse_no_consent"
+        ]
+
+    def _terms_restrict(self, owner: str) -> bool:
+        key = owner.casefold()
+        return bool(key) and any(
+            key == n or n.startswith(key + " ") or key.startswith(n)
+            for names in self._makers_with_restrictive_terms
+            for n in names
+        )
+
+    @cached_property
+    def _tier_index(self) -> list[dict]:
+        path = self.root / TIER_INDEX
+        if not path.is_file():
+            return []
+        return json.loads(path.read_text(encoding="utf-8"))["records"]
+
+    @cached_property
+    def tier_installed(self) -> bool:
+        """Whether the datasheet tier's records are present, or only their index."""
+        return any(name == "datasheet" for name, _ in self._devices.values())
 
     def _sources(self, collection: str, sources) -> list[dict]:
         return [_source(s, self._source_rights(collection, s)) for s in sources]
@@ -354,6 +408,11 @@ class Database:
         if matches:
             ids = ", ".join(item[1]["device_id"] for item in matches)
             raise QueryError("ambiguous", f"'{device}' matches several records: {ids}")
+        if not self.tier_installed and any(
+            key in {r["device_id"].casefold(), r["part_number"].casefold()}
+            for r in self._tier_index
+        ):
+            raise QueryError("data_not_installed", TIER_NOT_INSTALLED)
         raise QueryError(
             "not_found", f"No device '{device}'. Use list_devices to see what is available."
         )
@@ -437,6 +496,21 @@ class Database:
                 for _, _, record in self._records(device):
                     origin = record["provenance"]["origin"]
                     classes[origin] = classes.get(origin, 0) + 1
+            if name == "datasheet" and not self.tier_installed and self._tier_index:
+                index = self._tier_index
+                collections[name] = {
+                    "description": description,
+                    "devices": len(index),
+                    "manufacturers": sorted({r["manufacturer"] for r in index}),
+                    "records_by_data_class": {},
+                    "records_installed": False,
+                    "note": TIER_NOT_INSTALLED,
+                    "devices_by_review_status": {
+                        status: sum(r["review_status"] == status for r in index)
+                        for status in sorted({r["review_status"] for r in index})
+                    },
+                }
+                continue
             collections[name] = {
                 "description": description,
                 "devices": len(items),
@@ -544,6 +618,35 @@ class Database:
                     "review_status": device["quality"]["review_status"],
                 }
             )
+        if not self.tier_installed and collection in (None, "datasheet"):
+            for r in self._tier_index:
+                text = " ".join([r["device_id"], r["manufacturer"], r["part_number"]]).casefold()
+                if (
+                    (query and query.casefold() not in text)
+                    or (manufacturer and manufacturer.casefold() != r["manufacturer"].casefold())
+                    or (technology and technology.casefold() != r["technology"].casefold())
+                    or (integration and integration != r["integration"])
+                ):
+                    continue
+                out.append(
+                    {
+                        "device_id": r["device_id"],
+                        "manufacturer": r["manufacturer"],
+                        "part_number": r["part_number"],
+                        "technology": r["technology"],
+                        "integration": r["integration"],
+                        "collection": "datasheet",
+                        "data_classes": ["manufacturer_datasheet"],
+                        "review_status": r["review_status"],
+                        "rights_status": [
+                            "source_terms_restrict_reuse_no_consent"
+                            if self._terms_restrict(r["manufacturer"])
+                            else "not_established"
+                        ],
+                        "records_installed": False,
+                        "note": "Listed from the index; the values are in the release data asset.",
+                    }
+                )
         return out[: max(1, min(limit, 1000))]
 
     def get_device(self, device: str) -> dict:

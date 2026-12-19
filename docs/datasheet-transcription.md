@@ -70,13 +70,21 @@ enter and under which key. The rules below close those gaps.
     ratings are separate entries; the transient one carries its pulse condition in
     `conditions_printed` and the flag `transient_rating`.
 14. **A value without a column.** In a table with a single "Value" column: an absolute maximum
-    rating is `max` (a lower limit `min`); a thermal resistance or energy printed that way is
-    `max` only if the table says so, otherwise `typ` with the flag `single_value_column`. A value
-    that stands only in a key-parameter or summary box is entered as `typ` with the flag
-    `from_summary_table`, and only when no table row prints the quantity.
-15. **No rating row for the blocking voltage.** When the maximum ratings print no VDS or VCES,
-    the breakdown-voltage row is entered under `vds_max` / `vces_max` in its printed column
-    (usually `min`) with its printed symbol. "VDS at Tj,max" from a summary box is not entered.
+    rating is `max` (a lower limit `min`). Any other value printed without a min/typ/max column
+    is entered as `value` (a bare value; the record keeps it as "unspecified") with the flag
+    `single_value_column`; no column is invented for it. A row whose label itself says "typ" or
+    "max" goes into that column.
+    **Summary tables.** A quantity that a datasheet prints in a table only in its summary or
+    key-parameter table is entered from there, with that table as locator and the flag
+    `printed_in_summary_table_only`, in the column the table prints or as `value` when it prints
+    none. A quantity printed both in the summary and in a proper table is entered once, from the
+    proper table. `not_stated_in_source` means that no table of the document prints the
+    quantity.
+15. **Rating and breakdown voltage are two quantities.** `vds_max` / `vces_max` come from the
+    maximum-ratings table, or, when that table has no such row, from the summary table (rule
+    14). The breakdown-voltage row of the characteristics (V(BR)DSS, BVDSS, V(BR)CES) is
+    `vbr_dss` / `vbr_ces` in its printed column. A voltage "at Tj,max" printed beside a lower
+    rating is not the rating and is named in `notes`.
 16. **Printed in a column that looks wrong.** A rating printed in the "Typ." column, or a
     leakage with only a typical value at high temperature, is entered in the printed column.
 17. **Diode current ratings.** `if_max`, `if_pulse_max` and `ifsm` are used for a diode product,
@@ -100,6 +108,17 @@ enter and under which key. The rules below close those gaps.
 23. **What has no key** (breakdown voltage coefficient, transconductance, avalanche current,
     dv/dt ratings, I²t, NTC, torque, storage temperature) is listed in `notes`, not forced into
     a key.
+
+## Added with the first batch (SiC MOSFET, discrete)
+
+24. **More keys.** Breakdown voltage (`vbr_dss`, `vbr_ces`), avalanche ratings (`eas`, `ear`,
+    `ias`), dv/dt ruggedness (`dv_dt_max`), module lead resistance (`r_lead`) and NTC values
+    (`ntc_r25`, `ntc_b`) have keys. For a MOSFET the body-diode current ratings (`if_max`,
+    `if_pulse_max`), `vbr_dss` and `eas` are expected: transcribed, or absent with a reason.
+25. **What the record format cannot hold.** Transconductance (siemens) and I²t (A²s) have no
+    unit in domain schema 3.0.0. They are named in `notes` and not entered.
+26. **A datasheet that cannot be retrieved** still gets a record: identity and document URL,
+    no values, every expected quantity absent as `source_not_retrievable`.
 
 ## Example
 

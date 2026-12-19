@@ -94,6 +94,8 @@
   function rightsLine(r) {
     if (r.status === "not_established")
       return "Rights not established" + (r.owner ? " (owner: " + esc(r.owner) + ")" : "") + ": no licence has been given.";
+    if (r.status === "source_terms_restrict_reuse_no_consent")
+      return "Rights not established" + (r.owner ? " (owner: " + esc(r.owner) + ")" : "") + ": the owner's published terms restrict reuse and no consent was obtained.";
     if (r.status === "redistribution_permitted_by_repository_owner")
       return "Redistribution permitted by the repository owner's determination of " + esc(r.determination.determined_on) +
         (r.owner ? " (data owner: " + esc(r.owner) + ")" : "") + "; no licence is named.";
@@ -110,11 +112,12 @@
         ". The values are AIPE's rearrangement of the manufacturer's model data in SI units: model values, not measurements. Rights holders can request correction or removal through " +
         '<a href="' + REPO + '/issues">an issue</a>. See <a href="' + REPO + '/blob/main/LICENSING.md">Licensing and data rights</a>.</div>';
     }
-    var open = sources.filter(function (s) { return s.rights.status === "not_established"; });
+    var open = sources.filter(function (s) { return s.rights.status === "not_established" || s.rights.status === "source_terms_restrict_reuse_no_consent"; });
+    var restricted = open.some(function (s) { return s.rights.status === "source_terms_restrict_reuse_no_consent"; });
     if (!open.length) return "";
     var owners = open.map(function (s) { return s.rights.owner; }).filter(function (o, i, a) { return o && a.indexOf(o) === i; });
     return '<div class="notice"><strong>Redistribution rights not established.</strong> These values come from ' +
-      esc(owners.join(", ") || "a third party") + ", who has given no licence for them. They are shown here with their source so that they can be " +
+      esc(owners.join(", ") || "a third party") + ", who has given no licence for them" + (restricted ? "; the owner's published terms were read and restrict reuse of its site content, and no consent was obtained" : "") + ". They are shown here with their source so that they can be " +
       "checked and cited; do not republish them as a dataset. Rights holders can request correction or removal through " +
       '<a href="' + REPO + '/issues">an issue</a>. See <a href="' + REPO + '/blob/main/LICENSING.md">Licensing and data rights</a>.</div>';
   }

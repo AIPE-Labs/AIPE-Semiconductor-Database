@@ -2,7 +2,8 @@
 an installed package works without a checkout.
 
 Bundled: ``data/canonical`` (the 163 records), ``data/candidates/records`` (the datasheet
-candidates), ``data/datasheets/records`` (the datasheet tier), ``data/contributed``,
+candidates), ``data/datasheets/index.json`` (the index of the datasheet tier; its records ship in the
+release data asset), ``data/contributed``,
 ``data/rights.json`` and ``data/manufacturers.json``. Not bundled: the original
 manufacturer files under ``data/raw`` and the ``legacy`` conversions.
 """
@@ -17,7 +18,7 @@ ROOT = Path(__file__).resolve().parent
 BUNDLED = (
     "canonical",
     "candidates/records",
-    "datasheets/records",
+    "datasheets/index.json",
     "contributed",
     "rights.json",
     "manufacturers.json",

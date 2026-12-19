@@ -83,7 +83,9 @@ class Manufacturer(Model):
     parametric_tables_at: str | None
     access: Access
     terms_of_reuse: Terms
-    rights_status: Literal["not_established", "stated_by_owner"]
+    rights_status: Literal[
+        "not_established", "source_terms_restrict_reuse_no_consent", "stated_by_owner"
+    ]
     status: Status
     not_verified: tuple[str, ...]
     manual_download_links: tuple[str, ...]
@@ -95,6 +97,9 @@ class Manufacturer(Model):
     def honest(self):
         if self.status == "placeholder" and self.access.checked_on is not None:
             raise ValueError(f"{self.id}: a place-holder has not been checked")
+        restrict = self.rights_status == "source_terms_restrict_reuse_no_consent"
+        if restrict and self.terms_of_reuse.status != "read":
+            raise ValueError(f"{self.id}: this rights status needs the terms that were read")
         if self.name_source is None and "name" not in self.not_verified:
             raise ValueError(f"{self.id}: a name without a source is not verified")
         return self
@@ -133,15 +138,25 @@ def _same_maker(maker: Manufacturer, name: str) -> bool:
 def count_records(register: Register, data_root: str | Path) -> dict[str, dict[str, int]]:
     """Records per maker and collection, counted from the record files."""
     counts = {m.id: dict.fromkeys(COLLECTION_DIRS, 0) for m in register.manufacturers}
+
+    def add(collection: str, name: str, where: str) -> None:
+        owners = [m for m in register.manufacturers if _same_maker(m, name)]
+        if len(owners) != 1:
+            raise ValueError(f"{where}: manufacturer '{name}' is not in the register")
+        counts[owners[0].id][collection] += 1
+
     for collection, folder in COLLECTION_DIRS.items():
+        if collection == "datasheet":  # its records are generated; the index is committed
+            index = Path(data_root) / "datasheets/index.json"
+            if index.is_file():
+                for row in json.loads(index.read_text(encoding="utf-8"))["records"]:
+                    add(collection, row["manufacturer"], row["device_id"])
+            continue
         for path in sorted((Path(data_root) / folder).glob("*.json")):
             if path.name.endswith(".dossier.json") or path.name == "index.json":
                 continue
             name = json.loads(path.read_text(encoding="utf-8"))["identity"]["manufacturer"]
-            owners = [m for m in register.manufacturers if _same_maker(m, name)]
-            if len(owners) != 1:
-                raise ValueError(f"{path.name}: manufacturer '{name}' is not in the register")
-            counts[owners[0].id][collection] += 1
+            add(collection, name, path.name)
     return counts
 
 
@@ -158,9 +173,11 @@ def render(register: Register) -> str:
         "",
         register.environment_note,
         "",
-        f"{len(makers)} makers, checked on {register.checked_on}. Rights in every maker's "
-        "datasheet values: **not established**. A rights holder can ask for correction or "
-        "removal through an issue on this repository.",
+        f"{len(makers)} makers, checked on {register.checked_on}. Rights in the makers' datasheet "
+        "values are in no case established. `source_terms_restrict_reuse_no_consent` means the "
+        "maker's published terms were read, they restrict reuse of its site content, and no "
+        "consent was obtained; `not_established` means its terms were not read. A rights holder "
+        "can ask for correction or removal through an issue on this repository.",
         "",
         "| Status | Meaning | Makers |",
         "| --- | --- | --- |",

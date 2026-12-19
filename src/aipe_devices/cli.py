@@ -159,6 +159,8 @@ def main(argv=None):
                 limit=args.limit,
             )
             for row in rows:
+                if row.get("records_installed") is False:
+                    continue  # listed from the datasheet tier's index; its rights status is there
                 sources = database.get_device(row["device_id"])["sources"]
                 row["rights_status"] = sorted({s["rights"]["status"] for s in sources})
         except QueryError as exc:

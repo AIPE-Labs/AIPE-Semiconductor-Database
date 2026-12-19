@@ -1,0 +1,879 @@
+schema: aipe-datasheet-transcription/0.2
+manufacturer: ROHM
+part_number: SCT3080KR
+technology: SiC_MOSFET
+integration: discrete
+package: TO-247-4L
+configuration: single switch
+datasheet:
+  url: https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct3080kr-e.pdf
+  document_id: TSQ50214-SCT3080KR
+  revision: Rev.003
+  date: 9.Nov.2022
+  pages: 17
+  sha256: 1721ca12a2c4834fa97abfc251e56e855c5adc7decae86ca1e7430fc145c6c9a
+  retrieved_on: '2026-12-19'
+transcribed_on: '2026-12-19'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vds_max
+  symbol: VDSS
+  max: 1200
+  unit: V
+  conditions: {}
+  conditions_printed: 'table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 1
+    table: Absolute maximum ratings (Tvj = 25°C unless otherwise specified)
+  note: Row "Drain - Source Voltage"
+- quantity: id_max
+  symbol: ID
+  max: 31
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Tc = 25°C; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 1
+    table: Absolute maximum ratings (Tvj = 25°C unless otherwise specified)
+  note: '*1 Limited by maximum Tvj and for Max. RthJC.'
+- quantity: id_max
+  symbol: ID
+  max: 22
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: 'Tc = 100°C; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 1
+    table: Absolute maximum ratings (Tvj = 25°C unless otherwise specified)
+  note: '*1 Limited by maximum Tvj and for Max. RthJC.'
+- quantity: id_pulse_max
+  symbol: ID,pulse
+  max: 77
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Tc = 25°C; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 1
+    table: Absolute maximum ratings (Tvj = 25°C unless otherwise specified)
+  note: Row "Pulsed Drain current (Tc = 25°C)"; *2 PW ≤ 10μs, Duty cycle ≤ 1% (the ≤ signs are read from the page image)
+- quantity: vgs_max
+  symbol: VGSS
+  max: 22
+  unit: V
+  conditions: {}
+  conditions_printed: 'DC; -4 to +22; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 1
+    table: Absolute maximum ratings (Tvj = 25°C unless otherwise specified)
+  note: Row "Gate - Source voltage (DC)", printed "-4 to +22"
+- quantity: vgs_min
+  symbol: VGSS
+  min: -4
+  unit: V
+  conditions: {}
+  conditions_printed: 'DC; -4 to +22; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 1
+    table: Absolute maximum ratings (Tvj = 25°C unless otherwise specified)
+  note: Row "Gate - Source voltage (DC)", printed "-4 to +22"
+- quantity: vgs_max
+  symbol: VGSS_surge
+  max: 26
+  unit: V
+  conditions: {}
+  conditions_printed: 'tsurge < 300ns; -4 to +26; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 1
+    table: Absolute maximum ratings (Tvj = 25°C unless otherwise specified)
+  flags:
+  - transient_rating
+  note: 'Surge rating: row "Gate - Source surge voltage (tsurge < 300ns)", printed "-4 to +26"; *3 Example of acceptable VGS waveform (page 4)'
+- quantity: vgs_min
+  symbol: VGSS_surge
+  min: -4
+  unit: V
+  conditions: {}
+  conditions_printed: 'tsurge < 300ns; -4 to +26; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 1
+    table: Absolute maximum ratings (Tvj = 25°C unless otherwise specified)
+  flags:
+  - transient_rating
+  note: 'Surge rating: row "Gate - Source surge voltage (tsurge < 300ns)", printed "-4 to +26"; *3 Example of acceptable VGS waveform (page 4)'
+- quantity: vgs_on_recommended
+  symbol: VGS_op
+  value: 18
+  unit: V
+  conditions: {}
+  conditions_printed: '0 / +18; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 1
+    table: Absolute maximum ratings (Tvj = 25°C unless otherwise specified)
+  flags:
+  - single_value_column
+  note: Row "Recommended drive voltage", printed "0 / +18" in the single Value column; *4 Please be advised not to use SiC-MOSFETs with VGS below 13V as doing so may cause thermal runaway.
+- quantity: vgs_off_recommended
+  symbol: VGS_op
+  value: 0
+  unit: V
+  conditions: {}
+  conditions_printed: '0 / +18; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 1
+    table: Absolute maximum ratings (Tvj = 25°C unless otherwise specified)
+  flags:
+  - single_value_column
+  note: Row "Recommended drive voltage", printed "0 / +18" in the single Value column; *4 Please be advised not to use SiC-MOSFETs with VGS below 13V as doing so may cause thermal runaway.
+- quantity: tj_max
+  symbol: Tvj
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: 'table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 1
+    table: Absolute maximum ratings (Tvj = 25°C unless otherwise specified)
+  note: Row "Virtual Junction temperature"
+- quantity: pd_max
+  symbol: PD
+  value: 165
+  unit: W
+  conditions: {}
+  conditions_printed: (none printed)
+  locator:
+    page: 1
+    table: untitled summary table at the top of page 1 (VDSS, RDS(on) (Typ.), ID, PD)
+  flags:
+  - printed_in_summary_table_only
+  note: PD is printed only in the summary table on page 1 (as "165W"), not in the absolute maximum ratings table; no conditions are printed with it; entered as typ per the summary-box rule
+- quantity: vbr_dss
+  symbol: V(BR)DSS
+  min: 1200
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_current:
+      value: 1
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0V, ID = 1mA, Tvj = 25°C; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+- quantity: vbr_dss
+  symbol: V(BR)DSS
+  min: 1200
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_current:
+      value: 1
+      unit: mA
+    junction_temperature:
+      value: -55
+      unit: °C
+  conditions_printed: 'VGS = 0V, ID = 1mA, Tvj = -55°C; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+- quantity: idss
+  symbol: IDSS
+  typ: 1
+  max: 10
+  unit: μA
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0V, VDS =1200V, Tvj = 25°C; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+- quantity: idss
+  symbol: IDSS
+  typ: 2
+  unit: μA
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: 'VGS = 0V, VDS =1200V, Tvj = 150°C; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+- quantity: igss
+  symbol: IGSS+
+  max: 100
+  unit: nA
+  conditions:
+    gate_voltage:
+      value: 22
+      unit: V
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = +22V, VDS = 0V; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: igss
+  symbol: IGSS-
+  max: -100
+  unit: nA
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = -4V, VDS = 0V; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: Printed as "-100" in the Max. column
+- quantity: vgs_th
+  symbol: VGS (th)
+  min: 2.7
+  max: 5.6
+  unit: V
+  conditions:
+    drain_source_voltage:
+      value: 10
+      unit: V
+    drain_current:
+      value: 5
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 10V, ID = 5mA; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 80
+  max: 104
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 10
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 18V, ID = 10A, Tvj = 25°C; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  note: '*5 Pulsed'
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 136
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 10
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: 'VGS = 18V, ID = 10A, Tvj = 150°C; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  note: '*5 Pulsed'
+- quantity: rg_internal
+  symbol: RG
+  typ: 12
+  unit: Ω
+  conditions:
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'f = 1MHz, open drain; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: Row "Gate input resistance"
+- quantity: rth_jc
+  symbol: RthJC
+  typ: 0.7
+  max: 0.91
+  unit: K/W
+  conditions: {}
+  conditions_printed: (none printed)
+  locator:
+    page: 2
+    table: Thermal resistance
+- quantity: ciss
+  symbol: Ciss
+  typ: 785
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 800
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0V, VDS = 800V, f = 1MHz; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: coss
+  symbol: Coss
+  typ: 75
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 800
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0V, VDS = 800V, f = 1MHz; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: crss
+  symbol: Crss
+  typ: 35
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 800
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0V, VDS = 800V, f = 1MHz; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: co_er
+  symbol: Co(er)
+  typ: 74
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0V, VDS = 0V to 600V; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: The voltage range VDS = 0V to 600V stays in conditions_printed
+- quantity: qg_total
+  symbol: Qg
+  typ: 60
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 10
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 600V, ID = 10A, VGS = 18V, See Fig. 1-1.; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: '*5 Pulsed'
+- quantity: qgs
+  symbol: Qgs
+  typ: 11
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 10
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 600V, ID = 10A, VGS = 18V, See Fig. 1-1.; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: '*5 Pulsed'
+- quantity: qgd
+  symbol: Qgd
+  typ: 31
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 10
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 600V, ID = 10A, VGS = 18V, See Fig. 1-1.; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: '*5 Pulsed'
+- quantity: td_on
+  symbol: td(on)
+  typ: 5
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 15
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    test_inductance:
+      value: 750
+      unit: μH
+    stray_inductance:
+      value: 50
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 600V, ID = 15A, VGS = 0V/+18V, RG = 0Ω, L = 750μH, Lσ = 50nH, Cσ = 10pF, See Fig. 2-1, 2-2, 2-3. Eon includes diode reverse recovery.; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: '*5 Pulsed'
+- quantity: tr
+  symbol: tr
+  typ: 14
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 15
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    test_inductance:
+      value: 750
+      unit: μH
+    stray_inductance:
+      value: 50
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 600V, ID = 15A, VGS = 0V/+18V, RG = 0Ω, L = 750μH, Lσ = 50nH, Cσ = 10pF, See Fig. 2-1, 2-2, 2-3. Eon includes diode reverse recovery.; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: '*5 Pulsed'
+- quantity: td_off
+  symbol: td(off)
+  typ: 19
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 15
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    test_inductance:
+      value: 750
+      unit: μH
+    stray_inductance:
+      value: 50
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 600V, ID = 15A, VGS = 0V/+18V, RG = 0Ω, L = 750μH, Lσ = 50nH, Cσ = 10pF, See Fig. 2-1, 2-2, 2-3. Eon includes diode reverse recovery.; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: '*5 Pulsed'
+- quantity: tf
+  symbol: tf
+  typ: 13
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 15
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    test_inductance:
+      value: 750
+      unit: μH
+    stray_inductance:
+      value: 50
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 600V, ID = 15A, VGS = 0V/+18V, RG = 0Ω, L = 750μH, Lσ = 50nH, Cσ = 10pF, See Fig. 2-1, 2-2, 2-3. Eon includes diode reverse recovery.; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: '*5 Pulsed'
+- quantity: eon
+  symbol: Eon
+  typ: 168
+  unit: μJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 15
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    test_inductance:
+      value: 750
+      unit: μH
+    stray_inductance:
+      value: 50
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 600V, ID = 15A, VGS = 0V/+18V, RG = 0Ω, L = 750μH, Lσ = 50nH, Cσ = 10pF, See Fig. 2-1, 2-2, 2-3. Eon includes diode reverse recovery.; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: '*5 Pulsed; Eon includes diode reverse recovery'
+- quantity: eoff
+  symbol: Eoff
+  typ: 21
+  unit: μJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 15
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    test_inductance:
+      value: 750
+      unit: μH
+    stray_inductance:
+      value: 50
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 600V, ID = 15A, VGS = 0V/+18V, RG = 0Ω, L = 750μH, Lσ = 50nH, Cσ = 10pF, See Fig. 2-1, 2-2, 2-3. Eon includes diode reverse recovery.; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: '*5 Pulsed'
+- quantity: if_max
+  symbol: IS
+  max: 31
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Tc = 25°C; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 4
+    table: Body diode electrical characteristics (Source-Drain) (Tvj = 25°C unless otherwise specified)
+  note: 'Body diode of the MOSFET: row "Body diode continuous, forward current"; *1 Limited by maximum Tvj and for Max. RthJC.'
+- quantity: if_pulse_max
+  symbol: ISM
+  max: 77
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Tc = 25°C; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 4
+    table: Body diode electrical characteristics (Source-Drain) (Tvj = 25°C unless otherwise specified)
+  note: 'Body diode of the MOSFET: row "Body diode direct current, pulsed"; *2 PW ≤ 10μs, Duty cycle ≤ 1% (the ≤ signs are read from the page image)'
+- quantity: vsd
+  symbol: VSD
+  typ: 3.2
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    source_current:
+      value: 10
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0V, IS = 10A; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 4
+    table: Body diode electrical characteristics (Source-Drain) (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: '*5 Pulsed'
+- quantity: trr
+  symbol: trr
+  typ: 17
+  unit: ns
+  conditions:
+    source_current:
+      value: 10
+      unit: A
+    reverse_voltage:
+      value: 600
+      unit: V
+    di_dt:
+      value: 2500
+      unit: A/μs
+    stray_inductance:
+      value: 50
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IF = 10A, VR = 600V, di/dt = 2500A/μs, Lσ = 50nH, Cσ = 10pF, See Fig. 3-1, 3-2.; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 4
+    table: Body diode electrical characteristics (Source-Drain) (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: '*5 Pulsed'
+- quantity: qrr
+  symbol: Qrr
+  typ: 261
+  unit: nC
+  conditions:
+    source_current:
+      value: 10
+      unit: A
+    reverse_voltage:
+      value: 600
+      unit: V
+    di_dt:
+      value: 2500
+      unit: A/μs
+    stray_inductance:
+      value: 50
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IF = 10A, VR = 600V, di/dt = 2500A/μs, Lσ = 50nH, Cσ = 10pF, See Fig. 3-1, 3-2.; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 4
+    table: Body diode electrical characteristics (Source-Drain) (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: '*5 Pulsed'
+- quantity: irrm
+  symbol: Irrm
+  typ: 26
+  unit: A
+  conditions:
+    source_current:
+      value: 10
+      unit: A
+    reverse_voltage:
+      value: 600
+      unit: V
+    di_dt:
+      value: 2500
+      unit: A/μs
+    stray_inductance:
+      value: 50
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IF = 10A, VR = 600V, di/dt = 2500A/μs, Lσ = 50nH, Cσ = 10pF, See Fig. 3-1, 3-2.; table header: Tvj = 25°C unless otherwise specified'
+  locator:
+    page: 4
+    table: Body diode electrical characteristics (Source-Drain) (Tvj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: '*5 Pulsed'
+absent:
+- quantity: eoss
+  reason: stated_only_as_figure
+  note: Fig.20 Coss Stored Energy
+- quantity: eas
+  reason: not_stated_in_source
+  note: No avalanche rating is printed; the document was searched for EAS and avalanche.
+notes:
+- The transconductance gfs (4.4 S typ. at VDS = 10V, ID = 10A; siemens has no unit in the record format), the storage temperature range Tstg (-55 to +175 °C) and the typical transient thermal network (Rth1..3, Cth1..3) have no quantity key; not entered.
+- PD (165W) is printed only in the untitled summary table on page 1; entered as typ with the flag from_summary_table.
+- Both the DC and the surge gate-source voltage ratings are entered as vgs_max / vgs_min; the surge entries carry the flag transient_rating.
+- The body-diode current ratings IS and ISM are entered as if_max and if_pulse_max.
+- Cσ of the switching and recovery tests has no condition name; it stays in conditions_printed.
+- The summary table on page 1 also prints VDSS, RDS(on) (Typ.) and ID; these are table rows elsewhere and are entered from there.
+- 'The degree sign in the table header on page 3 is rendered as a garbled glyph (text layer: "Tvj = 25C"); it is copied as 25°C like the same header on pages 2 and 4.'

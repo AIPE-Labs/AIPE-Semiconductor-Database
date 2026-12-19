@@ -7,6 +7,8 @@ import re
 import pytest
 from conftest import ROOT
 
+TIER = len(json.loads((ROOT / "data/datasheets/index.json").read_text(encoding="utf-8"))["records"])
+
 
 @pytest.fixture(scope="module")
 def site(tmp_path_factory):
@@ -14,7 +16,7 @@ def site(tmp_path_factory):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     out = tmp_path_factory.mktemp("site") / "out"
-    assert module.build(out)["devices"] == 209
+    assert module.build(out)["devices"] == 163 + 19 + TIER
     return out
 
 
@@ -27,7 +29,7 @@ def test_summary_and_index(site):
     assert summary["measured_records"] == 0 and summary["reviewed_devices"] == 0
     assert summary["collections"]["canonical"]["devices"] == 163
     devices = read(site, "devices.json")
-    assert len(devices) == 209
+    assert len(devices) == 163 + 19 + TIER
     assert all((site / "data/devices" / f"{d['device_id']}.json").is_file() for d in devices)
 
 
@@ -36,11 +38,11 @@ def test_every_device_file_states_source_and_rights(site):
         device = json.loads(path.read_text(encoding="utf-8"))
         assert device["sources"] and device["review_status"] != "reviewed"
         expected = (
-            "redistribution_permitted_by_repository_owner"
+            {"redistribution_permitted_by_repository_owner"}
             if device["collection"] == "canonical"
-            else "not_established"
+            else {"not_established", "source_terms_restrict_reuse_no_consent"}
         )
-        assert all(s["rights"]["status"] == expected for s in device["sources"])
+        assert all(s["rights"]["status"] in expected for s in device["sources"])
         assert (ROOT / device["record_path"]).is_file()
         for record in device["records"]:
             assert record["data_class"] in {"manufacturer_model", "manufacturer_datasheet"}

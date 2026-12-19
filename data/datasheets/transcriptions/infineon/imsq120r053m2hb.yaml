@@ -1,0 +1,1183 @@
+schema: aipe-datasheet-transcription/0.2
+manufacturer: Infineon
+part_number: IMSQ120R053M2HB
+technology: SiC_MOSFET
+integration: discrete
+package: PG-HDSOP-16-U03
+configuration: single switch with separate SiC Schottky diode in one package (boost topology)
+datasheet:
+  url: https://www.infineon.com/assets/row/public/documents/24/49/infineon-imsq120r053m2hb-datasheet-en.pdf
+  document_id: IFX-ABI931-003
+  revision: Revision 1.00
+  date: '2026-06-25'
+  pages: 20
+  sha256: 3560a39452dd745c66099aeb96397754da8ba4c41c1eeb29fa3c45781a87ca05
+  retrieved_on: '2026-12-19'
+transcribed_on: '2026-12-19'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: rth_ja
+  symbol: Rth(j-a)
+  max: 62
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 1 Characteristic values
+- quantity: rth_jc
+  symbol: Rth(j-c)
+  typ: 0.49
+  max: 0.64
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 1 Characteristic values
+  note: Row printed as 'MOSFET/body diode thermal resistance, junction-case'
+- quantity: vds_max
+  symbol: VDSS
+  max: 1200
+  unit: V
+  conditions: {}
+  conditions_printed: Tvj ≥ 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+- quantity: id_max
+  symbol: IDDC
+  max: 43
+  unit: A
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: for Rth(j-c,max), limited by Tvj(max), VGS = 18 V, Tc = 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+- quantity: id_max
+  symbol: IDDC
+  max: 31
+  unit: A
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: for Rth(j-c,max), limited by Tvj(max), VGS = 18 V, Tc = 100 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+- quantity: id_pulse_max
+  symbol: IDM
+  max: 155
+  unit: A
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+  conditions_printed: tp limited by Tvj(max), VGS = 18 V
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: 'Footnote 1: Verified by design.'
+- quantity: vgs_max
+  symbol: VGS
+  max: 25
+  unit: V
+  conditions: {}
+  conditions_printed: tp ≤ 0.5 µs, D < 0.01
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  flags:
+  - transient_rating
+  note: Printed as '-10/25' in one Values cell, row 'Gate-source voltage, max. transient voltage'
+- quantity: vgs_min
+  symbol: VGS
+  min: -10
+  unit: V
+  conditions: {}
+  conditions_printed: tp ≤ 0.5 µs, D < 0.01
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  flags:
+  - transient_rating
+  note: Printed as '-10/25' in one Values cell, row 'Gate-source voltage, max. transient voltage'
+- quantity: vgs_max
+  symbol: VGS
+  max: 23
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: 'Printed as ''-7/23'' in one Values cell, row ''Gate-source voltage, max. static voltage''; footnote 2 to the row: The maximum gate-source voltage in the application design should be in accordance to IPC-9592B.'
+- quantity: vgs_min
+  symbol: VGS
+  min: -7
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: 'Printed as ''-7/23'' in one Values cell, row ''Gate-source voltage, max. static voltage''; footnote 2 to the row: The maximum gate-source voltage in the application design should be in accordance to IPC-9592B.'
+- quantity: eas
+  symbol: EAS
+  max: 166
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 13.2
+      unit: A
+    dc_bus_voltage:
+      value: 50
+      unit: V
+    test_inductance:
+      value: 1.9
+      unit: mH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 13.2 A, VDD = 50 V, L = 1.9 mH, Tvj(start) = 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+- quantity: ear
+  symbol: EAR
+  max: 0.83
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 13.2
+      unit: A
+    dc_bus_voltage:
+      value: 50
+      unit: V
+    test_inductance:
+      value: 9.5
+      unit: µH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 13.2 A, VDD = 50 V, L = 9.5 µH, Tvj(start) = 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+- quantity: tsc
+  symbol: tSC
+  max: 2
+  unit: µs
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD ≤ 800 V, VDS,peak < 1200 V, VGS(on) = 15 V, Tvj(start) = 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: VDD ≤ 800 V and VDS,peak < 1200 V are bounds and stay in conditions_printed only
+- quantity: pd_max
+  symbol: Ptot
+  max: 234
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: limited by Tvj(max), Tc = 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+- quantity: pd_max
+  symbol: Ptot
+  max: 117
+  unit: W
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: limited by Tvj(max), Tc = 100 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+- quantity: vgs_on_recommended
+  symbol: VGS(on)
+  min: 15
+  max: 18
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 4
+    table: Table 3 Recommended values
+  note: Printed as the range '15...18' in one Values cell; entered as min and max
+- quantity: vgs_off_recommended
+  symbol: VGS(off)
+  min: -5
+  max: 0
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 4
+    table: Table 3 Recommended values
+  note: Printed as the range '-5...0' in one Values cell; entered as min and max
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 52.6
+  unit: mΩ
+  conditions:
+    drain_current:
+      value: 13.2
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_voltage_on:
+      value: 18
+      unit: V
+  conditions_printed: ID = 13.2 A, Tvj = 25 °C, VGS(on) = 18 V
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 65.64
+  unit: mΩ
+  conditions:
+    drain_current:
+      value: 13.2
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_voltage_on:
+      value: 15
+      unit: V
+  conditions_printed: ID = 13.2 A, Tvj = 25 °C, VGS(on) = 15 V
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 107.2
+  max: 138
+  unit: mΩ
+  conditions:
+    drain_current:
+      value: 13.2
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+    gate_voltage_on:
+      value: 18
+      unit: V
+  conditions_printed: ID = 13.2 A, Tvj = 150 °C, VGS(on) = 18 V
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 124.4
+  unit: mΩ
+  conditions:
+    drain_current:
+      value: 13.2
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_voltage_on:
+      value: 18
+      unit: V
+  conditions_printed: ID = 13.2 A, Tvj = 175 °C, VGS(on) = 18 V
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+- quantity: vgs_th
+  symbol: VGS(th)
+  min: 3.5
+  typ: 4.2
+  max: 5.1
+  unit: V
+  conditions:
+    drain_current:
+      value: 4.1
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 4.1 mA, VDS = VGS (tested after 1 ms pulse at VGS = 20 V), Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+- quantity: vgs_th
+  symbol: VGS(th)
+  typ: 3.2
+  unit: V
+  conditions:
+    drain_current:
+      value: 4.1
+      unit: mA
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 4.1 mA, VDS = VGS (tested after 1 ms pulse at VGS = 20 V), Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+- quantity: idss
+  symbol: IDSS
+  max: 20
+  unit: µA
+  conditions:
+    drain_source_voltage: &id001
+      value: 1200
+      unit: V
+    gate_voltage: &id002
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS = 1200 V, VGS = 0 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  note: Only a maximum is printed at 25 °C (checked on the page image)
+- quantity: idss
+  symbol: IDSS
+  typ: 1.9
+  unit: µA
+  conditions:
+    drain_source_voltage: *id001
+    gate_voltage: *id002
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VDS = 1200 V, VGS = 0 V, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  note: Only a typical value is printed at 175 °C (checked on the page image)
+- quantity: igss
+  symbol: IGSS
+  max: -120
+  unit: nA
+  conditions:
+    drain_source_voltage:
+      value: 0
+      unit: V
+    gate_voltage:
+      value: -10
+      unit: V
+  conditions_printed: VDS = 0 V, VGS = -10 V
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  note: -120 is printed in the Max. column
+- quantity: igss
+  symbol: IGSS
+  max: 120
+  unit: nA
+  conditions:
+    drain_source_voltage:
+      value: 0
+      unit: V
+    gate_voltage:
+      value: 23
+      unit: V
+  conditions_printed: VDS = 0 V, VGS = 23 V
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+- quantity: rg_internal
+  symbol: RG,int
+  typ: 8.5
+  unit: Ω
+  conditions:
+    measurement_frequency:
+      value: 1
+      unit: MHz
+  conditions_printed: f = 1 MHz, VAC = 25 mV
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+- quantity: ciss
+  symbol: Ciss
+  typ: 1010
+  unit: pF
+  conditions:
+    drain_source_voltage: &id003
+      value: 800
+      unit: V
+    gate_voltage: &id004
+      value: 0
+      unit: V
+    measurement_frequency: &id005
+      value: 100
+      unit: kHz
+  conditions_printed: VDS = 800 V, VGS = 0 V, f = 100 kHz, VAC = 25 mV
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+- quantity: coss
+  symbol: Coss
+  typ: 41
+  unit: pF
+  conditions:
+    drain_source_voltage: *id003
+    gate_voltage: *id004
+    measurement_frequency: *id005
+  conditions_printed: VDS = 800 V, VGS = 0 V, f = 100 kHz, VAC = 25 mV
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+- quantity: crss
+  symbol: Crss
+  typ: 4
+  unit: pF
+  conditions:
+    drain_source_voltage: *id003
+    gate_voltage: *id004
+    measurement_frequency: *id005
+  conditions_printed: VDS = 800 V, VGS = 0 V, f = 100 kHz, VAC = 25 mV
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+- quantity: eoss
+  symbol: Eoss
+  typ: 17
+  unit: µJ
+  conditions: {}
+  conditions_printed: Calculated based on Coss = f(VDD)
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  note: No voltage is printed in the row
+- quantity: qoss
+  symbol: Qoss
+  typ: 64.2
+  unit: nC
+  conditions: {}
+  conditions_printed: Calculated based on Coss = f(VDD)
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  note: No voltage is printed in the row
+- quantity: co_er
+  symbol: Co(er)
+  typ: 53.1
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+  conditions_printed: VDS = 0...800 V, VGS = 0 V, Calculated based on Eoss
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  note: The voltage range VDS = 0...800 V stays in conditions_printed only
+- quantity: co_tr
+  symbol: Co(tr)
+  typ: 80.3
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+  conditions_printed: ID = constant, VDS = 0...800 V, VGS = 0 V, Calculated based on Qoss
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  note: The voltage range VDS = 0...800 V stays in conditions_printed only
+- quantity: qg_total
+  symbol: QG
+  typ: 28
+  unit: nC
+  conditions:
+    dc_bus_voltage: &id006
+      value: 800
+      unit: V
+    drain_current: &id007
+      value: 13.2
+      unit: A
+    gate_voltage_off: &id008
+      value: 0
+      unit: V
+    gate_voltage_on: &id009
+      value: 18
+      unit: V
+  conditions_printed: VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, turn-on pulse
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+- quantity: qgs
+  symbol: QGS(pl)
+  typ: 6.5
+  unit: nC
+  conditions:
+    dc_bus_voltage: *id006
+    drain_current: *id007
+    gate_voltage_off: *id008
+    gate_voltage_on: *id009
+  conditions_printed: VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, turn-on pulse
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+  note: Printed as 'Plateau gate charge' QGS(pl)
+- quantity: qgd
+  symbol: QGD
+  typ: 6.9
+  unit: nC
+  conditions:
+    dc_bus_voltage: *id006
+    drain_current: *id007
+    gate_voltage_off: *id008
+    gate_voltage_on: *id009
+  conditions_printed: VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, turn-on pulse
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+- quantity: td_on
+  symbol: td(on)
+  typ: 7.3
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 25 °C'
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+- quantity: td_on
+  symbol: td(on)
+  typ: 5.6
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 175 °C'
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+- quantity: tr
+  symbol: tr
+  typ: 4.6
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 25 °C'
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+- quantity: tr
+  symbol: tr
+  typ: 4.1
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 175 °C'
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+- quantity: td_off
+  symbol: td(off)
+  typ: 14.8
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 25 °C'
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+- quantity: td_off
+  symbol: td(off)
+  typ: 17.3
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 175 °C'
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+- quantity: tf
+  symbol: tf
+  typ: 6.2
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 25 °C'
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+- quantity: tf
+  symbol: tf
+  typ: 7.3
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 175 °C'
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+- quantity: eon
+  symbol: Eon
+  typ: 101
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 25 °C'
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+- quantity: eon
+  symbol: Eon
+  typ: 95
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 175 °C'
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+- quantity: eoff
+  symbol: Eoff
+  typ: 21
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 25 °C'
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+- quantity: eoff
+  symbol: Eoff
+  typ: 27
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = 0/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 175 °C'
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+- quantity: eon
+  symbol: Eon
+  typ: 101
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = -5/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 25 °C'
+  locator:
+    page: 6
+    table: Table 4 (continued) Characteristic values
+  note: Row 'Turn-on energy at -5 V'
+- quantity: eon
+  symbol: Eon
+  typ: 95
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = -5/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 175 °C'
+  locator:
+    page: 6
+    table: Table 4 (continued) Characteristic values
+  note: Row 'Turn-on energy at -5 V'
+- quantity: eoff
+  symbol: Eoff
+  typ: 17
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = -5/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 25 °C'
+  locator:
+    page: 6
+    table: Table 4 (continued) Characteristic values
+  note: Row 'Turn-off energy at -5 V'
+- quantity: eoff
+  symbol: Eoff
+  typ: 17
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    drain_current:
+      value: 13.2
+      unit: A
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance:
+      value: 2.3
+      unit: Ω
+    stray_inductance:
+      value: 9
+      unit: nH
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VDD = 800 V, ID = 13.2 A, VGS = -5/18 V, RG,ext = 2.3 Ω, Lσ = 9 nH, diode: package integrated SiC Schottky diode, Tvj = 175 °C'
+  locator:
+    page: 6
+    table: Table 4 (continued) Characteristic values
+  note: Row 'Turn-off energy at -5 V'
+- quantity: tj_min
+  symbol: Tvj
+  min: -55
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 6
+    table: Table 4 (continued) Characteristic values
+  note: Row 'Virtual junction temperature', Min. column
+- quantity: tj_max
+  symbol: Tvj
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 6
+    table: Table 4 (continued) Characteristic values
+  note: Row 'Virtual junction temperature', Max. column
+- quantity: if_max
+  symbol: ISDC
+  max: 38
+  unit: A
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: for Rth(j-c,max), limited by Tvj(max), VGS = 0 V, Tc = 25 °C
+  locator:
+    page: 6
+    table: Table 5 Maximum rated values
+  note: 'Body diode: row ''Continuous reverse drain current'''
+- quantity: if_max
+  symbol: ISDC
+  max: 22.1
+  unit: A
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: for Rth(j-c,max), limited by Tvj(max), VGS = 0 V, Tc = 100 °C
+  locator:
+    page: 6
+    table: Table 5 Maximum rated values
+  note: 'Body diode: row ''Continuous reverse drain current'''
+- quantity: if_pulse_max
+  symbol: ISM
+  max: 93
+  unit: A
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+  conditions_printed: tp limited by Tvj(max), VGS = 0 V
+  locator:
+    page: 6
+    table: Table 5 Maximum rated values
+  note: 'Body diode: row ''Peak reverse drain current'''
+- quantity: vsd
+  symbol: VSD
+  typ: 4.2
+  max: 5.5
+  unit: V
+  conditions:
+    source_current:
+      value: 13.2
+      unit: A
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ISD = 13.2 A, VGS = 0 V, Tvj = 25 °C
+  locator:
+    page: 7
+    table: Table 6 Characteristic values
+- quantity: vsd
+  symbol: VSD
+  typ: 4.1
+  unit: V
+  conditions:
+    source_current:
+      value: 13.2
+      unit: A
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: ISD = 13.2 A, VGS = 0 V, Tvj = 100 °C
+  locator:
+    page: 7
+    table: Table 6 Characteristic values
+- quantity: vsd
+  symbol: VSD
+  typ: 4
+  unit: V
+  conditions:
+    source_current:
+      value: 13.2
+      unit: A
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ISD = 13.2 A, VGS = 0 V, Tvj = 175 °C
+  locator:
+    page: 7
+    table: Table 6 Characteristic values
+absent:
+- quantity: vbr_dss
+  reason: not_stated_in_source
+  note: No breakdown-voltage row; only the rating VDSS in Tables 2 and 5
+- quantity: qrr
+  reason: not_stated_in_source
+  note: Table 6 (body diode) prints only VSD; no recovery rows. QC of Table 8 belongs to the separate Schottky diode
+- quantity: trr
+  reason: not_stated_in_source
+  note: No recovery time row in Table 6; tfr appears only in the test-condition definitions (page 18)
+- quantity: irrm
+  reason: not_stated_in_source
+  note: No recovery current row in Table 6
+notes:
+- The package holds a SiC MOSFET and a separate SiC Schottky diode (boost topology; diode pins A2/C2 are not connected to the MOSFET). This record transcribes the MOSFET and its body diode (Tables 1 to 6) only.
+- 'Not transcribed, values of the separate Schottky diode: thermal resistance Rth(j-c) typ. 0.32 / max. 0.41 K/W (Table 1); Table 7 maximum rated values (VRRM, IF, IF,RM, IF,SM, IF,max, I²t, dv/dt ruggedness 150 V/ns, EAS 57 mJ, Ptot); Table 8 characteristic values (VDC, VF, IR, QC, C). The keys if_max, eas, rth_jc and pd_max of this record are the MOSFET''s and body diode''s.'
+- 'Printed in tables but without a quantity key or unit in the record format, not transcribed: storage temperature Tstg, soldering temperature Tsold and comparative tracking index CTI (Table 1); forward transconductance gfs and total switching energy Etot at VGS = 0/18 V and -5/18 V (Table 4).'
+- Table 5 (body diode) repeats the drain-source voltage rating VDSS and Table 6 repeats the virtual junction temperature row; each is entered once, from Table 2 and Table 4.
+- The switching rows are measured with the package-integrated SiC Schottky diode as freewheeling diode (printed in the condition cell); the '-5 V' rows (VGS = -5/18 V) are separate entries with gate_voltage_off = -5 V.
+- The note 'Characteristics at Tvj = 25°C, unless otherwise specified.' is printed only under Table 8 (Schottky diode, page 8); it is not structured on Table 4 rows that print no temperature.
+- The note that the chip technology was characterized up to 200 kV/µs (page 6) is a remark, not a dv/dt rating, and is not entered.

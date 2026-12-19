@@ -60,6 +60,10 @@ def _first(transcription):
         for stat in STATS:
             if getattr(v, stat) is not None:
                 yield v.quantity, stat, _si(getattr(v, stat), v.unit), temperatures
+        if v.value is not None:
+            # A value printed without a min/typ/max column: the second reading has no column
+            # for it either and files it under typ.
+            yield v.quantity, "typ", _si(v.value, v.unit), temperatures
 
 
 def _second(rows):

@@ -1,0 +1,992 @@
+schema: aipe-datasheet-transcription/0.2
+manufacturer: Wolfspeed
+part_number: C4MS008065L
+technology: SiC_MOSFET
+integration: discrete
+package: TOLL
+configuration: single switch
+datasheet:
+  url: https://assets.wolfspeed.com/uploads/2026/05/Wolfspeed_C4MS008065L_data_sheet.pdf
+  revision: Rev. 1
+  date: June 2026
+  pages: 12
+  sha256: 727379bf2ed62e6a2f8def1e23c7f1b73b18d363285a8cefa798721334d772ee
+  retrieved_on: '2026-12-19'
+transcribed_on: '2026-12-19'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vds_max
+  symbol: VDS
+  max: 650
+  unit: V
+  conditions: {}
+  locator:
+    page: 1
+    table: Key Parameters
+  note: Row "Drain–Source Voltage"; the conditions cell is empty
+- quantity: vgs_max
+  symbol: VGS(max)
+  max: 23
+  unit: V
+  conditions: {}
+  locator:
+    page: 1
+    table: Key Parameters
+  note: 'Row "Maximum Gate–Source Voltage", printed "-10" (Min.) and "+23" (Max); the conditions cell is empty; Note (2): When applying IPC-9592B or OCP M-CRPS derating standards, a maximum Gate-Source voltage (VGS) of +25V is permissible.'
+- quantity: vgs_min
+  symbol: VGS(max)
+  min: -10
+  unit: V
+  conditions: {}
+  locator:
+    page: 1
+    table: Key Parameters
+  note: 'Row "Maximum Gate–Source Voltage", printed "-10" (Min.) and "+23" (Max); the conditions cell is empty; Note (2): When applying IPC-9592B or OCP M-CRPS derating standards, a maximum Gate-Source voltage (VGS) of +25V is permissible.'
+- quantity: id_max
+  symbol: ID
+  typ: 261
+  unit: A
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 18 V, TC = 25 °C, TJ ≤175 °C
+  locator:
+    page: 1
+    table: Key Parameters
+  note: 'Printed in the Typ. column. Note (3): Current limit calculated by ID(max)=√(PD/RDS(typ)(TJ(max),ID(max)))'
+- quantity: id_max
+  symbol: ID
+  typ: 187
+  unit: A
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: VGS = 18 V, TC = 100 °C, TJ ≤175 °C
+  locator:
+    page: 1
+    table: Key Parameters
+  note: 'Printed in the Typ. column. Note (3): Current limit calculated by ID(max)=√(PD/RDS(typ)(TJ(max),ID(max)))'
+- quantity: id_pulse_max
+  symbol: IDM
+  max: 619
+  unit: A
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: tPmax limited by TJmax; VGS = 18 V, TC = 25 °C
+  locator:
+    page: 1
+    table: Key Parameters
+- quantity: pd_max
+  symbol: PD
+  typ: 825
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TC = 25˚C, TJ = 175 °C
+  locator:
+    page: 1
+    table: Key Parameters
+  note: 'Printed in the Typ. column. Note (4): PD=(TJ-TC)/Rth(JC,typ)'
+- quantity: tj_min
+  symbol: TJ, Tstg
+  min: -55
+  unit: °C
+  conditions: {}
+  locator:
+    page: 1
+    table: Key Parameters
+  note: Row "Operating Junction and Storage Temperature", printed "-55" (Min.) and "+175" (Max)
+- quantity: tj_max
+  symbol: TJ, Tstg
+  max: 175
+  unit: °C
+  conditions: {}
+  locator:
+    page: 1
+    table: Key Parameters
+  note: Row "Operating Junction and Storage Temperature", printed "-55" (Min.) and "+175" (Max)
+- quantity: vbr_dss
+  symbol: V(BR)DSS
+  min: 650
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_current:
+      value: 100
+      unit: µA
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, ID = 100 μA; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: vgs_th
+  symbol: VGS(th)
+  min: 2.0
+  typ: 2.6
+  max: 3.9
+  unit: V
+  conditions:
+    drain_current:
+      value: 24.3
+      unit: mA
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = VGS, ID = 24.3 mA; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: vgs_th
+  symbol: VGS(th)
+  typ: 2.0
+  unit: V
+  conditions:
+    drain_current:
+      value: 24.3
+      unit: mA
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VDS = VGS, ID = 24.3 mA, TJ = 175 ºC; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+- quantity: idss
+  symbol: IDSS
+  typ: 1
+  max: 50
+  unit: µA
+  conditions:
+    drain_source_voltage:
+      value: 650
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 650 V, VGS = 0 V; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: igss
+  symbol: IGSS
+  typ: 10
+  max: 250
+  unit: nA
+  conditions:
+    gate_voltage:
+      value: 18
+      unit: V
+    drain_source_voltage:
+      value: 0
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 18 V, VDS = 0 V; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: vgs_on_recommended
+  symbol: VGS(op)
+  min: 15
+  max: 18
+  unit: V
+  conditions: {}
+  conditions_printed: '15…18; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  note: 'Row "Recommended Turn on Gate–Source Voltage": the range "15…18" is printed in the Typ. column and split into min and max; the conditions cell is empty; Note column: Refer to PRD-09634'
+- quantity: vgs_off_recommended
+  symbol: VGS(op)
+  min: -5
+  max: 0
+  unit: V
+  conditions: {}
+  conditions_printed: '-5…0; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  note: 'Row "Recommended Turn off Gate–Source Voltage": the range "-5…0" is printed in the Typ. column and split into min and max; the conditions cell is empty; Note column: Refer to PRD-09634'
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 8
+  max: 10.4
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 18 V, ID = 88.4 A; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 11.8
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VGS = 18 V, ID = 88.4 A, TJ = 175 ºC; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 9.6
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 15 V, ID = 88.4 A; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: ciss
+  symbol: Ciss
+  typ: 6880
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 400
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, VDS = 400 V, f = 100 kHz, VAC = 25 mV; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: coss
+  symbol: Coss
+  typ: 428
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 400
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, VDS = 400 V, f = 100 kHz, VAC = 25 mV; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: crss
+  symbol: Crss
+  typ: 16
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 400
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, VDS = 400 V, f = 100 kHz, VAC = 25 mV; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: eoss
+  symbol: Eoss
+  typ: 46
+  unit: µJ
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 400
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, VDS = 400 V, f = 100 kHz, VAC = 25 mV; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: The conditions cell of the capacitance rows extends over the Eoss row (checked on the page image)
+- quantity: co_er
+  symbol: Co(er)
+  typ: 570
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, VDS = 0...400 V; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: The drain-source voltage is printed as a range (0...400 V) and is not structured
+- quantity: co_tr
+  symbol: Co(tr)
+  typ: 936
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, VDS = 0...400 V; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: The drain-source voltage is printed as a range (0...400 V) and is not structured
+- quantity: eon
+  symbol: Eon
+  typ: 265
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    gate_resistance:
+      value: 2
+      unit: Ω
+    stray_inductance:
+      value: 25
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'TJ = 25 °C; VDS = 400 V, VGS = -4 V/18 V, ID = 88.4 A, RG(ext) = 2 Ω, Lσ = 25 nH; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  note: Row "Turn-On Switching Energy (Body Diode FWD)"; the temperature is printed in the parameter cell
+- quantity: eon
+  symbol: Eon
+  typ: 301
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    gate_resistance:
+      value: 2
+      unit: Ω
+    stray_inductance:
+      value: 25
+      unit: nH
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'TJ = 175 °C; VDS = 400 V, VGS = -4 V/18 V, ID = 88.4 A, RG(ext) = 2 Ω, Lσ = 25 nH; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  note: Row "Turn-On Switching Energy (Body Diode FWD)"; the temperature is printed in the parameter cell
+- quantity: eoff
+  symbol: Eoff
+  typ: 179
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    gate_resistance:
+      value: 2
+      unit: Ω
+    stray_inductance:
+      value: 25
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'TJ = 25 °C; VDS = 400 V, VGS = -4 V/18 V, ID = 88.4 A, RG(ext) = 2 Ω, Lσ = 25 nH; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  note: Row "Turn-Off Switching Energy (Body Diode FWD)"; the temperature is printed in the parameter cell
+- quantity: eoff
+  symbol: Eoff
+  typ: 185
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    gate_resistance:
+      value: 2
+      unit: Ω
+    stray_inductance:
+      value: 25
+      unit: nH
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'TJ = 175 °C; VDS = 400 V, VGS = -4 V/18 V, ID = 88.4 A, RG(ext) = 2 Ω, Lσ = 25 nH; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  note: Row "Turn-Off Switching Energy (Body Diode FWD)"; the temperature is printed in the parameter cell
+- quantity: td_on
+  symbol: td(on)
+  typ: 19.3
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    gate_resistance:
+      value: 2
+      unit: Ω
+    stray_inductance:
+      value: 25
+      unit: nH
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDD = 400 V, VGS = -4 V/18 V, ID = 88.4 A, RG(ext) = 2 Ω, Lσ = 25 nH, Inductive load; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: tr
+  symbol: tr
+  typ: 8.2
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    gate_resistance:
+      value: 2
+      unit: Ω
+    stray_inductance:
+      value: 25
+      unit: nH
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDD = 400 V, VGS = -4 V/18 V, ID = 88.4 A, RG(ext) = 2 Ω, Lσ = 25 nH, Inductive load; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_off
+  symbol: td(off)
+  typ: 61.7
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    gate_resistance:
+      value: 2
+      unit: Ω
+    stray_inductance:
+      value: 25
+      unit: nH
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDD = 400 V, VGS = -4 V/18 V, ID = 88.4 A, RG(ext) = 2 Ω, Lσ = 25 nH, Inductive load; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: tf
+  symbol: tf
+  typ: 12.7
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    gate_resistance:
+      value: 2
+      unit: Ω
+    stray_inductance:
+      value: 25
+      unit: nH
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDD = 400 V, VGS = -4 V/18 V, ID = 88.4 A, RG(ext) = 2 Ω, Lσ = 25 nH, Inductive load; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: rg_internal
+  symbol: RG(int)
+  typ: 1.32
+  unit: Ω
+  conditions:
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'f = 1 MHz; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgs
+  symbol: Qgs
+  typ: 77
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 400 V, VGS = -4 V/18 V, ID = 88.4 A, Per IEC60747-8-4; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgd
+  symbol: Qgd
+  typ: 64
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 400 V, VGS = -4 V/18 V, ID = 88.4 A, Per IEC60747-8-4; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qg_total
+  symbol: Qg
+  typ: 277
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 400 V, VGS = -4 V/18 V, ID = 88.4 A, Per IEC60747-8-4; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 2
+    table: Electrical Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: vsd
+  symbol: VSD
+  typ: 5.1
+  unit: V
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+    source_current:
+      value: 44.2
+      unit: A
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = -4 V, ISD = 44.2 A; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 3
+    table: Reverse Diode Characteristics (TC = 25˚C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: vsd
+  symbol: VSD
+  typ: 4.5
+  unit: V
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+    source_current:
+      value: 44.2
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VGS = -4 V, ISD = 44.2 A, TJ = 175 °C; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 3
+    table: Reverse Diode Characteristics (TC = 25˚C unless otherwise specified)
+- quantity: if_max
+  symbol: IS
+  typ: 132
+  unit: A
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+  conditions_printed: 'VGS = -4 V; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 3
+    table: Reverse Diode Characteristics (TC = 25˚C unless otherwise specified)
+  note: 'Body diode of the MOSFET: row "Continuous Diode Forward Current"; printed in the Typ. column'
+- quantity: if_pulse_max
+  symbol: ISM
+  max: 619
+  unit: A
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+  conditions_printed: 'VGS = -4 V, pulse width tp limited by TJmax; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 3
+    table: Reverse Diode Characteristics (TC = 25˚C unless otherwise specified)
+  note: 'Body diode of the MOSFET: row "Diode Pulse Current"'
+- quantity: trr
+  symbol: trr
+  typ: 13.4
+  unit: ns
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+    source_current:
+      value: 88.4
+      unit: A
+    di_dt:
+      value: 14.6
+      unit: A/ns
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VSD = 400 V, VGS = -4 V, TJ = 175 ºC, IS = 88.4 A, diF /dt = 14.6 A/ns; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 3
+    table: Reverse Diode Characteristics (TC = 25˚C unless otherwise specified)
+  note: The test voltage is printed as VSD = 400 V; it is neither VR nor VDD and is not structured
+- quantity: qrr
+  symbol: Qrr
+  typ: 839
+  unit: nC
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+    source_current:
+      value: 88.4
+      unit: A
+    di_dt:
+      value: 14.6
+      unit: A/ns
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VSD = 400 V, VGS = -4 V, TJ = 175 ºC, IS = 88.4 A, diF /dt = 14.6 A/ns; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 3
+    table: Reverse Diode Characteristics (TC = 25˚C unless otherwise specified)
+  note: The test voltage is printed as VSD = 400 V; it is neither VR nor VDD and is not structured
+- quantity: irrm
+  symbol: IRRM
+  typ: 103
+  unit: A
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+    source_current:
+      value: 88.4
+      unit: A
+    di_dt:
+      value: 14.6
+      unit: A/ns
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VSD = 400 V, VGS = -4 V, TJ = 175 ºC, IS = 88.4 A, diF /dt = 14.6 A/ns; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 3
+    table: Reverse Diode Characteristics (TC = 25˚C unless otherwise specified)
+  note: The test voltage is printed as VSD = 400 V; it is neither VR nor VDD and is not structured
+- quantity: err
+  symbol: ERR
+  typ: 259
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    gate_resistance_on:
+      value: 2
+      unit: Ω
+    stray_inductance:
+      value: 25
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'TJ = 25 °C; VDS = 400 V, VGS = -4 V/18 V, ID = 88.4 A, RG(on) = 2 Ω, Lσ = 25 nH; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 3
+    table: Reverse Diode Characteristics (TC = 25˚C unless otherwise specified)
+  note: Row "Reverse recovery Energy"; the temperature is printed in the parameter cell; the current is printed as ID
+- quantity: err
+  symbol: ERR
+  typ: 302
+  unit: µJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 88.4
+      unit: A
+    gate_resistance_on:
+      value: 2
+      unit: Ω
+    stray_inductance:
+      value: 25
+      unit: nH
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'TJ = 175 °C; VDS = 400 V, VGS = -4 V/18 V, ID = 88.4 A, RG(on) = 2 Ω, Lσ = 25 nH; table header: TC = 25˚C unless otherwise specified'
+  locator:
+    page: 3
+    table: Reverse Diode Characteristics (TC = 25˚C unless otherwise specified)
+  note: Row "Reverse recovery Energy"; the temperature is printed in the parameter cell; the current is printed as ID
+- quantity: rth_jc
+  symbol: RθJC
+  typ: 0.18
+  unit: °C/W
+  conditions: {}
+  locator:
+    page: 3
+    table: Thermal Characteristics
+absent:
+- quantity: eas
+  reason: not_stated_in_source
+  note: The document was searched for "avalanche" and "EAS"; neither occurs.
+notes:
+- 'The row "Transient Drain–Source Voltage" (page 1, Key Parameters: Max 750 V, "<100 h throughout lifetime", Note (1): 100 hours of total accumulated lifetime of the product) is not entered under vds_max, so that the rating stays the single 650 V row.'
+- The maximum ratings are printed on page 1 in the table titled Key Parameters; the continuous drain current and the power dissipation stand in its Typ. column and are entered there.
+- Transconductance gfs (page 2, in S, at 25 °C and at TJ = 175 ºC) has no unit in the record format; not entered.
+- RDS(on)Tempco (1.47, Note 5) and the capacitance ratio Ciss/Crss (430, Note 6) on page 2, both marked as C4MS 650V product family values, have no quantity key; not entered.
+- Solder temperature TL (260 °C, page 1) and the storage temperature (same row as TJ) have no quantity key; not entered.
+- The body-diode current ratings IS and ISM are entered as if_max and if_pulse_max.
+- The ordering table on page 1 prints the orderable part number C4MS008065L-TR; the package type TOLL is copied from it.

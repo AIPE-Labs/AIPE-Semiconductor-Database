@@ -1,0 +1,979 @@
+schema: aipe-datasheet-transcription/0.2
+manufacturer: Infineon
+part_number: IMBG120R060M1H
+technology: SiC_MOSFET
+integration: discrete
+package: PG-TO263-7
+configuration: single switch
+datasheet:
+  url: https://www.infineon.com/assets/row/public/documents/24/49/infineon-imbg120r060m1h-datasheet-en.pdf
+  revision: '2.2'
+  date: '2020-12-11'
+  pages: 17
+  sha256: c692d74e308fa62baf615e6dc1cc2a23b6bfb99ee9767ee207bd666bbeb761b3
+  retrieved_on: '2026-12-19'
+transcribed_on: '2026-12-19'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vds_max
+  symbol: VDSS
+  max: 1200
+  unit: V
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Drain-source voltage, Tvj ≥ 25°C
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: Tvj ≥ 25°C is a bound; structured as 25 °C like the earlier Infineon transcriptions
+- quantity: id_max
+  symbol: ID
+  max: 36
+  unit: A
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: DC drain current for Rth(j-c,max), limited by Tvjmax, VGS = 18V, TC = 25°C
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+- quantity: id_max
+  symbol: ID
+  max: 26
+  unit: A
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: DC drain current for Rth(j-c,max), limited by Tvjmax, VGS = 18V, TC = 100°C
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+- quantity: id_pulse_max
+  symbol: ID,pulse
+  max: 94
+  unit: A
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+  conditions_printed: Pulsed drain current, tp limited by Tvjmax, VGS = 18V
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: 'Footnote 1: verified by design'
+- quantity: if_max
+  symbol: ISD
+  max: 38
+  unit: A
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: DC body diode forward current for Rth(j-c,max), limited by Tvjmax, VGS = 0V, TC = 25°C
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: Body diode of the MOSFET
+- quantity: if_max
+  symbol: ISD
+  max: 21
+  unit: A
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: DC body diode forward current for Rth(j-c,max), limited by Tvjmax, VGS = 0V, TC = 100°C
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: Body diode of the MOSFET
+- quantity: if_pulse_max
+  symbol: ISD,pulse
+  max: 94
+  unit: A
+  conditions: {}
+  conditions_printed: Pulsed body diode current, tp limited by Tvjmax
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: 'Body diode of the MOSFET; footnote 1: verified by design'
+- quantity: vgs_max
+  symbol: VGS
+  max: 23
+  unit: V
+  conditions: {}
+  conditions_printed: Max transient voltage, < 1% duty cycle
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  flags:
+  - transient_rating
+  note: Printed as '-7… 23' in one Value cell, row 'Max transient voltage, < 1% duty cycle'; no static gate-source rating is printed
+- quantity: vgs_min
+  symbol: VGS
+  min: -7
+  unit: V
+  conditions: {}
+  conditions_printed: Max transient voltage, < 1% duty cycle
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  flags:
+  - transient_rating
+  note: Printed as '-7… 23' in one Value cell, row 'Max transient voltage, < 1% duty cycle'; no static gate-source rating is printed
+- quantity: vgs_on_recommended
+  symbol: VGS,on
+  min: 15
+  max: 18
+  unit: V
+  conditions: {}
+  conditions_printed: Recommended turn-on gate voltage
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: Printed as the range '15… 18' in one Value cell of the maximum ratings table; entered as min and max
+- quantity: vgs_off_recommended
+  symbol: VGS,off
+  value: 0
+  unit: V
+  conditions: {}
+  conditions_printed: Recommended turn-off gate voltage
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  flags:
+  - single_value_column
+  note: Printed as the single value '0' in the Value column of the maximum ratings table; a recommendation, not a limit, so entered as typ
+- quantity: tsc
+  symbol: tSC
+  max: 3
+  unit: µs
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 800V, VDS,peak < 1200V, VGS,on = 15V, Tj,start = 25°C
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: VDS,peak < 1200V is a bound and stays in conditions_printed only; Tj,start entered as junction temperature
+- quantity: pd_max
+  symbol: Ptot
+  max: 181
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Power dissipation, limited by Tvjmax, TC = 25°C
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+- quantity: pd_max
+  symbol: Ptot
+  max: 90
+  unit: W
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Power dissipation, limited by Tvjmax, TC = 100°C
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+- quantity: tj_min
+  symbol: Tvj
+  min: -55
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: Printed as '-55… 175' in one Value cell, row 'Virtual junction temperature'
+- quantity: tj_max
+  symbol: Tvj
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: Printed as '-55… 175' in one Value cell, row 'Virtual junction temperature'
+- quantity: rth_jc
+  symbol: Rth(j-c)
+  typ: 0.63
+  max: 0.83
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 4
+    table: Table 3
+  note: Row printed as 'MOSFET/body diode thermal resistance, junction – case'
+- quantity: rth_ja
+  symbol: Rth(j-a)
+  max: 62
+  unit: K/W
+  conditions: {}
+  conditions_printed: leaded
+  locator:
+    page: 4
+    table: Table 3
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 60
+  max: 83
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 13
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 18V, ID = 13A, Tvj = 25°C
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 76
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 13
+      unit: A
+    junction_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: VGS = 18V, ID = 13A, Tvj = 100°C
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 113
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 13
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGS = 18V, ID = 13A, Tvj = 175°C
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 80
+  max: 106
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    drain_current:
+      value: 13
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 15V, ID = 13A, Tvj = 25°C
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+- quantity: vsd
+  symbol: VSD
+  typ: 4.1
+  max: 5.2
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    source_current:
+      value: 13
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 0V, ISD = 13A, Tvj = 25°C
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+- quantity: vsd
+  symbol: VSD
+  typ: 4.0
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    source_current:
+      value: 13
+      unit: A
+    junction_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: VGS = 0V, ISD = 13A, Tvj = 100°C
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+- quantity: vsd
+  symbol: VSD
+  typ: 3.9
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    source_current:
+      value: 13
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGS = 0V, ISD = 13A, Tvj = 175°C
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+- quantity: vgs_th
+  symbol: VGS(th)
+  min: 3.5
+  typ: 4.5
+  max: 5.7
+  unit: V
+  conditions:
+    drain_current:
+      value: 5.6
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: (tested after 1 ms pulse at VGS = 20V) ID = 5.6mA, VDS = VGS, Tvj = 25°C
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+- quantity: vgs_th
+  symbol: VGS(th)
+  typ: 3.6
+  unit: V
+  conditions:
+    drain_current:
+      value: 5.6
+      unit: mA
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: (tested after 1 ms pulse at VGS = 20V) ID = 5.6mA, VDS = VGS, Tvj =175°C
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+- quantity: idss
+  symbol: IDSS
+  typ: 0.6
+  max: 180
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 0V, VDS = 1200V, Tvj = 25°C
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+- quantity: idss
+  symbol: IDSS
+  typ: 1.9
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGS = 0V, VDS = 1200V, Tvj = 175°C
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+  note: Only a typical value is printed at 175 °C
+- quantity: igss
+  symbol: IGSS
+  max: 100
+  unit: nA
+  conditions:
+    gate_voltage:
+      value: 23
+      unit: V
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 23V, VDS = 0V (at Tvj = 25°C, unless otherwise specified)
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: igss
+  symbol: IGSS
+  max: -100
+  unit: nA
+  conditions:
+    gate_voltage:
+      value: -7
+      unit: V
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = -7V, VDS = 0V (at Tvj = 25°C, unless otherwise specified)
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: -100 is printed in the max. column
+- quantity: rg_internal
+  symbol: RG,int
+  typ: 6
+  unit: Ω
+  conditions:
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: f = 1MHz, VAC = 25mV (at Tvj = 25°C, unless otherwise specified)
+  locator:
+    page: 5
+    table: Table 4 Static characteristics (at Tvj = 25°C, unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: ciss
+  symbol: Ciss
+  typ: 1145
+  unit: pF
+  conditions:
+    drain_source_voltage: &id001
+      value: 800
+      unit: V
+    gate_voltage: &id002
+      value: 0
+      unit: V
+    measurement_frequency: &id003
+      value: 1
+      unit: MHz
+    junction_temperature: &id004
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 800V, VGS = 0V, f = 1MHz, VAC = 25mV (at Tvj = 25°C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 5 Dynamic characteristics (at Tvj = 25°C, unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: The bias is printed with the symbol VDD; entered as drain-source voltage of the capacitance measurement. One condition cell spans Ciss, Coss, Crss and Eoss
+- quantity: coss
+  symbol: Coss
+  typ: 53
+  unit: pF
+  conditions:
+    drain_source_voltage: *id001
+    gate_voltage: *id002
+    measurement_frequency: *id003
+    junction_temperature: *id004
+  conditions_printed: VDD = 800V, VGS = 0V, f = 1MHz, VAC = 25mV (at Tvj = 25°C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 5 Dynamic characteristics (at Tvj = 25°C, unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: The bias is printed with the symbol VDD; entered as drain-source voltage of the capacitance measurement. One condition cell spans Ciss, Coss, Crss and Eoss
+- quantity: crss
+  symbol: Crss
+  typ: 5.5
+  unit: pF
+  conditions:
+    drain_source_voltage: *id001
+    gate_voltage: *id002
+    measurement_frequency: *id003
+    junction_temperature: *id004
+  conditions_printed: VDD = 800V, VGS = 0V, f = 1MHz, VAC = 25mV (at Tvj = 25°C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 5 Dynamic characteristics (at Tvj = 25°C, unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: The bias is printed with the symbol VDD; entered as drain-source voltage of the capacitance measurement. One condition cell spans Ciss, Coss, Crss and Eoss
+- quantity: eoss
+  symbol: Eoss
+  typ: 22
+  unit: µJ
+  conditions:
+    drain_source_voltage: *id001
+    gate_voltage: *id002
+    measurement_frequency: *id003
+    junction_temperature: *id004
+  conditions_printed: VDD = 800V, VGS = 0V, f = 1MHz, VAC = 25mV (at Tvj = 25°C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 5 Dynamic characteristics (at Tvj = 25°C, unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: The bias is printed with the symbol VDD; entered as drain-source voltage of the capacitance measurement. One condition cell spans Ciss, Coss, Crss and Eoss
+- quantity: qg_total
+  symbol: QG
+  typ: 34
+  unit: nC
+  conditions:
+    dc_bus_voltage: &id005
+      value: 800
+      unit: V
+    drain_current: &id006
+      value: 13
+      unit: A
+    gate_voltage_off: &id007
+      value: 0
+      unit: V
+    gate_voltage_on: &id008
+      value: 18
+      unit: V
+    junction_temperature: &id009
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 800V, ID = 13A, VGS = 0/18V, turn-on pulse (at Tvj = 25°C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 5 Dynamic characteristics (at Tvj = 25°C, unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgs
+  symbol: QGS,pl
+  typ: 8.9
+  unit: nC
+  conditions:
+    dc_bus_voltage: *id005
+    drain_current: *id006
+    gate_voltage_off: *id007
+    gate_voltage_on: *id008
+    junction_temperature: *id009
+  conditions_printed: VDD = 800V, ID = 13A, VGS = 0/18V, turn-on pulse (at Tvj = 25°C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 5 Dynamic characteristics (at Tvj = 25°C, unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: Printed as 'Gate to source charge' with the symbol QGS,pl
+- quantity: qgd
+  symbol: QGD
+  typ: 7.3
+  unit: nC
+  conditions:
+    dc_bus_voltage: *id005
+    drain_current: *id006
+    gate_voltage_off: *id007
+    gate_voltage_on: *id008
+    junction_temperature: *id009
+  conditions_printed: VDD = 800V, ID = 13A, VGS = 0/18V, turn-on pulse (at Tvj = 25°C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 5 Dynamic characteristics (at Tvj = 25°C, unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_on
+  symbol: td(on)
+  typ: 8.9
+  unit: ns
+  conditions:
+    dc_bus_voltage: &id010
+      value: 800
+      unit: V
+    drain_current: &id011
+      value: 13
+      unit: A
+    gate_voltage_off: &id012
+      value: 0
+      unit: V
+    gate_voltage_on: &id013
+      value: 18
+      unit: V
+    gate_resistance: &id014
+      value: 2
+      unit: Ω
+    stray_inductance: &id015
+      value: 40
+      unit: nH
+    junction_temperature: &id016
+      value: 25
+      unit: °C
+  conditions_printed: 'MOSFET Characteristics, Tvj = 25°C: VDD = 800V, ID = 13A, VGS = 0/18V, RG,ext = 2Ω, Lσ = 40nH, diode: body diode at VGS = 0V, see Fig. E'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: tr
+  symbol: tr
+  typ: 4.8
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id010
+    drain_current: *id011
+    gate_voltage_off: *id012
+    gate_voltage_on: *id013
+    gate_resistance: *id014
+    stray_inductance: *id015
+    junction_temperature: *id016
+  conditions_printed: 'MOSFET Characteristics, Tvj = 25°C: VDD = 800V, ID = 13A, VGS = 0/18V, RG,ext = 2Ω, Lσ = 40nH, diode: body diode at VGS = 0V, see Fig. E'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_off
+  symbol: td(off)
+  typ: 20
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id010
+    drain_current: *id011
+    gate_voltage_off: *id012
+    gate_voltage_on: *id013
+    gate_resistance: *id014
+    stray_inductance: *id015
+    junction_temperature: *id016
+  conditions_printed: 'MOSFET Characteristics, Tvj = 25°C: VDD = 800V, ID = 13A, VGS = 0/18V, RG,ext = 2Ω, Lσ = 40nH, diode: body diode at VGS = 0V, see Fig. E'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: tf
+  symbol: tf
+  typ: 9.8
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id010
+    drain_current: *id011
+    gate_voltage_off: *id012
+    gate_voltage_on: *id013
+    gate_resistance: *id014
+    stray_inductance: *id015
+    junction_temperature: *id016
+  conditions_printed: 'MOSFET Characteristics, Tvj = 25°C: VDD = 800V, ID = 13A, VGS = 0/18V, RG,ext = 2Ω, Lσ = 40nH, diode: body diode at VGS = 0V, see Fig. E'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: eon
+  symbol: Eon
+  typ: 133
+  unit: µJ
+  conditions:
+    dc_bus_voltage: *id010
+    drain_current: *id011
+    gate_voltage_off: *id012
+    gate_voltage_on: *id013
+    gate_resistance: *id014
+    stray_inductance: *id015
+    junction_temperature: *id016
+  conditions_printed: 'MOSFET Characteristics, Tvj = 25°C: VDD = 800V, ID = 13A, VGS = 0/18V, RG,ext = 2Ω, Lσ = 40nH, diode: body diode at VGS = 0V, see Fig. E'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: eoff
+  symbol: Eoff
+  typ: 30
+  unit: µJ
+  conditions:
+    dc_bus_voltage: *id010
+    drain_current: *id011
+    gate_voltage_off: *id012
+    gate_voltage_on: *id013
+    gate_resistance: *id014
+    stray_inductance: *id015
+    junction_temperature: *id016
+  conditions_printed: 'MOSFET Characteristics, Tvj = 25°C: VDD = 800V, ID = 13A, VGS = 0/18V, RG,ext = 2Ω, Lσ = 40nH, diode: body diode at VGS = 0V, see Fig. E'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: qrr
+  symbol: Qrr
+  typ: 165
+  unit: nC
+  conditions:
+    dc_bus_voltage: &id017
+      value: 800
+      unit: V
+    source_current: &id018
+      value: 13
+      unit: A
+    gate_voltage: &id019
+      value: 0
+      unit: V
+    di_dt: &id020
+      value: 1000
+      unit: A/µs
+    junction_temperature: &id021
+      value: 25
+      unit: °C
+  conditions_printed: 'Body Diode Characteristics, Tvj = 25°C: VDD = 800V, ISD = 13A, VGS at diode = 0V, dif/dt = 1000A/µs, Qrr includes also QC, see Fig. C'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: irrm
+  symbol: Irrm
+  typ: 2.9
+  unit: A
+  conditions:
+    dc_bus_voltage: *id017
+    source_current: *id018
+    gate_voltage: *id019
+    di_dt: *id020
+    junction_temperature: *id021
+  conditions_printed: 'Body Diode Characteristics, Tvj = 25°C: VDD = 800V, ISD = 13A, VGS at diode = 0V, dif/dt = 1000A/µs, Qrr includes also QC, see Fig. C'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_on
+  symbol: td(on)
+  typ: 8.9
+  unit: ns
+  conditions:
+    dc_bus_voltage: &id022
+      value: 800
+      unit: V
+    drain_current: &id023
+      value: 13
+      unit: A
+    gate_voltage_off: &id024
+      value: 0
+      unit: V
+    gate_voltage_on: &id025
+      value: 18
+      unit: V
+    gate_resistance: &id026
+      value: 2
+      unit: Ω
+    stray_inductance: &id027
+      value: 40
+      unit: nH
+    junction_temperature: &id028
+      value: 175
+      unit: °C
+  conditions_printed: 'MOSFET Characteristics, Tvj = 175°C: VDD = 800V, ID = 13A, VGS = 0/18V, RG,ext = 2Ω, Lσ = 40nH, diode: body diode at VGS = 0V, see Fig. E'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: tr
+  symbol: tr
+  typ: 11
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id022
+    drain_current: *id023
+    gate_voltage_off: *id024
+    gate_voltage_on: *id025
+    gate_resistance: *id026
+    stray_inductance: *id027
+    junction_temperature: *id028
+  conditions_printed: 'MOSFET Characteristics, Tvj = 175°C: VDD = 800V, ID = 13A, VGS = 0/18V, RG,ext = 2Ω, Lσ = 40nH, diode: body diode at VGS = 0V, see Fig. E'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_off
+  symbol: td(off)
+  typ: 20
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id022
+    drain_current: *id023
+    gate_voltage_off: *id024
+    gate_voltage_on: *id025
+    gate_resistance: *id026
+    stray_inductance: *id027
+    junction_temperature: *id028
+  conditions_printed: 'MOSFET Characteristics, Tvj = 175°C: VDD = 800V, ID = 13A, VGS = 0/18V, RG,ext = 2Ω, Lσ = 40nH, diode: body diode at VGS = 0V, see Fig. E'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: tf
+  symbol: tf
+  typ: 9.8
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id022
+    drain_current: *id023
+    gate_voltage_off: *id024
+    gate_voltage_on: *id025
+    gate_resistance: *id026
+    stray_inductance: *id027
+    junction_temperature: *id028
+  conditions_printed: 'MOSFET Characteristics, Tvj = 175°C: VDD = 800V, ID = 13A, VGS = 0/18V, RG,ext = 2Ω, Lσ = 40nH, diode: body diode at VGS = 0V, see Fig. E'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: eon
+  symbol: Eon
+  typ: 200
+  unit: µJ
+  conditions:
+    dc_bus_voltage: *id022
+    drain_current: *id023
+    gate_voltage_off: *id024
+    gate_voltage_on: *id025
+    gate_resistance: *id026
+    stray_inductance: *id027
+    junction_temperature: *id028
+  conditions_printed: 'MOSFET Characteristics, Tvj = 175°C: VDD = 800V, ID = 13A, VGS = 0/18V, RG,ext = 2Ω, Lσ = 40nH, diode: body diode at VGS = 0V, see Fig. E'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: eoff
+  symbol: Eoff
+  typ: 36
+  unit: µJ
+  conditions:
+    dc_bus_voltage: *id022
+    drain_current: *id023
+    gate_voltage_off: *id024
+    gate_voltage_on: *id025
+    gate_resistance: *id026
+    stray_inductance: *id027
+    junction_temperature: *id028
+  conditions_printed: 'MOSFET Characteristics, Tvj = 175°C: VDD = 800V, ID = 13A, VGS = 0/18V, RG,ext = 2Ω, Lσ = 40nH, diode: body diode at VGS = 0V, see Fig. E'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: qrr
+  symbol: Qrr
+  typ: 206
+  unit: nC
+  conditions:
+    dc_bus_voltage: &id029
+      value: 800
+      unit: V
+    source_current: &id030
+      value: 13
+      unit: A
+    gate_voltage: &id031
+      value: 0
+      unit: V
+    di_dt: &id032
+      value: 1000
+      unit: A/µs
+    junction_temperature: &id033
+      value: 175
+      unit: °C
+  conditions_printed: 'Body Diode Characteristics, Tvj = 175°C: VDD = 800V, ISD = 13A, VGS at diode = 0V, dif/dt = 1000A/µs, Qrr includes also QC, see Fig. C'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+- quantity: irrm
+  symbol: Irrm
+  typ: 3.8
+  unit: A
+  conditions:
+    dc_bus_voltage: *id029
+    source_current: *id030
+    gate_voltage: *id031
+    di_dt: *id032
+    junction_temperature: *id033
+  conditions_printed: 'Body Diode Characteristics, Tvj = 175°C: VDD = 800V, ISD = 13A, VGS at diode = 0V, dif/dt = 1000A/µs, Qrr includes also QC, see Fig. C'
+  locator:
+    page: 7
+    table: Table 6 Switching characteristics, Inductive load
+  flags:
+  - conditions_inherited_from_header
+absent:
+- quantity: vbr_dss
+  reason: not_stated_in_source
+  note: No breakdown-voltage row; only the rating VDSS in Table 2
+- quantity: eas
+  reason: not_stated_in_source
+  note: No avalanche rating in the document
+- quantity: trr
+  reason: not_stated_in_source
+  note: Table 6 prints Qrr and Irrm only; no recovery time row
+notes:
+- 'Printed in tables but without a quantity key, not transcribed: storage temperature and soldering temperature (Table 2); transconductance gfs (Table 4, 7 S typ., no unit in the record format); total switching energy Etot (Table 6).'
+- The document prints no document number; revision and date are taken from the page footer ('Final Datasheet', 2.2, 2020-12-11).
+- Tables 4 and 5 state 'at Tvj = 25°C, unless otherwise specified' in the title; rows without a temperature of their own carry it with the flag conditions_inherited_from_header. In Table 6 the temperature stands in the section rows 'MOSFET Characteristics, Tvj = …' and 'Body Diode Characteristics, Tvj = …' and is flagged the same way.
+- 'Table 6 footnote 3: the chip technology was characterized up to 200 kV/µs; printed as a remark, not as a rating, and not entered as dv_dt_max.'
+- The key-parameter table on page 1 repeats VDS, ID, RDS(on) and Tvj,max; nothing is taken from it.

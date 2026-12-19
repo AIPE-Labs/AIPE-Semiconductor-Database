@@ -5,11 +5,14 @@ Agents read the database through a local, read-only MCP server. It serves the sa
 
 ## Setup
 
-A release of the package carries the device records (the canonical records, the datasheet candidates and the
-rights register; not the original manufacturer files), so one line is enough:
+A release of the package carries the device records (the canonical records, the datasheet candidates, the index
+of the datasheet tier and the rights register; not the original manufacturer files), so one line is enough. The
+values of the datasheet tier are in the release data asset `aipe-semiconductor-data-<version>.zip`: unpack it and
+set `AIPE_DEVICES_DATA` to its `data/` directory. Without it, the tools list the tier from its index and answer
+`data_not_installed` for its values.
 
 ```sh
-python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"
+python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.0"
 aipe-devices self-test            # records present, a known device found, one loss point reproduced
 aipe-devices-mcp --self-test      # lists the tools and exits
 ```

@@ -16,7 +16,7 @@ model: the electrical stress arrives as an AIPE-Core Component Stress.
 | `data/raw/` | Original manufacturer files, byte-identical, SHA-256 in `data/raw/manifest.json`. Never edit |
 | `data/canonical/` | The corpus: 163 records built from `data/raw/` by the importer. Regenerated, not hand-edited |
 | `data/candidates/` | Datasheet transcriptions (`*.yaml`) and the unreviewed records generated from them |
-| `data/datasheets/` | The datasheet tier: one transcription per datasheet (`transcriptions/<maker>/<part>.yaml`) and the records generated from it; see its README |
+| `data/datasheets/` | The datasheet tier: one transcription per datasheet (`transcriptions/<maker>/<part>.yaml`), the makers' part lists (`partlists/`) and `index.json`. The records (`records/`) are generated, git-ignored and shipped in the release data asset; see its README |
 | `data/manufacturers.json` | The manufacturer register: makers, access, their terms as quoted, record counts |
 | `data/contributed/` | Community contributions, one directory each; see `CONTRIBUTING.md` |
 | `legacy/` | V1/V2 conversions kept as fixtures for the migration tests |
@@ -36,6 +36,7 @@ ruff check src tests scripts examples && ruff format --check src tests scripts e
 pytest -q
 python scripts/generate_wanted.py --check
 python scripts/generate_inverter_report.py --check
+python scripts/generate_datasheet_records.py        # writes the git-ignored tier records
 python scripts/generate_datasheet_records.py --check
 python scripts/generate_manufacturers.py --check
 aipe-devices self-test
@@ -81,6 +82,8 @@ aipe-devices validate-contribution --allow-synthetic examples/contribution/*/
 ## Releasing
 
 Set the version in `pyproject.toml`, `src/aipe_devices/__init__.py`, the two plugin
-manifests and the two marketplace files; add a `## <version>` section to `CHANGELOG.md`.
+manifests and the two marketplace files (and the install lines that name the tag in `README.md`,
+`docs/agents.md` and `aipe.yaml`); add a `## <version>` section to `CHANGELOG.md`.
 After CI succeeds on `main`, `.github/workflows/release.yml` creates the tag `v<version>`
-and the GitHub Release from that section, if the tag does not exist yet.
+and the GitHub Release from that section, if the tag does not exist yet, and attaches the data
+asset built by `scripts/build_data_asset.py`.
