@@ -638,7 +638,13 @@ class Database:
                         "collection": "datasheet",
                         "data_classes": ["manufacturer_datasheet"],
                         "review_status": r["review_status"],
+                        "rights_status": [
+                            "source_terms_restrict_reuse_no_consent"
+                            if self._terms_restrict(r["manufacturer"])
+                            else "not_established"
+                        ],
                         "records_installed": False,
+                        "note": "Listed from the index; the values are in the release data asset.",
                     }
                 )
         return out[: max(1, min(limit, 1000))]

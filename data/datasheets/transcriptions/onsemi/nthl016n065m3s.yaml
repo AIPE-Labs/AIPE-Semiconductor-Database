@@ -1,0 +1,904 @@
+schema: aipe-datasheet-transcription/0.2
+manufacturer: onsemi
+part_number: NTHL016N065M3S
+technology: SiC_MOSFET
+integration: discrete
+package: TO-247-3LD, CASE 340CX
+configuration: single switch
+datasheet:
+  url: https://www.onsemi.com/download/data-sheet/pdf/nthl016n065m3s-d.pdf
+  document_id: NTHL016N065M3S/D
+  revision: Rev. 0
+  date: February, 2026
+  pages: 12
+  sha256: e0dd152e4b6f2ed7bbd3d07b748eb7aecd0d1b34dd698eba3a0615dbf0fb61c8
+  retrieved_on: '2026-12-19'
+transcribed_on: '2026-12-19'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vds_max
+  symbol: VDSS
+  max: 650
+  unit: V
+  conditions: {}
+  conditions_printed: Drain-to-Source Voltage
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: vgs_max
+  symbol: VGS
+  max: 22.6
+  unit: V
+  conditions: {}
+  conditions_printed: Gate-to-Source Voltage −10/+22.6
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: vgs_min
+  symbol: VGS
+  min: -10
+  unit: V
+  conditions: {}
+  conditions_printed: Gate-to-Source Voltage −10/+22.6
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: id_max
+  symbol: ID
+  max: 94
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Continuous Drain Current, TC = 25 °C
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: pd_max
+  symbol: PD
+  max: 333
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Power Dissipation, TC = 25 °C
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+  note: The TC cell is shared with the Continuous Drain Current row above.
+- quantity: id_max
+  symbol: ID
+  max: 66
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Continuous Drain Current, TC = 100 °C
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: pd_max
+  symbol: PD
+  max: 167
+  unit: W
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Power Dissipation, TC = 100 °C
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+  note: The TC cell is shared with the Continuous Drain Current row above.
+- quantity: id_pulse_max
+  symbol: IDM
+  max: 287
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+    pulse_width:
+      value: 100
+      unit: µs
+  conditions_printed: 'Pulsed Drain Current (Note 1: Single pulse, limited by max junction temperature), TC = 25 °C, tp = 100 µs'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: if_max
+  symbol: IS
+  max: 52
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+    gate_voltage:
+      value: -3
+      unit: V
+  conditions_printed: Continuous Source-Drain Current (Body Diode), TC = 25 °C, VGS = −3 V
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+  note: Body diode of the MOSFET (printed IS).
+- quantity: if_max
+  symbol: IS
+  max: 30
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+    gate_voltage:
+      value: -3
+      unit: V
+  conditions_printed: Continuous Source-Drain Current (Body Diode), TC = 100 °C, VGS = −3 V
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+  note: Body diode of the MOSFET (printed IS). The Unit cell (A) is shared with the 25 °C row above.
+- quantity: if_pulse_max
+  symbol: ISM
+  max: 298
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+    gate_voltage:
+      value: -3
+      unit: V
+    pulse_width:
+      value: 100
+      unit: µs
+  conditions_printed: 'Pulsed Source-Drain Current (Body Diode) (Note 1: Single pulse, limited by max junction temperature), TC = 25 °C, VGS = −3 V, tp = 100 µs'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+  note: Body diode of the MOSFET (printed ISM). The Unit cell of this row is empty on the rendered page; the ampere is that of the IS row directly above (same quantity kind).
+- quantity: eas
+  symbol: EAS
+  max: 180
+  unit: mJ
+  conditions:
+    test_inductance:
+      value: 0.1
+      unit: mH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Single Pulse Avalanche Energy (Note 2), ILPK = 60 A, L = 0.1 mH (Note 2: EAS of 180 mJ is based on starting TJ = 25 °C, L = 0.1 mH, IAS = 60 A, VDD = 100 V, VGS = 18 V)'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+  note: Starting junction temperature from the table note.
+- quantity: tj_min
+  symbol: TJ, Tstg
+  min: -55
+  unit: °C
+  conditions: {}
+  conditions_printed: Operating Junction and Storage Temperature Range −55 to +175
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: tj_max
+  symbol: TJ, Tstg
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: Operating Junction and Storage Temperature Range −55 to +175
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: rth_jc
+  symbol: RθJC
+  typ: 0.45
+  unit: °C/W
+  conditions: {}
+  conditions_printed: Thermal Resistance, Junction-to-Case (Note 3)
+  locator:
+    page: 2
+    table: THERMAL CHARACTERISTICS
+  flags:
+  - single_value_column
+  note: Printed in a single "Value" column; the table does not say maximum.
+- quantity: vgs_off_recommended
+  symbol: VGSop
+  typ: -3
+  unit: V
+  conditions: {}
+  conditions_printed: Operation Values of Gate to Source Voltage; −3/+18
+  locator:
+    page: 2
+    table: RECOMMENDED OPERATING CONDITIONS
+  flags:
+  - single_value_column
+  note: The cell prints the turn-off level −3 and the turn-on level +18 in one Value column.
+- quantity: vgs_on_recommended
+  symbol: VGSop
+  typ: 18
+  unit: V
+  conditions: {}
+  conditions_printed: Operation Values of Gate to Source Voltage; −3/+18
+  locator:
+    page: 2
+    table: RECOMMENDED OPERATING CONDITIONS
+  flags:
+  - single_value_column
+  note: The cell prints the turn-off level −3 and the turn-on level +18 in one Value column.
+- quantity: vbr_dss
+  symbol: V(BR)DSS
+  min: 650
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_current:
+      value: 1
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 0 V, ID = 1 mA, TJ = 25 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: idss
+  symbol: IDSS
+  max: 10
+  unit: µA
+  conditions:
+    drain_source_voltage:
+      value: 650
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS = 650 V, TJ = 25 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: idss
+  symbol: IDSS
+  max: 500
+  unit: µA
+  conditions:
+    drain_source_voltage:
+      value: 650
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VDS = 650 V, TJ = 175 °C (Note 5)
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: igss
+  symbol: IGSS
+  min: -1
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: -10
+      unit: V
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = −10 V, VDS = 0 V; TJ = 25 °C unless otherwise specified
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: &id001
+  - conditions_inherited_from_header
+  note: Printed as −1 in the Min column.
+- quantity: igss
+  symbol: IGSS
+  max: 1
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: 22.6
+      unit: V
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = +22.6 V, VDS = 0 V; TJ = 25 °C unless otherwise specified
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id001
+  note: The Unit cell (µA) is shared with the row above.
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 16.8
+  max: 23.5
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 30
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 18 V, ID = 30 A, TJ = 25 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 26
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 30
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGS = 18 V, ID = 30 A, TJ = 175 °C (Note 5)
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 20.3
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    drain_current:
+      value: 30
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 15 V, ID = 30 A, TJ = 25 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 27.9
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    drain_current:
+      value: 30
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGS = 15 V, ID = 30 A, TJ = 175 °C (Note 5)
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: vgs_th
+  symbol: VGS(TH)
+  min: 2.0
+  typ: 2.7
+  max: 4.0
+  unit: V
+  conditions:
+    drain_current:
+      value: 15
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = VDS, ID = 15 mA, TJ = 25 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: ciss
+  symbol: CISS
+  typ: 2734
+  unit: pF
+  conditions:
+    drain_source_voltage:
+      value: 400
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS = 400 V, VGS = 0 V, f = 1 MHz (Note 5); TJ = 25 °C unless otherwise specified
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id001
+- quantity: coss
+  symbol: COSS
+  typ: 208
+  unit: pF
+  conditions:
+    drain_source_voltage:
+      value: 400
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS = 400 V, VGS = 0 V, f = 1 MHz (Note 5); TJ = 25 °C unless otherwise specified
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id001
+- quantity: crss
+  symbol: CRSS
+  typ: 18
+  unit: pF
+  conditions:
+    drain_source_voltage:
+      value: 400
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS = 400 V, VGS = 0 V, f = 1 MHz (Note 5); TJ = 25 °C unless otherwise specified
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id001
+- quantity: qg_total
+  symbol: QG(TOT)
+  typ: 100
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    drain_current:
+      value: 30
+      unit: A
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 400 V, ID = 30 A, VGS = −3/18 V (Note 5); TJ = 25 °C unless otherwise specified
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id001
+- quantity: qgs
+  symbol: QGS
+  typ: 19
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    drain_current:
+      value: 30
+      unit: A
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 400 V, ID = 30 A, VGS = −3/18 V (Note 5); TJ = 25 °C unless otherwise specified
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id001
+- quantity: qgd
+  symbol: QGD
+  typ: 25
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    drain_current:
+      value: 30
+      unit: A
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 400 V, ID = 30 A, VGS = −3/18 V (Note 5); TJ = 25 °C unless otherwise specified
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id001
+- quantity: rg_internal
+  symbol: RG
+  typ: 3.2
+  unit: Ω
+  conditions:
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: f = 1 MHz; TJ = 25 °C unless otherwise specified
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id001
+  note: Row is printed as "Gate Resistance".
+- quantity: td_on
+  symbol: td(ON)
+  typ: 39
+  unit: ns
+  conditions:
+    gate_voltage_on: &id002
+      value: 18
+      unit: V
+    gate_voltage_off: &id003
+      value: -3
+      unit: V
+    dc_bus_voltage: &id004
+      value: 400
+      unit: V
+    drain_current: &id005
+      value: 30
+      unit: A
+    gate_resistance: &id006
+      value: 4.7
+      unit: Ω
+    junction_temperature: &id007
+      value: 25
+      unit: °C
+    stray_inductance: &id008
+      value: 18
+      unit: nH
+  conditions_printed: 'VGS = −3/18 V, VDD = 400 V, ID = 30 A, RG = 4.7 Ω, Lstray = 18 nH, TJ = 25 °C (Notes 4, 5; Note 4: EON/EOFF result is with body diode)'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: td_off
+  symbol: td(OFF)
+  typ: 46
+  unit: ns
+  conditions:
+    gate_voltage_on: *id002
+    gate_voltage_off: *id003
+    dc_bus_voltage: *id004
+    drain_current: *id005
+    gate_resistance: *id006
+    junction_temperature: *id007
+    stray_inductance: *id008
+  conditions_printed: 'VGS = −3/18 V, VDD = 400 V, ID = 30 A, RG = 4.7 Ω, Lstray = 18 nH, TJ = 25 °C (Notes 4, 5; Note 4: EON/EOFF result is with body diode)'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: tr
+  symbol: tr
+  typ: 13
+  unit: ns
+  conditions:
+    gate_voltage_on: *id002
+    gate_voltage_off: *id003
+    dc_bus_voltage: *id004
+    drain_current: *id005
+    gate_resistance: *id006
+    junction_temperature: *id007
+    stray_inductance: *id008
+  conditions_printed: 'VGS = −3/18 V, VDD = 400 V, ID = 30 A, RG = 4.7 Ω, Lstray = 18 nH, TJ = 25 °C (Notes 4, 5; Note 4: EON/EOFF result is with body diode)'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: tf
+  symbol: tf
+  typ: 13
+  unit: ns
+  conditions:
+    gate_voltage_on: *id002
+    gate_voltage_off: *id003
+    dc_bus_voltage: *id004
+    drain_current: *id005
+    gate_resistance: *id006
+    junction_temperature: *id007
+    stray_inductance: *id008
+  conditions_printed: 'VGS = −3/18 V, VDD = 400 V, ID = 30 A, RG = 4.7 Ω, Lstray = 18 nH, TJ = 25 °C (Notes 4, 5; Note 4: EON/EOFF result is with body diode)'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: eon
+  symbol: EON
+  typ: 288
+  unit: µJ
+  conditions:
+    gate_voltage_on: *id002
+    gate_voltage_off: *id003
+    dc_bus_voltage: *id004
+    drain_current: *id005
+    gate_resistance: *id006
+    junction_temperature: *id007
+    stray_inductance: *id008
+  conditions_printed: 'VGS = −3/18 V, VDD = 400 V, ID = 30 A, RG = 4.7 Ω, Lstray = 18 nH, TJ = 25 °C (Notes 4, 5; Note 4: EON/EOFF result is with body diode)'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: eoff
+  symbol: EOFF
+  typ: 105
+  unit: µJ
+  conditions:
+    gate_voltage_on: *id002
+    gate_voltage_off: *id003
+    dc_bus_voltage: *id004
+    drain_current: *id005
+    gate_resistance: *id006
+    junction_temperature: *id007
+    stray_inductance: *id008
+  conditions_printed: 'VGS = −3/18 V, VDD = 400 V, ID = 30 A, RG = 4.7 Ω, Lstray = 18 nH, TJ = 25 °C (Notes 4, 5; Note 4: EON/EOFF result is with body diode)'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: td_on
+  symbol: td(ON)
+  typ: 39
+  unit: ns
+  conditions:
+    gate_voltage_on: &id009
+      value: 18
+      unit: V
+    gate_voltage_off: &id010
+      value: -3
+      unit: V
+    dc_bus_voltage: &id011
+      value: 400
+      unit: V
+    drain_current: &id012
+      value: 30
+      unit: A
+    gate_resistance: &id013
+      value: 4.7
+      unit: Ω
+    junction_temperature: &id014
+      value: 175
+      unit: °C
+    stray_inductance: &id015
+      value: 18
+      unit: nH
+  conditions_printed: 'VGS = −3/18 V, VDD = 400 V, ID = 30 A, RG = 4.7 Ω, Lstray = 18 nH, TJ = 175 °C (Notes 4, 5; Note 4: EON/EOFF result is with body diode)'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+- quantity: td_off
+  symbol: td(OFF)
+  typ: 55
+  unit: ns
+  conditions:
+    gate_voltage_on: *id009
+    gate_voltage_off: *id010
+    dc_bus_voltage: *id011
+    drain_current: *id012
+    gate_resistance: *id013
+    junction_temperature: *id014
+    stray_inductance: *id015
+  conditions_printed: 'VGS = −3/18 V, VDD = 400 V, ID = 30 A, RG = 4.7 Ω, Lstray = 18 nH, TJ = 175 °C (Notes 4, 5; Note 4: EON/EOFF result is with body diode)'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+- quantity: tr
+  symbol: tr
+  typ: 11
+  unit: ns
+  conditions:
+    gate_voltage_on: *id009
+    gate_voltage_off: *id010
+    dc_bus_voltage: *id011
+    drain_current: *id012
+    gate_resistance: *id013
+    junction_temperature: *id014
+    stray_inductance: *id015
+  conditions_printed: 'VGS = −3/18 V, VDD = 400 V, ID = 30 A, RG = 4.7 Ω, Lstray = 18 nH, TJ = 175 °C (Notes 4, 5; Note 4: EON/EOFF result is with body diode)'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+- quantity: tf
+  symbol: tf
+  typ: 14
+  unit: ns
+  conditions:
+    gate_voltage_on: *id009
+    gate_voltage_off: *id010
+    dc_bus_voltage: *id011
+    drain_current: *id012
+    gate_resistance: *id013
+    junction_temperature: *id014
+    stray_inductance: *id015
+  conditions_printed: 'VGS = −3/18 V, VDD = 400 V, ID = 30 A, RG = 4.7 Ω, Lstray = 18 nH, TJ = 175 °C (Notes 4, 5; Note 4: EON/EOFF result is with body diode)'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+- quantity: eon
+  symbol: EON
+  typ: 303
+  unit: µJ
+  conditions:
+    gate_voltage_on: *id009
+    gate_voltage_off: *id010
+    dc_bus_voltage: *id011
+    drain_current: *id012
+    gate_resistance: *id013
+    junction_temperature: *id014
+    stray_inductance: *id015
+  conditions_printed: 'VGS = −3/18 V, VDD = 400 V, ID = 30 A, RG = 4.7 Ω, Lstray = 18 nH, TJ = 175 °C (Notes 4, 5; Note 4: EON/EOFF result is with body diode)'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+- quantity: eoff
+  symbol: EOFF
+  typ: 135
+  unit: µJ
+  conditions:
+    gate_voltage_on: *id009
+    gate_voltage_off: *id010
+    dc_bus_voltage: *id011
+    drain_current: *id012
+    gate_resistance: *id013
+    junction_temperature: *id014
+    stray_inductance: *id015
+  conditions_printed: 'VGS = −3/18 V, VDD = 400 V, ID = 30 A, RG = 4.7 Ω, Lstray = 18 nH, TJ = 175 °C (Notes 4, 5; Note 4: EON/EOFF result is with body diode)'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+- quantity: vsd
+  symbol: VSD
+  typ: 4.6
+  max: 6.0
+  unit: V
+  conditions:
+    source_current:
+      value: 30
+      unit: A
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ISD = 30 A, VGS = −3 V, TJ = 25 °C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+- quantity: vsd
+  symbol: VSD
+  typ: 4.3
+  unit: V
+  conditions:
+    source_current:
+      value: 30
+      unit: A
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ISD = 30 A, VGS = −3 V, TJ = 175 °C (Note 5)
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+- quantity: trr
+  symbol: tRR
+  typ: 44
+  unit: ns
+  conditions:
+    gate_voltage: &id016
+      value: -3
+      unit: V
+    source_current: &id017
+      value: 30
+      unit: A
+    di_dt: &id018
+      value: 1000
+      unit: A/µs
+    dc_bus_voltage: &id019
+      value: 400
+      unit: V
+    junction_temperature: &id020
+      value: 25
+      unit: °C
+  conditions_printed: VGS = −3 V, IS = 30 A, dI/dt = 1000 A/µs, VDS = 400 V, TJ = 25 °C (Note 5)
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+- quantity: qrr
+  symbol: QRR
+  typ: 203
+  unit: nC
+  conditions:
+    gate_voltage: *id016
+    source_current: *id017
+    di_dt: *id018
+    dc_bus_voltage: *id019
+    junction_temperature: *id020
+  conditions_printed: VGS = −3 V, IS = 30 A, dI/dt = 1000 A/µs, VDS = 400 V, TJ = 25 °C (Note 5)
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+- quantity: err
+  symbol: EREC
+  typ: 32
+  unit: µJ
+  conditions:
+    gate_voltage: *id016
+    source_current: *id017
+    di_dt: *id018
+    dc_bus_voltage: *id019
+    junction_temperature: *id020
+  conditions_printed: VGS = −3 V, IS = 30 A, dI/dt = 1000 A/µs, VDS = 400 V, TJ = 25 °C (Note 5)
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+- quantity: irrm
+  symbol: IRRM
+  typ: 10
+  unit: A
+  conditions:
+    gate_voltage: *id016
+    source_current: *id017
+    di_dt: *id018
+    dc_bus_voltage: *id019
+    junction_temperature: *id020
+  conditions_printed: VGS = −3 V, IS = 30 A, dI/dt = 1000 A/µs, VDS = 400 V, TJ = 25 °C (Note 5)
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+absent:
+- quantity: eoss
+  reason: stated_only_as_figure
+  note: Figure 11. Stored Energy vs. Drain to Source Voltage
+notes:
+- 'Printed in tables but without a quantity key, not transcribed: gFS = 27 S (no unit for siemens in the record format), ETOT = 393 µJ (25 °C) and 438 µJ (175 °C), ta = 13 ns, tb = 32 ns, TL = 268 °C, storage temperature.'
+- The feature list on page 1 prints Coss = 202 pF; the COSS row of the electrical characteristics prints 208 pF, which is the value transcribed.
+- 'Note 5 of the electrical characteristics: Defined by design, not subject to production test.'
+- The summary box on page 1 heads the 650 V with V(BR)DSS; vds_max is taken from the VDSS row of the maximum ratings.
+- Page 1 prints the package as TO-247-3LD under the drawing and TO-247-3L in the title and ordering table.
+- The unit prefix µ and the symbols Ω, θ are unreliable in the text layer (symbol font); every prefixed unit was confirmed on the rendered pages 1 to 3. The text layer prints the IDSS and IGSS rows with "mA"; the rendered page 2 shows µA.

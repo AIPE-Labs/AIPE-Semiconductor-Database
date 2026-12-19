@@ -1,0 +1,866 @@
+schema: aipe-datasheet-transcription/0.2
+manufacturer: Infineon
+part_number: IMW65R057M1H
+technology: SiC_MOSFET
+integration: discrete
+package: PG-TO247-3
+configuration: single switch
+datasheet:
+  url: https://www.infineon.com/assets/row/public/documents/24/49/infineon-imw65r057m1h-datasheet-en.pdf
+  revision: Revision 2.2
+  date: '2025-01-20'
+  pages: 16
+  sha256: 6b7cf106e2831e13cc6e545ebf31ed070d3c4ca23d1f74f260a6f5fe4aae478d
+  retrieved_on: '2026-12-19'
+transcribed_on: '2026-12-19'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: eoss
+  symbol: Eoss
+  typ: 9.8
+  unit: μJ
+  conditions:
+    drain_source_voltage:
+      value: 400
+      unit: V
+  conditions_printed: Eoss @ 400 V
+  locator:
+    page: 1
+    table: Table 1 Key performance parameters
+  flags:
+  - from_summary_table
+  note: Printed only in the key-parameter table, single 'Value' column; no table row prints Eoss (otherwise only a diagram)
+- quantity: id_max
+  symbol: IDDC
+  max: 35
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tc = 25 °C (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: 'Footnote 1: Limited by Tj,max'
+- quantity: id_max
+  symbol: IDDC
+  max: 25
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Tc = 100 °C (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: 'Footnote 1: Limited by Tj,max'
+- quantity: id_pulse_max
+  symbol: IDM
+  max: 85
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+    gate_voltage_on:
+      value: 18
+      unit: V
+  conditions_printed: Tc = 25 °C, VGS = 18 V (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: 'Footnote 2: Pulse width tpulse limited by Tj,max'
+- quantity: eas
+  symbol: EAS
+  max: 142
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 5.3
+      unit: A
+    dc_bus_voltage:
+      value: 50
+      unit: V
+  conditions_printed: ID = 5.3 A, VDD = 50 V; see table 11 (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: Condition cell shared by the rows EAS and EAR
+- quantity: ear
+  symbol: EAR
+  max: 0.71
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 5.3
+      unit: A
+    dc_bus_voltage:
+      value: 50
+      unit: V
+  conditions_printed: ID = 5.3 A, VDD = 50 V; see table 11 (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: Condition cell shared by the rows EAS and EAR
+- quantity: ias
+  symbol: IAS
+  max: 5.3
+  unit: A
+  conditions: {}
+  conditions_printed: (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: Row 'Avalanche current, single pulse'
+- quantity: dv_dt_max
+  symbol: dv/dt
+  max: 200
+  unit: V/ns
+  conditions: {}
+  conditions_printed: VDS= 0...400 V (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: Row 'MOSFET dv/dt ruggedness'
+- quantity: vgs_min
+  symbol: VGS
+  min: -5
+  unit: V
+  conditions: {}
+  conditions_printed: (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: Row 'Gate source voltage (static)'
+- quantity: vgs_max
+  symbol: VGS
+  max: 23
+  unit: V
+  conditions: {}
+  conditions_printed: (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: 'Row ''Gate source voltage (static)''. Footnote 3: The maximum gate-source voltage in the application design should be in accordance to IPC-9592B'
+- quantity: vgs_min
+  symbol: VGS
+  min: -7
+  unit: V
+  conditions: {}
+  conditions_printed: tpulse ≤ 1% duty cycle/fsw (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  flags:
+  - transient_rating
+  note: Row 'Gate source voltage (transient)'
+- quantity: vgs_max
+  symbol: VGS
+  max: 25
+  unit: V
+  conditions: {}
+  conditions_printed: tpulse ≤ 1% duty cycle/fsw (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  flags:
+  - transient_rating
+  note: Row 'Gate source voltage (transient)'
+- quantity: pd_max
+  symbol: Ptot
+  max: 133
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tc = 25 °C (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+- quantity: tj_min
+  symbol: Tj
+  min: -55
+  unit: °C
+  conditions: {}
+  conditions_printed: (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: Condition cell ('-') shared by the rows Tstg and Tj
+- quantity: tj_max
+  symbol: Tj
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: Condition cell ('-') shared by the rows Tstg and Tj
+- quantity: if_max
+  symbol: ISDC
+  max: 35
+  unit: A
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 18 V, Tc = 25 °C (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: 'Continuous reverse drain current (body diode / reverse conduction with the channel on). Footnote 1: Limited by Tj,max'
+- quantity: if_max
+  symbol: ISDC
+  max: 23
+  unit: A
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 0 V, Tc = 25 °C (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: 'Continuous reverse drain current of the body diode. Footnote 1: Limited by Tj,max'
+- quantity: if_pulse_max
+  symbol: ISM
+  max: 85
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tc = 25 °C, tp ≤ 250 ns (at Tj = 25 °C, unless otherwise specified.)
+  locator:
+    page: 3
+    table: Table 2 Maximum ratings
+  note: 'Peak reverse drain current (body diode). Footnote 2: Pulse width tpulse limited by Tj,max'
+- quantity: rth_jc
+  symbol: Rth(j-c)
+  max: 1.13
+  unit: °C/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 4
+    table: Table 3 Thermal characteristics
+- quantity: rth_ja
+  symbol: Rth(j-a)
+  max: 62
+  unit: °C/W
+  conditions: {}
+  conditions_printed: Leaded
+  locator:
+    page: 4
+    table: Table 3 Thermal characteristics
+  note: Row 'Thermal resistance, junction - ambient'
+- quantity: vgs_on_recommended
+  symbol: VGS(on)
+  typ: 18
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 4 Operating range
+- quantity: vgs_off_recommended
+  symbol: VGS(off)
+  typ: 0
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 4 Operating range
+- quantity: vbr_dss
+  symbol: VDSS
+  min: 650
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_current:
+      value: 0.5
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 0 V, ID = 0.5 mA (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 5 Static characteristics
+  flags:
+  - conditions_inherited_from_header
+  note: Row 'Drain-source voltage', value printed in the Min. column of the static characteristics
+- quantity: vgs_th
+  symbol: VGS(th)
+  min: 3.5
+  typ: 4.5
+  max: 5.7
+  unit: V
+  conditions:
+    drain_current:
+      value: 5
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS = VGS, ID = 5 mA (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 5 Static characteristics
+  flags:
+  - conditions_inherited_from_header
+  note: 'Footnote 5: Tested after 1 ms pulse at VGS = +20 V'
+- quantity: idss
+  symbol: IDSS
+  typ: 1
+  max: 100
+  unit: μA
+  conditions:
+    drain_source_voltage:
+      value: 650
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS = 650 V, VGS = 0 V, Tj = 25 °C
+  locator:
+    page: 6
+    table: Table 5 Static characteristics
+- quantity: idss
+  symbol: IDSS
+  typ: 3
+  unit: μA
+  conditions:
+    drain_source_voltage:
+      value: 650
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VDS = 650 V, VGS = 0 V, Tj = 175 °C
+  locator:
+    page: 6
+    table: Table 5 Static characteristics
+- quantity: igss
+  symbol: IGSS
+  max: 100
+  unit: nA
+  conditions:
+    gate_voltage:
+      value: 20
+      unit: V
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 20 V, VDS = 0 V (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 5 Static characteristics
+  flags:
+  - conditions_inherited_from_header
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 57
+  max: 74
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 16.7
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 18 V, ID = 16.7 A, Tj = 25 °C
+  locator:
+    page: 6
+    table: Table 5 Static characteristics
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 80
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 16.7
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGS = 18 V, ID = 16.7 A, Tj =175 °C
+  locator:
+    page: 6
+    table: Table 5 Static characteristics
+- quantity: rg_internal
+  symbol: RG,int
+  typ: 8.0
+  unit: Ω
+  conditions:
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: f = 1 MHz (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 5 Static characteristics
+  flags:
+  - conditions_inherited_from_header
+- quantity: ciss
+  symbol: Ciss
+  typ: 930
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 400
+      unit: V
+    measurement_frequency:
+      value: 250
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 0 V, VDS = 400 V, f = 250 kHz (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 6 Dynamic characteristics
+  flags:
+  - conditions_inherited_from_header
+- quantity: crss
+  symbol: Crss
+  typ: 11
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 400
+      unit: V
+    measurement_frequency:
+      value: 250
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 0 V, VDS = 400 V, f = 250 kHz (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 6 Dynamic characteristics
+  flags:
+  - conditions_inherited_from_header
+- quantity: coss
+  symbol: Coss
+  typ: 107
+  max: 139
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 400
+      unit: V
+    measurement_frequency:
+      value: 250
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 0 V, VDS = 400 V, f = 250 kHz (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 6 Dynamic characteristics
+  flags:
+  - conditions_inherited_from_header
+  note: 'Footnote 6: Maximum specification is defined by calculated six sigma upper confidence bound'
+- quantity: qoss
+  symbol: Qoss
+  typ: 65
+  max: 84
+  unit: nC
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: calculation based on Coss (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 6 Dynamic characteristics
+  flags:
+  - conditions_inherited_from_header
+  note: 'Footnote 6: Maximum specification is defined by calculated six sigma upper confidence bound. Table 1 Key performance parameters prints ''Qoss @ 400 V 65 nC'''
+- quantity: co_er
+  symbol: Co(er)
+  typ: 122
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 0 V, VDS = 0...400 V (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 6 Dynamic characteristics
+  flags:
+  - conditions_inherited_from_header
+  note: 'Footnote: Co(er) is a fixed capacitance that gives the same stored energy as Coss while VDS is rising from 0 to 400 V'
+- quantity: co_tr
+  symbol: Co(tr)
+  typ: 162
+  unit: pF
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = constant, VGS = 0 V, VDS = 0...400 V (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 6 Dynamic characteristics
+  flags:
+  - conditions_inherited_from_header
+  note: 'Footnote: Co(tr) is a fixed capacitance that gives the same charging time as Coss while VDS is rising from 0 to 400 V'
+- quantity: td_on
+  symbol: td(on)
+  typ: 11.0
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 16.7
+      unit: A
+    gate_resistance:
+      value: 1.8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 400 V, VGS = 0/18 V, ID = 16.7 A, RG,ext = 1.8 Ω; see table 10 (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 6 Dynamic characteristics
+  flags:
+  - conditions_inherited_from_header
+- quantity: tr
+  symbol: tr
+  typ: 15
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 16.7
+      unit: A
+    gate_resistance:
+      value: 1.8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 400 V, VGS = 0/18 V, ID = 16.7 A, RG,ext = 1.8 Ω; see table 10 (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 6 Dynamic characteristics
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_off
+  symbol: td(off)
+  typ: 16.8
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 16.7
+      unit: A
+    gate_resistance:
+      value: 1.8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 400 V, VGS = 0/18 V, ID = 16.7 A, RG,ext = 1.8 Ω; see table 10 (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 6 Dynamic characteristics
+  flags:
+  - conditions_inherited_from_header
+- quantity: tf
+  symbol: tf
+  typ: 7.0
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 16.7
+      unit: A
+    gate_resistance:
+      value: 1.8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 400 V, VGS = 0/18 V, ID = 16.7 A, RG,ext = 1.8 Ω; see table 10 (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 6
+    table: Table 6 Dynamic characteristics
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgs
+  symbol: QGS(pl)
+  typ: 7
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    drain_current:
+      value: 16.7
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 400 V, ID = 16.7 A, VGS = 0 to 18 V (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 7
+    table: Table 7 Gate charge characteristics
+  flags:
+  - conditions_inherited_from_header
+  note: Printed as 'Plateau gate to source charge' QGS(pl)
+- quantity: qgd
+  symbol: QGD
+  typ: 6
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    drain_current:
+      value: 16.7
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 400 V, ID = 16.7 A, VGS = 0 to 18 V (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 7
+    table: Table 7 Gate charge characteristics
+  flags:
+  - conditions_inherited_from_header
+- quantity: qg_total
+  symbol: QG
+  typ: 28
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    drain_current:
+      value: 16.7
+      unit: A
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 400 V, ID = 16.7 A, VGS = 0 to 18 V (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 7
+    table: Table 7 Gate charge characteristics
+  flags:
+  - conditions_inherited_from_header
+- quantity: vsd
+  symbol: VSD
+  typ: 4.0
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    source_current:
+      value: 16.7
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 0 V, IS = 16.7 A, Tj = 25 °C
+  locator:
+    page: 7
+    table: Table 8 Reverse diode characteristics
+- quantity: trr
+  symbol: tfr
+  typ: 28
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    source_current:
+      value: 16.7
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/μs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 400 V, IS = 16.7 A, diS/dt = 1000 A/μs; see table 9 (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 7
+    table: Table 8 Reverse diode characteristics
+  flags:
+  - conditions_inherited_from_header
+  - printed_as_forward_recovery
+  note: Printed as 'MOSFET forward recovery time' tfr; body-diode recovery (the test-circuit table 9 is the body-diode test)
+- quantity: qrr
+  symbol: Qfr
+  typ: 113
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    source_current:
+      value: 16.7
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/μs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 400 V, IS = 16.7 A, diS/dt = 1000 A/μs; see table 9 (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 7
+    table: Table 8 Reverse diode characteristics
+  flags:
+  - conditions_inherited_from_header
+  - printed_as_forward_recovery
+  note: 'Printed as ''MOSFET forward recovery charge'' Qfr; body-diode recovery (the test-circuit table 9 is the body-diode test). Footnote 9: Qfr includes Qoss'
+- quantity: irrm
+  symbol: Ifrm
+  typ: 8
+  unit: A
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    source_current:
+      value: 16.7
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/μs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 400 V, IS = 16.7 A, diS/dt = 1000 A/μs; see table 9 (at Tj = 25 °C, unless otherwise specified)
+  locator:
+    page: 7
+    table: Table 8 Reverse diode characteristics
+  flags:
+  - conditions_inherited_from_header
+  - printed_as_forward_recovery
+  note: Printed as 'MOSFET peak forward recovery current' Ifrm; body-diode recovery (the test-circuit table 9 is the body-diode test)
+absent:
+- quantity: vds_max
+  reason: not_stated_in_source
+  note: Table 2 Maximum ratings has no drain-source voltage row. The row 'Drain-source voltage' VDSS (Min. 650 V) of Table 5 Static characteristics is entered as vbr_dss; Table 1 Key performance parameters prints 'VDS @ TJ = 25 °C 650 V' (summary box, not entered)
+- quantity: eon
+  reason: not_stated_in_source
+  note: No switching energy in any table or diagram (searched for Eon, Eoff, switching losses)
+- quantity: eoff
+  reason: not_stated_in_source
+  note: No switching energy in any table or diagram (searched for Eon, Eoff, switching losses)
+notes:
+- The maximum-ratings table is headed 'at Tj = 25 °C, unless otherwise specified.'; this is kept in conditions_printed of its rows but not structured (rule 20).
+- Body-diode recovery is printed as forward recovery (tfr, Qfr, Ifrm) and entered under trr, qrr, irrm with the flag printed_as_forward_recovery.
+- 'Printed in tables but not entered: storage temperature Tstg -55...150 °C and mounting torque 60 Ncm (M3 and M3.5 screws) (Table 2); soldering temperature Tsold 260 °C (Table 3); gate-source voltage operating range including undershoots VGS -2...20 V (Table 4, no key).'
+- Table 3 row 'Thermal resistance, junction - ambient, SMD version' prints no value ('-', note 'n.a.').
+- Insulation withstand voltage VISO is printed as 'n.a.' (Vrms, Tc = 25 °C, t = 1 min).
+- Units with a prefix (mΩ, μA, μJ, nA, nC, pF, ns, mJ, mA, V/ns, A/μs, kHz, MHz) were confirmed on the rendered pages 1 and 3 to 7.

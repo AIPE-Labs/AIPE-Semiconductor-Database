@@ -7,6 +7,8 @@ import re
 import pytest
 from conftest import ROOT
 
+TIER = len(json.loads((ROOT / "data/datasheets/index.json").read_text(encoding="utf-8"))["records"])
+
 
 @pytest.fixture(scope="module")
 def site(tmp_path_factory):
@@ -14,7 +16,7 @@ def site(tmp_path_factory):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     out = tmp_path_factory.mktemp("site") / "out"
-    assert module.build(out)["devices"] == 209
+    assert module.build(out)["devices"] == 163 + 19 + TIER
     return out
 
 
@@ -27,7 +29,7 @@ def test_summary_and_index(site):
     assert summary["measured_records"] == 0 and summary["reviewed_devices"] == 0
     assert summary["collections"]["canonical"]["devices"] == 163
     devices = read(site, "devices.json")
-    assert len(devices) == 209
+    assert len(devices) == 163 + 19 + TIER
     assert all((site / "data/devices" / f"{d['device_id']}.json").is_file() for d in devices)
 
 

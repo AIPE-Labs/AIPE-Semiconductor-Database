@@ -16,8 +16,8 @@ Access was tested on 2026-12-19 from an automated session with an honest user ag
 | `robots_not_readable` | Datasheets were returned, but the site's robots.txt could not be read, so collection is stopped until its rules are known. | 1 |
 | `source_not_retrievable_automatically` | The site refuses automated reading (robots.txt or bot protection), or hands out its datasheets only after the reader agrees to terms. Datasheets would have to be downloaded by a person. | 5 |
 | `source_reachable` | A datasheet was retrieved from the official site; none transcribed yet. | 0 |
-| `pilot` | A few datasheets were transcribed in the pilot of 2026-12-19. | 8 |
-| `in_progress` | Batches are being transcribed. | 0 |
+| `pilot` | A few datasheets were transcribed in the pilot of 2026-12-19. | 3 |
+| `in_progress` | Batches are being transcribed; the part list under data/datasheets/partlists/ says what the maker lists and what is held. | 5 |
 
 ## Overview
 
@@ -25,17 +25,17 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 
 | Maker | Country | Technologies | Status | Records | Terms read |
 | --- | --- | --- | --- | --- | --- |
-| [Infineon Technologies AG](#infineon) | Germany? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, thyristor/diode, modules? | `pilot` | 0 / 4 / 10 | yes |
+| [Infineon Technologies AG](#infineon) | Germany? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, thyristor/diode, modules? | `in_progress` | 0 / 4 / 227 | yes |
 | [Fuji Electric Co., Ltd.](#fuji-electric) | Japan? | IGBT, SiC MOSFET, SiC diode, superjunction MOSFET, Si MOSFET, thyristor/diode, modules | `source_not_retrievable_automatically` | 0 / 0 / 0 | yes |
 | [Microchip Technology Inc.](#microchip)? | United States? | SiC MOSFET, SiC diode, IGBT, Si MOSFET, thyristor/diode, modules? | `source_not_retrievable_automatically` | 0 / 2 / 0 | not_read |
-| [onsemi](#onsemi) | United States? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, thyristor/diode, modules? | `pilot` | 0 / 3 / 5 | yes |
+| [onsemi](#onsemi) | United States? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, thyristor/diode, modules? | `in_progress` | 0 / 3 / 74 | yes |
 | [STMicroelectronics](#stmicroelectronics)? | Switzerland? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, thyristor/diode, modules? | `robots_not_readable` | 0 / 2 / 0 | not_read |
 | [Mitsubishi Electric Corporation](#mitsubishi-electric) | Japan? | IGBT, SiC MOSFET, SiC diode, Si MOSFET, thyristor/diode, modules? | `pilot` | 0 / 0 / 2 | yes |
 | [Toshiba Electronic Devices & Storage Corporation](#toshiba)? | Japan? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, modules? | `source_not_retrievable_automatically` | 0 / 0 / 0 | not_read |
-| [ROHM Co., Ltd.](#rohm) | Japan? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, modules? | `pilot` | 0 / 2 / 3 | yes |
-| [Wolfspeed, Inc.](#wolfspeed) | United States? | SiC MOSFET, SiC diode, modules? | `pilot` | 163 / 6 / 3 | yes |
+| [ROHM Co., Ltd.](#rohm) | Japan? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, modules? | `in_progress` | 0 / 2 / 74 | yes |
+| [Wolfspeed, Inc.](#wolfspeed) | United States? | SiC MOSFET, SiC diode, modules? | `in_progress` | 163 / 6 / 110 | yes |
 | [Renesas Electronics Corporation](#renesas) | Japan? | Si MOSFET, IGBT, GaN, SiC MOSFET, thyristor/diode? | `pilot` | 0 / 0 / 1 | yes |
-| [Vishay Intertechnology, Inc.](#vishay) | United States? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, thyristor/diode, modules? | `pilot` | 0 / 0 / 2 | yes |
+| [Vishay Intertechnology, Inc.](#vishay) | United States? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, thyristor/diode, modules? | `in_progress` | 0 / 0 / 12 | yes |
 | [Nexperia B.V.](#nexperia)? | Netherlands? | Si MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, thyristor/diode? | `source_not_retrievable_automatically` | 0 / 0 / 0 | not_read |
 | [Semikron Danfoss](#semikron-danfoss) | Germany / Denmark? | IGBT, SiC MOSFET, thyristor/diode, modules? | `site_reachable_datasheets_not_located` | 0 / 0 / 0 | yes |
 | [Littelfuse, Inc.](#littelfuse)? | United States? | Si MOSFET, IGBT, SiC MOSFET, SiC diode, thyristor/diode, modules? | `source_not_retrievable_automatically` | 0 / 0 / 0 | not_read |
@@ -78,7 +78,7 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 - Includes: International Rectifier, GaN Systems
 - Official site: https://www.infineon.com/
 - Datasheets: https://www.infineon.com/assets/row/public/documents/<nn>/<nn>/infineon-<part>-datasheet-en.pdf, linked from https://www.infineon.com/part/<PART>
-- Parametric tables: https://www.infineon.com/part/<PART> (product pages; parametric search not tried, robots.txt disallows */search* and *filter=*)
+- Parametric tables: https://www.infineon.com/en.sitemap.part-row-sitemap.xml (part pages; the SiC MOSFET part list is taken from it)
 - Access (2026-12-19): robots.txt read; /assets/row/public/ is allowed. 11 of 12 datasheet requests returned the PDF, one part name did not exist.
 - The maker's terms, read on 2026-12-19 at https://www.infineon.com/legal/usage-terms: "Except as stated herein, these Materials may not be reproduced, modified, displayed or distributed in any form or by any means without Infineon’s prior written consent." An excerpt, quoted as written. The page says more; read it at the URL. Not an interpretation and not a permission.
 - Rights status: `source_terms_restrict_reuse_no_consent`
@@ -128,7 +128,7 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 - Includes: Fairchild Semiconductor, the SiC JFET line formerly of Qorvo / UnitedSiC (not verified)
 - Official site: https://www.onsemi.com/
 - Datasheets: https://www.onsemi.com/download/data-sheet/pdf/<part>-d.pdf
-- Parametric tables: https://www.onsemi.com/products/ (not tried)
+- Parametric tables: https://www.onsemi.com/products/discrete-power-modules/silicon-carbide-sic/silicon-carbide-sic-mosfets (product list with status and parameters embedded in the page)
 - Access (2026-12-19): robots.txt read: Crawl-delay 10, /pub_link/ and search disallowed, /download/ allowed. 6 of 6 datasheet requests returned the PDF.
 - The maker's terms, read on 2026-12-19 at https://www.onsemi.com/terms-of-use: "No information from this Site may be reproduced or transmitted in any form, in whole or in part, by any means, except for purpose of (1) printing or storing one copy of the Content for non-commercial personal use which does not involve any use opposing the interests of onsemi, or (2) onsemi's customers ordering products or services directly from this Site." An excerpt, quoted as written. The page says more; read it at the URL. Not an interpretation and not a permission.
 - Rights status: `source_terms_restrict_reuse_no_consent`
@@ -184,7 +184,7 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 
 - Official site: https://www.rohm.com/
 - Datasheets: https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/<part>-e.pdf (and /sic/sbd/)
-- Parametric tables: https://www.rohm.com/products/ (not tried)
+- Parametric tables: https://www.rohm.com/products/sic-power-devices/sic-mosfet (ordering codes only; no clean product table could be read)
 - Access (2026-12-19): www.rohm.com/robots.txt read (disallows /datasheet?p=* and search); fscdn.rohm.com has no robots.txt (404). 5 of 6 datasheet requests on fscdn.rohm.com returned the PDF.
 - The maker's terms, read on 2026-12-19 at https://www.rohm.com/terms-and-conditions: "Customers may only use the Content for personal use and other purposes within the scope permitted by laws, treaties, and the like. Use exceeding those described above (including duplication, alteration, transmission, distribution, and transfer) is strictly prohibited without the express written consent of ROHM." An excerpt, quoted as written. The page says more; read it at the URL. Not an interpretation and not a permission.
 - Rights status: `source_terms_restrict_reuse_no_consent`
@@ -196,7 +196,7 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 
 - Official site: https://www.wolfspeed.com/
 - Datasheets: https://assets.wolfspeed.com/uploads/<yyyy>/<mm>/Wolfspeed_<PART>_data_sheet.pdf, linked from the product page
-- Parametric tables: https://www.wolfspeed.com/products/power/ (product pages)
+- Parametric tables: https://www.wolfspeed.com/products/power/sic-mosfets/ (product list embedded in the page)
 - Access (2026-12-19): robots.txt of both hosts read; product pages and /uploads/ are allowed. 4 of 4 datasheet requests returned the PDF.
 - The maker's terms, read on 2026-12-19 at https://www.wolfspeed.com/legal/terms-of-use/: "You may download, display and print information on this website for your personal, non-commercial use, including to evaluate Wolfspeed products and services for use in your business. Any other copying, distribution, re-transmission or publication of any information posted on this website is strictly prohibited without the express written consent of Wolfspeed." An excerpt, quoted as written. The page says more; read it at the URL. Not an interpretation and not a permission.
 - Rights status: `source_terms_restrict_reuse_no_consent`

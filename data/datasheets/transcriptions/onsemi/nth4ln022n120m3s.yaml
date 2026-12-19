@@ -1,0 +1,649 @@
+schema: aipe-datasheet-transcription/0.2
+manufacturer: onsemi
+part_number: NTH4LN022N120M3S
+technology: SiC_MOSFET
+integration: discrete
+package: TO-247-4L, Thin Leads (CASE 340CW)
+configuration: single switch
+datasheet:
+  url: https://www.onsemi.com/download/data-sheet/pdf/nth4ln022n120m3s-d.pdf
+  document_id: NTH4LN022N120M3S/D
+  revision: Rev. 2
+  date: September, 2026
+  pages: 9
+  sha256: 2c1f1d2c35ca93845bbe4240353fbe63a375bffbd5f7417e68a6c2a56cdb2bb1
+  retrieved_on: '2026-12-19'
+transcribed_on: '2026-12-19'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vds_max
+  symbol: VDSS
+  max: 1200
+  unit: V
+  conditions: {}
+  conditions_printed: Drain-to-Source Voltage; TJ = 25 °C unless otherwise noted
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: vgs_max
+  symbol: VGS
+  max: 22
+  unit: V
+  conditions: {}
+  conditions_printed: Gate-to-Source Voltage −10/+22; TJ = 25 °C unless otherwise noted
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: vgs_min
+  symbol: VGS
+  min: -10
+  unit: V
+  conditions: {}
+  conditions_printed: Gate-to-Source Voltage −10/+22; TJ = 25 °C unless otherwise noted
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: id_max
+  symbol: ID
+  max: 89
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Continuous Drain Current (Notes 1, 3), Steady State, TC = 25 °C; Note 1: The entire application environment impacts the thermal resistance values shown, they are not constants and are only valid for the particular conditions noted; Note 3: The maximum current rating is based on typical RDS(on) performance'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: pd_max
+  symbol: PD
+  max: 348
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Power Dissipation (Note 1), Steady State, TC = 25 °C; Note 1: The entire application environment impacts the thermal resistance values shown, they are not constants and are only valid for the particular conditions noted'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: id_max
+  symbol: ID
+  max: 62
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: 'Continuous Drain Current (Notes 1, 3), Steady State, TC = 100 °C; Note 1: The entire application environment impacts the thermal resistance values shown, they are not constants and are only valid for the particular conditions noted; Note 3: The maximum current rating is based on typical RDS(on) performance'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: pd_max
+  symbol: PD
+  max: 174
+  unit: W
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: 'Power Dissipation (Note 1), Steady State, TC = 100 °C; Note 1: The entire application environment impacts the thermal resistance values shown, they are not constants and are only valid for the particular conditions noted'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: id_pulse_max
+  symbol: IDM
+  max: 275
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Pulsed Drain Current (Note 2), TC = 25 °C; Note 2: Single pulse, limited by max junction temperature'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: tj_min
+  symbol: TJ, Tstg
+  min: -55
+  unit: °C
+  conditions: {}
+  conditions_printed: Operating Junction and Storage Temperature Range −55 to +175
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: tj_max
+  symbol: TJ, Tstg
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: Operating Junction and Storage Temperature Range −55 to +175
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+- quantity: if_max
+  symbol: IS
+  max: 72
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+    gate_voltage:
+      value: -3
+      unit: V
+  conditions_printed: 'Source Current (Body Diode), TC = 25 °C, VGS = −3 V (Note 1); Note 1: The entire application environment impacts the thermal resistance values shown, they are not constants and are only valid for the particular conditions noted'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+  note: Body diode of the MOSFET.
+- quantity: eas
+  symbol: EAS
+  max: 267
+  unit: mJ
+  conditions:
+    test_inductance:
+      value: 1
+      unit: mH
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Single Pulse Drain-to-Source Avalanche Energy (IL(pk) = 23.1 A, L = 1 mH) (Note 4: EAS of 267 mJ is based on starting TJ = 25 °C; L = 1 mH, IAS = 23.1 A, VDD = 100 V, VGS = 18 V)'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25 °C unless otherwise noted)
+  note: Junction temperature is the starting TJ of Note 4.
+- quantity: rth_jc
+  symbol: RθJC
+  max: 0.43
+  unit: °C/W
+  conditions: {}
+  conditions_printed: 'Junction-to-Case − Steady State (Note 1); Note 1: The entire application environment impacts the thermal resistance values shown, they are not constants and are only valid for the particular conditions noted'
+  locator:
+    page: 2
+    table: Table 1. THERMAL CHARACTERISTICS
+  note: The single value column of the table is titled "Max".
+- quantity: rth_ja
+  symbol: RθJA
+  max: 40
+  unit: °C/W
+  conditions: {}
+  conditions_printed: 'Junction-to-Ambient − Steady State (Note 1); Note 1: The entire application environment impacts the thermal resistance values shown, they are not constants and are only valid for the particular conditions noted'
+  locator:
+    page: 2
+    table: Table 1. THERMAL CHARACTERISTICS
+  note: The single value column of the table is titled "Max".
+- quantity: vgs_off_recommended
+  symbol: VGSop
+  min: -5
+  max: 0
+  unit: V
+  conditions: {}
+  conditions_printed: 'Operation Values of Gate-to-Source Voltage: −5…0 / +18'
+  locator:
+    page: 2
+    table: Table 2. RECOMMENDED OPERATING CONDITIONS
+  note: Range "−5…0" of the single Value column split into min and max.
+- quantity: vgs_on_recommended
+  symbol: VGSop
+  typ: 18
+  unit: V
+  conditions: {}
+  conditions_printed: 'Operation Values of Gate-to-Source Voltage: −5…0 / +18'
+  locator:
+    page: 2
+    table: Table 2. RECOMMENDED OPERATING CONDITIONS
+  flags:
+  - single_value_column
+  note: '"+18" printed in the single Value column.'
+- quantity: vbr_dss
+  symbol: V(BR)DSS
+  min: 1200
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_current:
+      value: 1
+      unit: mA
+    junction_temperature: &id001
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 0 V, ID = 1 mA; TJ = 25 °C unless otherwise specified
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: &id002
+  - conditions_inherited_from_header
+- quantity: idss
+  symbol: IDSS
+  max: 100
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    junction_temperature: *id001
+  conditions_printed: VGS = 0 V, VDS = 1200 V, TJ = 25 °C
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: igss
+  symbol: IGSS
+  max: 1
+  unit: µA
+  conditions:
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature: *id001
+  conditions_printed: VGS = +22/−10 V, VDS = 0 V; TJ = 25 °C unless otherwise specified
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+  note: Printed once as "±1" in the Max column for the pair of gate voltages +22/−10 V; entered as max 1.
+- quantity: vgs_th
+  symbol: VGS(TH)
+  min: 2.04
+  typ: 2.5
+  max: 4.4
+  unit: V
+  conditions:
+    drain_current:
+      value: 20
+      unit: mA
+    junction_temperature: *id001
+  conditions_printed: VGS = VDS, ID = 20 mA; TJ = 25 °C unless otherwise specified
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 19
+  max: 30
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 40
+      unit: A
+    junction_temperature: *id001
+  conditions_printed: VGS = 18 V, ID = 40 A, TJ = 25 °C
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 43
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 40
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VGS = 18 V, ID = 40 A, TJ = 175 °C (Note 6: Defined by design, not subject to production test)'
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+- quantity: ciss
+  symbol: CISS
+  typ: 3175
+  unit: pF
+  conditions:
+    drain_source_voltage: &id003
+      value: 800
+      unit: V
+    gate_voltage: &id004
+      value: 0
+      unit: V
+    measurement_frequency: &id005
+      value: 1
+      unit: MHz
+    junction_temperature: *id001
+  conditions_printed: 'VGS = 0 V, f = 1 MHz, VDS = 800 V (Note 6: Defined by design, not subject to production test); TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+- quantity: coss
+  symbol: COSS
+  typ: 146
+  unit: pF
+  conditions:
+    drain_source_voltage: *id003
+    gate_voltage: *id004
+    measurement_frequency: *id005
+    junction_temperature: *id001
+  conditions_printed: 'VGS = 0 V, f = 1 MHz, VDS = 800 V (Note 6: Defined by design, not subject to production test); TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+- quantity: crss
+  symbol: CRSS
+  typ: 14
+  unit: pF
+  conditions:
+    drain_source_voltage: *id003
+    gate_voltage: *id004
+    measurement_frequency: *id005
+    junction_temperature: *id001
+  conditions_printed: 'VGS = 0 V, f = 1 MHz, VDS = 800 V (Note 6: Defined by design, not subject to production test); TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+- quantity: qg_total
+  symbol: QG(TOT)
+  typ: 137
+  unit: nC
+  conditions:
+    dc_bus_voltage: &id006
+      value: 800
+      unit: V
+    drain_current: &id007
+      value: 40
+      unit: A
+    gate_voltage_on: &id008
+      value: 18
+      unit: V
+    gate_voltage_off: &id009
+      value: -3
+      unit: V
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −3/18 V, VDS = 800 V, ID = 40 A (Note 6: Defined by design, not subject to production test); TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+  note: The supply voltage of the gate-charge test is printed as VDS.
+- quantity: qgs
+  symbol: QGS
+  typ: 37
+  unit: nC
+  conditions:
+    dc_bus_voltage: *id006
+    drain_current: *id007
+    gate_voltage_on: *id008
+    gate_voltage_off: *id009
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −3/18 V, VDS = 800 V, ID = 40 A (Note 6: Defined by design, not subject to production test); TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+  note: The supply voltage of the gate-charge test is printed as VDS.
+- quantity: qgd
+  symbol: QGD
+  typ: 31
+  unit: nC
+  conditions:
+    dc_bus_voltage: *id006
+    drain_current: *id007
+    gate_voltage_on: *id008
+    gate_voltage_off: *id009
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −3/18 V, VDS = 800 V, ID = 40 A (Note 6: Defined by design, not subject to production test); TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+  note: The supply voltage of the gate-charge test is printed as VDS.
+- quantity: rg_internal
+  symbol: RG
+  typ: 1.5
+  unit: Ω
+  conditions:
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature: *id001
+  conditions_printed: f = 1 MHz; TJ = 25 °C unless otherwise specified
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+  note: Row is printed as "Gate-Resistance".
+- quantity: td_on
+  symbol: td(ON)
+  typ: 18
+  unit: ns
+  conditions:
+    gate_voltage_on: &id010
+      value: 18
+      unit: V
+    gate_voltage_off: &id011
+      value: -3
+      unit: V
+    drain_current: &id012
+      value: 40
+      unit: A
+    dc_bus_voltage: &id013
+      value: 800
+      unit: V
+    gate_resistance: &id014
+      value: 4.5
+      unit: Ω
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −3/18 V, VDS = 800 V, ID = 40 A, RG = 4.5 Ω, Inductive load (Notes 5, 6); Note 5: EON/EOFF result is with body diode; Note 6: Defined by design, not subject to production test; TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+  note: The supply voltage of the switching test is printed as VDS.
+- quantity: tr
+  symbol: tr
+  typ: 24
+  unit: ns
+  conditions:
+    gate_voltage_on: *id010
+    gate_voltage_off: *id011
+    drain_current: *id012
+    dc_bus_voltage: *id013
+    gate_resistance: *id014
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −3/18 V, VDS = 800 V, ID = 40 A, RG = 4.5 Ω, Inductive load (Notes 5, 6); Note 5: EON/EOFF result is with body diode; Note 6: Defined by design, not subject to production test; TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+  note: The supply voltage of the switching test is printed as VDS.
+- quantity: td_off
+  symbol: td(OFF)
+  typ: 48
+  unit: ns
+  conditions:
+    gate_voltage_on: *id010
+    gate_voltage_off: *id011
+    drain_current: *id012
+    dc_bus_voltage: *id013
+    gate_resistance: *id014
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −3/18 V, VDS = 800 V, ID = 40 A, RG = 4.5 Ω, Inductive load (Notes 5, 6); Note 5: EON/EOFF result is with body diode; Note 6: Defined by design, not subject to production test; TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+  note: The supply voltage of the switching test is printed as VDS.
+- quantity: tf
+  symbol: tf
+  typ: 13
+  unit: ns
+  conditions:
+    gate_voltage_on: *id010
+    gate_voltage_off: *id011
+    drain_current: *id012
+    dc_bus_voltage: *id013
+    gate_resistance: *id014
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −3/18 V, VDS = 800 V, ID = 40 A, RG = 4.5 Ω, Inductive load (Notes 5, 6); Note 5: EON/EOFF result is with body diode; Note 6: Defined by design, not subject to production test; TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+  note: The supply voltage of the switching test is printed as VDS.
+- quantity: eon
+  symbol: EON
+  typ: 490
+  unit: µJ
+  conditions:
+    gate_voltage_on: *id010
+    gate_voltage_off: *id011
+    drain_current: *id012
+    dc_bus_voltage: *id013
+    gate_resistance: *id014
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −3/18 V, VDS = 800 V, ID = 40 A, RG = 4.5 Ω, Inductive load (Notes 5, 6); Note 5: EON/EOFF result is with body diode; Note 6: Defined by design, not subject to production test; TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+  note: The supply voltage of the switching test is printed as VDS.
+- quantity: eoff
+  symbol: EOFF
+  typ: 221
+  unit: µJ
+  conditions:
+    gate_voltage_on: *id010
+    gate_voltage_off: *id011
+    drain_current: *id012
+    dc_bus_voltage: *id013
+    gate_resistance: *id014
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −3/18 V, VDS = 800 V, ID = 40 A, RG = 4.5 Ω, Inductive load (Notes 5, 6); Note 5: EON/EOFF result is with body diode; Note 6: Defined by design, not subject to production test; TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified)
+  flags: *id002
+  note: The supply voltage of the switching test is printed as VDS.
+- quantity: if_pulse_max
+  symbol: ISDM
+  max: 275
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+    gate_voltage:
+      value: -3
+      unit: V
+  conditions_printed: 'Pulsed Source-Drain Diode Forward Current (Note 2), VGS = −3 V, TC = 25 °C (Note 6); Note 2: Single pulse, limited by max junction temperature; Note 6: Defined by design, not subject to production test'
+  locator:
+    page: 3
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+  note: Body diode of the MOSFET. Printed in the Max column of the characteristics table; the maximum-ratings table has no pulsed body-diode row.
+- quantity: vsd
+  symbol: VSD
+  typ: 4.5
+  unit: V
+  conditions:
+    source_current:
+      value: 40
+      unit: A
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature: *id001
+  conditions_printed: VGS = −3 V, ISD = 40 A, TJ = 25 °C
+  locator:
+    page: 3
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+- quantity: trr
+  symbol: tRR
+  typ: 22
+  unit: ns
+  conditions:
+    gate_voltage_on: &id015
+      value: 18
+      unit: V
+    gate_voltage_off: &id016
+      value: -3
+      unit: V
+    source_current: &id017
+      value: 40
+      unit: A
+    di_dt: &id018
+      value: 1000
+      unit: A/µs
+    dc_bus_voltage: &id019
+      value: 800
+      unit: V
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −3/18 V, ISD = 40 A, dIS/dt = 1000 A/µs, VDS = 800 V (Note 6: Defined by design, not subject to production test); TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 3
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+  flags: *id002
+- quantity: qrr
+  symbol: QRR
+  typ: 138
+  unit: nC
+  conditions:
+    gate_voltage_on: *id015
+    gate_voltage_off: *id016
+    source_current: *id017
+    di_dt: *id018
+    dc_bus_voltage: *id019
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −3/18 V, ISD = 40 A, dIS/dt = 1000 A/µs, VDS = 800 V (Note 6: Defined by design, not subject to production test); TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 3
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+  flags: *id002
+- quantity: err
+  symbol: EREC
+  typ: 5
+  unit: µJ
+  conditions:
+    gate_voltage_on: *id015
+    gate_voltage_off: *id016
+    source_current: *id017
+    di_dt: *id018
+    dc_bus_voltage: *id019
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −3/18 V, ISD = 40 A, dIS/dt = 1000 A/µs, VDS = 800 V (Note 6: Defined by design, not subject to production test); TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 3
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+  flags: *id002
+- quantity: irrm
+  symbol: IRRM
+  typ: 13
+  unit: A
+  conditions:
+    gate_voltage_on: *id015
+    gate_voltage_off: *id016
+    source_current: *id017
+    di_dt: *id018
+    dc_bus_voltage: *id019
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −3/18 V, ISD = 40 A, dIS/dt = 1000 A/µs, VDS = 800 V (Note 6: Defined by design, not subject to production test); TJ = 25 °C unless otherwise specified'
+  locator:
+    page: 3
+    table: Table 3. ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise specified) (continued)
+  flags: *id002
+absent:
+- quantity: eoss
+  reason: not_stated_in_source
+  note: No EOSS row and no stored-energy figure (Figures 1 to 17 searched); Figure 12 shows capacitance vs. drain-to-source voltage only.
+notes:
+- 'Printed in tables but without a quantity key, not transcribed: V(BR)DSS temperature coefficient = 0.3 V/°C (ID = 1 mA, referenced to 25 °C), gFS = 34 S (VDS = 10 V, ID = 40 A), Etot = 711 µJ, TA = 13 ns, TB = 9 ns, TL = 270 °C, storage temperature.'
+- Summary box on page 1 (V(BR)DSS 1200 V, RDS(ON) MAX 30 mΩ @ 18 V, ID MAX 89 A) is not entered; the tables print these quantities. The title line prints "19 mohm".
+- The text layer drops µ, Ω and θ entirely ("A" for µA, "m" for mΩ, "J" for µJ, "A/s" for A/µs, "RJC"). Every unit with a prefix was confirmed on the rendered pages 1 to 3; EAS on page 1 is genuinely mJ.
+- The characteristics table on page 3 repeats the continuous body-diode rating (ISD 72 A, Max column, VGS = −3 V, TC = 25 °C); it is entered once, from the maximum-ratings row IS.
+- The switching, gate-charge and recovery rows print no temperature of their own; the table-header TJ = 25 °C is structured with the flag conditions_inherited_from_header.

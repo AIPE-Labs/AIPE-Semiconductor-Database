@@ -21,7 +21,9 @@ states what the source said; where a source said nothing, `license`, `redistribu
 - **Datasheet candidates** (values transcribed from the datasheets of several manufacturers): rights **not
   established**. They are not covered by the determination above.
 - **Datasheet tier** (`data/datasheets/`, values transcribed by machine from the datasheets of several manufacturers):
-  rights **not established**, for every manufacturer. The terms of use that the manufacturers publish on their own
+  rights **not established**, for every manufacturer. Two cases are told apart: `source_terms_restrict_reuse_no_consent`
+  (the manufacturer's published terms were read, they restrict reuse of its site content, and no consent was obtained)
+  and `not_established` (its terms were not read). The same labels apply to the datasheet candidates. The terms of use that the manufacturers publish on their own
   sites were read where reachable and are quoted, with URL and date, in [`data/manufacturers.json`](data/manufacturers.json)
   ([docs/manufacturers.md](docs/manufacturers.md)); the quotations are not an interpretation and not a permission. Not
   covered by the determination above.
@@ -42,7 +44,8 @@ endorsed by it.
 | `data/canonical/` (163 device records normalised from those files) | none named for the values; same determination. CC BY 4.0 for AIPE's own layer | Every record names Wolfspeed as owner and is flagged `manufacturer_model_not_measurement`. Bundled into the wheel. |
 | `legacy/v1/`, `legacy/v2/` (326 JSON files, earlier conversions of the same Wolfspeed models) | none named; same determination | Kept byte-identical as fixtures for the V1/V2 migration tests; not the official corpus. Not bundled. |
 | `data/candidates/` (datasheet transcriptions and candidate records for Wolfspeed, Infineon and other manufacturers' parts) | not established | Individual values transcribed with datasheet URL and locator; no datasheet PDF or vendor model file is stored. Unreviewed, never canonical. The records are bundled into the wheel. |
-| `data/datasheets/` (one transcription and one generated record per datasheet) | not established | Individual table values with document number, revision, page and table; no datasheet PDF, figure, image or descriptive text is stored. Each record states who checked it (`machine_transcribed`, `sample_checked`, `reviewed`). Never canonical. The records are bundled into the wheel. |
+| `data/datasheets/` (one transcription and one generated record per datasheet) | not established | Individual table values with document number, revision, page and table; no datasheet PDF, figure, image or descriptive text is stored. Each record states who checked it (`machine_transcribed`, `sample_checked`, `reviewed`). Never canonical. The generated records are not committed and not in the wheel; a release carries them in its data asset `aipe-semiconductor-data-<version>.zip`, which holds records and registers only, no original manufacturer file and no datasheet. |
+| `data/datasheets/partlists/` (what each maker lists, from its own site, with URL and date) | CC BY 4.0 for AIPE's own compilation | Part names, voltage class and listed status; the basis of "listed against held" in the coverage report. |
 | `data/manufacturers.json` (the manufacturer register) | CC BY 4.0 for AIPE's own compilation; the quoted terms remain their owners' | Short quotations from the manufacturers' published terms, each with URL and date. |
 | `data/contributed/<id>/` (community contributions; none yet) | CC BY 4.0 or CC0, as declared in each `contribution.json` | The contributor declares the right to share; attribution text is in the declaration. See [CONTRIBUTING.md](CONTRIBUTING.md). |
 | `examples/`, `tests/golden/fixtures/` | MIT | Synthetic or illustrative data written for this repository; not device characterisation. |
@@ -67,7 +70,8 @@ never "allowed". Contributors must supply these fields explicitly. This is metad
 A determination of the repository owner about third-party data is not written into the records: it is kept in
 `data/rights.json` with its date, what it covers and what was not verified. The query interface reports it as the
 rights status `redistribution_permitted_by_repository_owner`, next to `stated_by_owner` (the data owner said so, in
-the record), `open_licence` (contributed data) and `not_established`.
+the record), `open_licence` (contributed data), `source_terms_restrict_reuse_no_consent` (the owner's published terms were
+read and restrict reuse; see the manufacturer register) and `not_established`.
 
 Third-party code dependencies (pydantic MIT; optional scipy and h5py BSD-3-Clause, openpyxl MIT, PyYAML MIT) keep
 their licences.

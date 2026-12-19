@@ -3,7 +3,10 @@
 import copy
 import importlib.util
 import json
+import os
 import shutil
+import subprocess
+import sys
 import zipfile
 
 import pytest
@@ -153,7 +156,8 @@ def test_committed_records_are_consistent_and_never_canonical():
         assert dossier.rights == "not_established"
         assert all(a.reason in ABSENT_REASONS for a in dossier.absent)
         assert set(dossier.expected) <= set(dossier.present) | {a.quantity for a in dossier.absent}
-        assert dossier.datasheet.sha256 and dossier.datasheet.url.startswith("https://")
+        assert dossier.datasheet.url.startswith("https://")
+        assert bool(dossier.datasheet.sha256) == bool(dossier.present)  # read, or identity only
         for source in device.provenance:
             assert source.access.license is None and source.access.redistribution_allowed is None
         if dossier.canonical_link:
@@ -238,6 +242,20 @@ def test_without_the_records_the_index_answers_and_says_where_the_values_are(tmp
     listed = db.list_devices(collection="datasheet", limit=1000)
     assert len(listed) == tier["devices"] > 0
     assert all(d["records_installed"] is False for d in listed)
+    assert {s for d in listed for s in d["rights_status"]} <= {
+        "source_terms_restrict_reuse_no_consent",
+        "not_established",
+    }
+    env = {**os.environ, "AIPE_DEVICES_DATA": str(data)}
+    proc = subprocess.run(
+        [sys.executable, "-m", "aipe_devices.cli", "devices", "--query", "C3M0016120K"],
+        capture_output=True,
+        text=True,
+        env=env,
+        check=True,
+    )
+    rows = json.loads(proc.stdout)
+    assert {r["collection"] for r in rows} == {"canonical", "datasheet"}
     with pytest.raises(QueryError) as error:
         db.get_device(listed[0]["device_id"])
     assert error.value.code == "data_not_installed"

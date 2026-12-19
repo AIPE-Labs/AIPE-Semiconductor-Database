@@ -59,7 +59,7 @@ def test_first_command_needs_no_repository_file(tmp_path):
         check=True,
     )
     rows = json.loads(proc.stdout)
-    assert {r["collection"] for r in rows} == {"canonical", "candidate"}
+    assert {r["collection"] for r in rows} >= {"canonical", "candidate"}
     by_collection = {r["collection"]: r for r in rows if r["part_number"] == "C3M0040120K"}
     assert by_collection["canonical"]["rights_status"] == [
         "redistribution_permitted_by_repository_owner"

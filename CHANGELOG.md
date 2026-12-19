@@ -1,8 +1,39 @@
 # Changelog
 
-## Unreleased
+## 3.5.0 — Manufacturer register and datasheet tier: SiC MOSFET discretes, batch 1 (2026-12-19)
 
 No change to the domain schema (3.0.0), to any canonical or candidate record, or to the DAB results.
+
+**What the datasheet tier is and is not.** 501 records of 8 manufacturers, 484 of them discrete SiC MOSFETs of
+Infineon, Wolfspeed, onsemi, ROHM and Vishay. They are machine transcriptions of the tables of the manufacturers'
+datasheets: 421 are `machine_transcribed` (one automated reading, nobody compared it with the datasheet) and 80 are
+`sample_checked` (an independent automated second reading found no difference); **no record has been reviewed by a
+person**. Curves printed as figures are not digitised. The rights in the values are not established: where a
+manufacturer's published terms were read, they restrict reuse of its site content and no consent was obtained
+(`source_terms_restrict_reuse_no_consent`). This label is a more exact name for the state the records were already
+published in, not a new decision.
+
+- **Batch 1.** Part lists of five makers taken from their own sites (`data/datasheets/partlists/`, 837 parts
+  listed). Collected: the 482 parts of the 1200 V and 650/750 V classes that are not automotive variants and not
+  marked other than active; 480 datasheets were retrieved and transcribed, 2 could not be retrieved and are
+  identity-only records with every quantity absent as `source_not_retrievable`. Left out and listed with the reason:
+  282 automotive variants, 67 parts of other voltage classes, 6 parts marked obsolete, last shipments or not
+  recommended. 59 Wolfspeed datasheet records link to the canonical model record of the same part.
+- **Second reading.** 97 of the 480 datasheets (20 % per maker, drawn with the recorded seed 20261219) were re-read
+  from the rendered pages by an independent automated reader. 5 501 values were compared, 61 (1.1 %) were present
+  in one reading only or in another column; no number was read differently from the same cell. The 74 datasheets
+  without a difference are `sample_checked`; the 23 others stay `machine_transcribed`.
+- **Records are generated, not committed.** The transcriptions are the source and stay in git with
+  `data/datasheets/index.json`. The generated records (38 MB) are neither committed nor in the wheel: a release
+  carries them in the data asset `aipe-semiconductor-data-<version>.zip`, a complete `data/` root for
+  `AIPE_DEVICES_DATA`. Without it the query interface, the command line and the MCP server answer from the index
+  and say where the values are; `aipe-devices self-test` and the first commands need no asset.
+- **More keys** in the transcription format: breakdown voltage, avalanche ratings, dv/dt ruggedness, module lead
+  resistance, NTC; the body-diode current ratings, the breakdown voltage and the avalanche energy are expected for
+  a MOSFET. The 27 pilot records mark the newly expected quantities `not_yet_transcribed`. Transconductance and I²t
+  have no unit in domain schema 3.0.0 and are not entered.
+
+The following was merged on 2026-12-19 without a release and is part of 3.5.0:
 
 - **Manufacturer register.** `data/manufacturers.json` and the generated `docs/manufacturers.md` list 43 makers
   of power semiconductors: whether their site could be read automatically on 2026-12-19, where their datasheets
@@ -18,7 +49,7 @@ No change to the domain schema (3.0.0), to any canonical or candidate record, or
   manufacturers' datasheets whose reuse rights are not established.
 - The query interface, the command line, the MCP server and the Data Explorer know the collection `datasheet`
   and show its review status; the Explorer's count "Reviewed by a person" now counts only records a person
-  reviewed. The wheel bundles the tier's records and the register.
+  reviewed. (The wheel carried the tier's records at that commit; since batch 1 it carries their index.)
 - New: `scripts/generate_datasheet_records.py`, `scripts/generate_manufacturers.py`,
   `scripts/compare_datasheet_reread.py`, `docs/datasheet-tier.md`, `docs/datasheet-transcription.md`,
   `docs/datasheet-coverage.md`. The unit registry gained µA, nA, kA, pC, K/kW, % and a few rate units.
