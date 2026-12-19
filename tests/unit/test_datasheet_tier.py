@@ -1,12 +1,15 @@
 """The datasheet tier: complete-or-absent, min/typ/max apart, honest review status."""
 
 import copy
+import importlib.util
 import json
+import shutil
+import zipfile
 
 import pytest
 from conftest import ROOT
 
-from aipe_devices.api import Database
+from aipe_devices.api import Database, QueryError
 from aipe_devices.importers.datasheet.tier import (
     ABSENT_REASONS,
     DatasheetTranscription,
@@ -178,7 +181,7 @@ def test_query_interface_shows_the_tier_and_its_review_status():
     one = db.get_device(listed[0]["device_id"])
     assert "machine_transcribed" in one["collection_meaning"]
     assert all(
-        s["rights"]["status"] == "not_established"
+        s["rights"]["status"] == "source_terms_restrict_reuse_no_consent"
         for s in one["sources"]
         if s["kind"] == "manufacturer"
     )
@@ -189,7 +192,10 @@ def test_manufacturer_register_matches_the_tree():
     counts = count_records(register, ROOT / "data")
     for maker in register.manufacturers:
         assert maker.records.model_dump() == counts[maker.id], maker.id
-        assert maker.rights_status == "not_established"
+        read = maker.terms_of_reuse.status == "read"
+        assert maker.rights_status == (
+            "source_terms_restrict_reuse_no_consent" if read else "not_established"
+        )
         if maker.terms_of_reuse.status == "read":
             assert maker.terms_of_reuse.url.startswith("https://")
     assert sum(c["canonical"] for c in counts.values()) == 163
@@ -198,3 +204,71 @@ def test_manufacturer_register_matches_the_tree():
     assert (ROOT / "docs/manufacturers.md").read_text(encoding="utf-8") == render(register)
     schema = json.loads((ROOT / "docs/schemas/manufacturer-register.schema.json").read_text())
     assert schema["title"] == "Register"
+
+
+def test_a_datasheet_that_could_not_be_read_is_an_identity_only_record():
+    absent = [
+        {"quantity": q, "reason": "source_not_retrievable"}
+        for q in expected_quantities(Technology.DIODE, "discrete")
+    ]
+    record = build_record(make(values=[], absent=absent))
+    assert "identity_only:datasheet_not_retrievable" in record.device.quality.flags
+    assert record.dossier.present == () and not record.device.ratings
+    with pytest.raises(ValueError, match="identity-only"):
+        make(values=[], absent=[{**absent[0], "reason": "not_stated_in_source"}, *absent[1:]])
+
+
+def test_index_is_committed_and_matches_the_generated_records():
+    index = json.loads((ROOT / "data/datasheets/index.json").read_text(encoding="utf-8"))
+    records = load_tier(RECORDS)
+    assert [r["device_id"] for r in index["records"]] == sorted(r.device.device_id for r in records)
+    tracked = (ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert "data/datasheets/records/" in tracked
+
+
+def test_without_the_records_the_index_answers_and_says_where_the_values_are(tmp_path):
+    data = tmp_path / "data"
+    shutil.copytree(ROOT / "data/canonical", data / "canonical")
+    (data / "datasheets").mkdir()
+    shutil.copy(ROOT / "data/datasheets/index.json", data / "datasheets/index.json")
+    shutil.copy(ROOT / "data/manufacturers.json", data / "manufacturers.json")
+    db = Database(data)
+    tier = db.summary()["collections"]["datasheet"]
+    assert tier["records_installed"] is False and "AIPE_DEVICES_DATA" in tier["note"]
+    listed = db.list_devices(collection="datasheet", limit=1000)
+    assert len(listed) == tier["devices"] > 0
+    assert all(d["records_installed"] is False for d in listed)
+    with pytest.raises(QueryError) as error:
+        db.get_device(listed[0]["device_id"])
+    assert error.value.code == "data_not_installed"
+
+
+def test_rights_status_tells_terms_read_from_terms_not_read():
+    db = Database(ROOT / "data")
+    statuses = {
+        d["manufacturer"]: {
+            s["rights"]["status"]
+            for s in db.get_device(d["device_id"])["sources"]
+            if s["kind"] == "manufacturer"
+        }
+        for d in db.list_devices(collection="candidate", limit=1000)
+    }
+    assert statuses["Infineon"] == {"source_terms_restrict_reuse_no_consent"}
+    assert statuses["Microchip"] == {"not_established"}  # its terms could not be read
+
+
+def test_data_asset_is_a_complete_data_root_without_original_files(tmp_path):
+    spec = importlib.util.spec_from_file_location(
+        "build_data_asset", ROOT / "scripts/build_data_asset.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    asset = module.build(tmp_path)
+    names = zipfile.ZipFile(asset).namelist()
+    assert "data/rights.json" in names and "data/datasheets/index.json" in names
+    assert sum(n.startswith("data/canonical/") for n in names) == 163
+    assert any(n.startswith("data/datasheets/records/") for n in names)
+    assert not [n for n in names if n.endswith((".pdf", ".xml")) or "/raw/" in n]
+    zipfile.ZipFile(asset).extractall(tmp_path / "unpacked")
+    db = Database(tmp_path / "unpacked/data")
+    assert db.tier_installed and db.summary()["collections"]["canonical"]["devices"] == 163

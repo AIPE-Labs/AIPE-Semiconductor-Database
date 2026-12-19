@@ -3,7 +3,9 @@ name: Release
 # tag yet and CHANGELOG.md has a section for it, tag that commit and publish a GitHub
 # Release with the changelog section as notes. Otherwise do nothing.
 #
-# It publishes nothing else: no package index, no dataset. A release created with the
+# The release carries one asset: the data archive built by scripts/build_data_asset.py (the
+# records of the datasheet tier, which the wheel does not bundle).
+# It publishes nothing else: no package index, no dataset on another host. A release created with the
 # workflow token starts no other workflow, and the Pages deployment is manual-only, so a
 # release never deploys the Data Explorer.
 on:
@@ -51,6 +53,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.decide.outputs.tag }}
           SHA: ${{ github.event.workflow_run.head_sha }}
-        run: >
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$SHA"
-          --title "AIPE Semiconductor Database ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
+        run: |
+          python -m pip install --quiet -e '.[candidates]'
+          python scripts/generate_datasheet_records.py
+          python scripts/build_data_asset.py --out "$RUNNER_TEMP/asset"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$SHA" \
+            --title "AIPE Semiconductor Database ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md" \
+            "$RUNNER_TEMP"/asset/aipe-semiconductor-data-*.zip

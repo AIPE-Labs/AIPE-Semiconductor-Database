@@ -49,11 +49,11 @@ def test_every_value_carries_unit_class_source_and_rights(db):
             assert record["review_status"] in allowed
             assert record["sources"], entry["record_id"]
             expected = (
-                "redistribution_permitted_by_repository_owner"
+                {"redistribution_permitted_by_repository_owner"}
                 if device["collection"] == "canonical"
-                else "not_established"
+                else {"not_established", "source_terms_restrict_reuse_no_consent"}
             )
-            assert all(s["rights"]["status"] == expected for s in record["sources"])
+            assert all(s["rights"]["status"] in expected for s in record["sources"])
             assert all(s["rights"]["note"] for s in record["sources"])
             assert all(s["rights"]["license"] is None for s in record["sources"])
             assert isinstance(record["condition"], dict)

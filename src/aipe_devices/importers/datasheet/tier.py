@@ -99,11 +99,16 @@ QUANTITIES = {
     "tj_max": ("ratings", "tj_max", "K", "Highest junction temperature"),
     "tj_min": ("ratings", "tj_min", "K", "Lowest junction temperature"),
     "eas": ("ratings", "eas", "J", "Single-pulse avalanche energy rating"),
+    "ear": ("ratings", "ear", "J", "Repetitive avalanche energy rating"),
+    "ias": ("ratings", "ias", "A", "Avalanche current rating"),
+    "dv_dt_max": ("ratings", "dv_dt_max", "V/s", "dv/dt ruggedness rating"),
     "tsc": ("ratings", "tsc", "s", "Short-circuit withstand time"),
     "v_isolation_rms": ("ratings", "v_isolation_rms", "V", "Isolation test voltage (RMS)"),
     # static
     "rds_on": ("conduction", "rds_on", "Ohm", "On-state resistance"),
     "vce_sat": ("conduction", "vce_sat", "V", "Collector-emitter saturation voltage"),
+    "vbr_dss": ("conduction", "vbr_dss", "V", "Drain-source breakdown voltage"),
+    "vbr_ces": ("conduction", "vbr_ces", "V", "Collector-emitter breakdown voltage"),
     "vgs_th": ("conduction", "vgs_th", "V", "Gate threshold voltage (MOSFET, GaN)"),
     "vge_th": ("conduction", "vge_th", "V", "Gate threshold voltage (IGBT)"),
     "idss": ("conduction", "idss", "A", "Drain leakage current, gate off"),
@@ -189,6 +194,9 @@ QUANTITIES = {
     "rth_ch": ("package", "rth_ch", "K/W", "Thermal resistance case to heatsink"),
     "rth_jhs": ("package", "rth_jhs", "K/W", "Thermal resistance junction to heatsink"),
     "lstray": ("package", "lstray", "H", "Stray inductance of the module"),
+    "r_lead": ("package", "r_lead", "Ohm", "Internal lead resistance of the module"),
+    "ntc_r25": ("package", "ntc_r25", "Ohm", "Rated resistance of the module's NTC at 25 degC"),
+    "ntc_b": ("package", "ntc_b", "K", "B value of the module's NTC"),
 }
 
 _MOS = (
@@ -197,6 +205,7 @@ _MOS = (
     "ciss", "coss", "crss", "eoss", "qg_total", "qgs", "qgd", "rg_internal",
     "eon", "eoff", "td_on", "tr", "td_off", "tf",
     "vsd", "qrr", "trr", "irrm", "rth_jc",
+    "vbr_dss", "if_max", "if_pulse_max", "eas",
 )  # fmt: skip
 _IGBT = (
     "vces_max", "ic_max", "ic_pulse_max", "vges_max", "pd_max", "tj_max",
@@ -336,7 +345,7 @@ class DatasheetTranscription(Model):
     transcribed_on: str
     method: str
     review: TReview = TReview()
-    values: tuple[TValue, ...] = Field(min_length=1)
+    values: tuple[TValue, ...] = ()
     absent: tuple[TAbsent, ...] = ()
     notes: tuple[str, ...] = ()
 
@@ -358,6 +367,13 @@ class DatasheetTranscription(Model):
             raise ValueError(
                 f"expected quantities neither transcribed nor marked absent: {missing}"
             )
+        if not self.values and any(a.reason != "source_not_retrievable" for a in self.absent):
+            raise ValueError(
+                "a transcription without values is an identity-only record: every expected "
+                "quantity must be absent as source_not_retrievable"
+            )
+        if not self.values and self.review.status != "machine_transcribed":
+            raise ValueError("an identity-only record cannot have been checked")
         return self
 
 
@@ -530,6 +546,8 @@ def build_record(
                 )
             )
     flags = ["datasheet_tier", "not_canonical", f"review:{t.review.status}"]
+    if not t.values:
+        flags.append("identity_only:datasheet_not_retrievable")
     flags.extend(f"absent:{a.quantity}:{a.reason}" for a in t.absent)
     if link:
         flags.append(f"linked_canonical:{link['device_id']}")
@@ -570,20 +588,11 @@ def build_record(
     return DatasheetRecord(device=device, dossier=dossier)
 
 
-def write_tier(records, directory: str | Path) -> dict:
-    """Persist ``<id>.json``, ``<id>.dossier.json`` and ``index.json``; remove stale files."""
-    directory = Path(directory)
-    directory.mkdir(parents=True, exist_ok=True)
-    keep = {"index.json"}
+def tier_index(records) -> dict:
+    """The committed overview of the tier: what exists, who checked it, what is missing."""
     index = []
     for item in sorted(records, key=lambda r: r.device.device_id):
         d = item.dossier
-        for name, model in (
-            (f"{d.device_id}.json", item.device),
-            (f"{d.device_id}.dossier.json", d),
-        ):
-            keep.add(name)
-            atomic_write(directory / name, (model.model_dump_json(indent=2) + "\n").encode())
         index.append(
             {
                 "device_id": d.device_id,
@@ -591,25 +600,52 @@ def write_tier(records, directory: str | Path) -> dict:
                 "part_number": d.part_number,
                 "technology": str(item.device.classification.technology),
                 "integration": item.device.classification.integration,
+                "package": item.device.package.name,
                 "review_status": d.review.status,
-                "present": len(d.present),
+                "datasheet": d.datasheet.model_dump(mode="json", exclude_none=True),
+                "values": sum(1 for _ in _scalars(item.device)),
+                "present": list(d.present),
                 "absent": {a.quantity: a.reason for a in d.absent},
                 "canonical_link": d.canonical_link["device_id"] if d.canonical_link else None,
             }
         )
-    for path in directory.glob("*.json"):
-        if path.name not in keep:
-            path.unlink()
-    report = {
-        "schema": "aipe-datasheet-tier-index/0.1",
+    return {
+        "schema": "aipe-datasheet-tier-index/0.2",
         "status": "Values transcribed from manufacturers' datasheets. Not canonical evidence; "
-        "rights not established; see each record's review_status.",
+        "see each record's review_status and the rights status of its source.",
+        "records_are": "generated from data/datasheets/transcriptions by "
+        "scripts/generate_datasheet_records.py; not committed and not in the wheel. A release "
+        "carries them in its data asset.",
         "review_statuses": REVIEW_STATUSES,
         "absent_reasons": ABSENT_REASONS,
         "records": index,
     }
-    atomic_write(directory / "index.json", (json.dumps(report, indent=2) + "\n").encode())
-    return report
+
+
+def _scalars(device: PowerSemiconductorDevice):
+    yield from device.ratings
+    yield from device.package.parasitics
+    for group in ("conduction", "switching", "capacitance", "gate_charge", "reverse_conduction"):
+        yield from getattr(device, group).scalars
+
+
+def write_tier(records, directory: str | Path) -> dict:
+    """Write ``<id>.json`` and ``<id>.dossier.json`` (compact JSON) and remove stale files."""
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    keep = set()
+    for item in records:
+        d = item.dossier
+        for name, model in (
+            (f"{d.device_id}.json", item.device),
+            (f"{d.device_id}.dossier.json", d),
+        ):
+            keep.add(name)
+            atomic_write(directory / name, (model.model_dump_json() + "\n").encode())
+    for path in directory.glob("*.json"):
+        if path.name not in keep:
+            path.unlink()
+    return tier_index(records)
 
 
 def load_tier(directory: str | Path) -> tuple[DatasheetRecord, ...]:

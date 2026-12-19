@@ -64,7 +64,8 @@ def test_first_command_needs_no_repository_file(tmp_path):
     assert by_collection["canonical"]["rights_status"] == [
         "redistribution_permitted_by_repository_owner"
     ]
-    assert by_collection["candidate"]["rights_status"] == ["not_established"]
+    # The maker's terms were read and restrict reuse; the link to the canonical record is AIPE's.
+    assert "source_terms_restrict_reuse_no_consent" in by_collection["candidate"]["rights_status"]
 
 
 def test_reading_commands_find_the_records_from_any_directory(tmp_path):

@@ -1,4 +1,8 @@
-"""Rebuild the datasheet tier: ``data/datasheets/records`` and ``docs/datasheet-coverage.md``.
+"""Rebuild the datasheet tier: the records, ``data/datasheets/index.json`` and
+``docs/datasheet-coverage.md``.
+
+The records under ``data/datasheets/records`` are generated and not committed; the index and
+the coverage page are committed and checked.
 
 Input: one transcription per datasheet under ``data/datasheets/transcriptions/<maker>/``.
 Nothing is estimated; an expected quantity that is not transcribed must be listed absent
@@ -7,8 +11,8 @@ date; ``--validate FILE...`` checks transcriptions without writing anything.
 """
 
 import argparse
+import json
 import sys
-import tempfile
 from pathlib import Path
 
 from aipe_devices.importers.datasheet.tier import (
@@ -18,6 +22,7 @@ from aipe_devices.importers.datasheet.tier import (
     build_record,
     coverage,
     load_tier_transcription,
+    tier_index,
     write_tier,
 )
 from aipe_devices.repository.json_repository import JsonDeviceRepository
@@ -25,6 +30,8 @@ from aipe_devices.repository.json_repository import JsonDeviceRepository
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "data/datasheets/transcriptions"
 RECORDS = ROOT / "data/datasheets/records"
+INDEX = ROOT / "data/datasheets/index.json"
+PARTLISTS = ROOT / "data/datasheets/partlists"
 COVERAGE = ROOT / "docs/datasheet-coverage.md"
 SHORT = {
     "not_stated_in_source": "not stated",
@@ -89,6 +96,7 @@ def render_coverage(records) -> str:
             if r.dossier.manufacturer == name
         )
         lines.append(f"| {name} | {makers[name]['records']} | {parts} |")
+    lines += part_list_section(records)
     lines += [
         "",
         "## Quantities",
@@ -117,6 +125,42 @@ def render_coverage(records) -> str:
     return "\n".join(lines) + "\n"
 
 
+def part_list_section(records) -> list[str]:
+    """What each maker lists against what the tier holds, from the stored part lists."""
+    files = sorted(PARTLISTS.glob("*.json"))
+    if not files:
+        return []
+    held = {(r.dossier.manufacturer, r.dossier.part_number): r for r in records}
+    lines = [
+        "",
+        "## What the makers list and what is held",
+        "",
+        "From the part lists under `data/datasheets/partlists/`, each taken from the maker's own "
+        'site on the date given. "Identity only" are parts whose datasheet could not be '
+        "retrieved: the record exists and every quantity is absent as `source_not_retrievable`.",
+        "",
+        "| Manufacturer | Scope | Listed (date) | Selected | Transcribed | Identity only | Left out |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for path in files:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        parts = data["parts"]
+        selected = [p for p in parts if p["selected"]]
+        mine = [held.get((data["manufacturer"], p["part_number"])) for p in selected]
+        done = sum(1 for r in mine if r is not None and r.dossier.present)
+        empty = sum(1 for r in mine if r is not None and not r.dossier.present)
+        reasons: dict[str, int] = {}
+        for p in parts:
+            if not p["selected"]:
+                reasons[p["not_selected_reason"]] = reasons.get(p["not_selected_reason"], 0) + 1
+        left = ", ".join(f"{n} {r}" for r, n in sorted(reasons.items())) or "none"
+        lines.append(
+            f"| {data['manufacturer']} | {data['scope']} | {len(parts)} ({data['retrieved_on']}) | "
+            f"{len(selected)} | {done} | {empty} | {left} |"
+        )
+    return lines
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
@@ -137,19 +181,22 @@ def main(argv=None):
     records = build_all()
     text = render_coverage(records)
     if args.check:
-        with tempfile.TemporaryDirectory() as tmp:
-            write_tier(records, tmp)
-            fresh = {p.name: p.read_bytes() for p in Path(tmp).glob("*.json")}
-        have = {p.name: p.read_bytes() for p in RECORDS.glob("*.json")}
-        stale = fresh != have or not COVERAGE.exists() or COVERAGE.read_text("utf-8") != text
+        index = json.dumps(tier_index(records), indent=2, ensure_ascii=False) + "\n"
+        stale = (
+            not INDEX.exists()
+            or INDEX.read_text("utf-8") != index
+            or not COVERAGE.exists()
+            or COVERAGE.read_text("utf-8") != text
+        )
         if stale:
             print("The datasheet tier is out of date: run scripts/generate_datasheet_records.py")
             return 1
         print(f"Datasheet tier is up to date ({len(records)} records)")
         return 0
-    write_tier(records, RECORDS)
+    index = write_tier(records, RECORDS)
+    INDEX.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     COVERAGE.write_text(text, encoding="utf-8")
-    print(f"Wrote {len(records)} datasheet records and {COVERAGE.relative_to(ROOT)}")
+    print(f"Wrote {len(records)} datasheet records, the index and {COVERAGE.relative_to(ROOT)}")
     return 0
 
 

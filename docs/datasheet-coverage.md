@@ -42,8 +42,8 @@ Reasons a quantity is absent:
 | `id_pulse_max` | Pulsed drain current rating | 5/5 |  | 2/2 | 1/1 | 0/1 (1 not yet) | 2/2 | 3/3 | 3/3 |
 | `ic_max` | Continuous (DC or nominal) collector current rating | 4/4 | 2/2 |  |  |  |  |  | 1/1 |
 | `ic_pulse_max` | Pulsed / repetitive peak collector current | 4/4 | 2/2 |  |  |  |  |  | 1/1 |
-| `if_max` | Continuous forward current rating of the diode (diode product, antiparallel diode or body diode) | 5/5 | 2/2 | 3/3 |  |  |  | 2/2 | 2/2 |
-| `if_pulse_max` | Pulsed / repetitive peak diode current | 4/4 | 2/2 | 3/3 |  |  |  | 2/2 | 2/2 |
+| `if_max` | Continuous forward current rating of the diode (diode product, antiparallel diode or body diode) | 5/10 (5 not yet) | 2/2 | 3/3 | 0/1 (1 not yet) | 0/1 (1 not yet) | 0/2 (2 not yet) | 2/3 (1 not yet) | 2/5 (3 not yet) |
+| `if_pulse_max` | Pulsed / repetitive peak diode current | 4/9 (5 not yet) | 2/2 | 3/3 | 0/1 (1 not yet) | 0/1 (1 not yet) | 0/2 (2 not yet) | 2/3 (1 not yet) | 2/5 (3 not yet) |
 | `ifsm` | Surge (non-repetitive) forward current | 1/1 |  | 2/2 |  |  |  |  | 1/1 |
 | `vgs_max` | Highest permitted gate-source voltage | 4/5 (1 not stated) |  | 2/2 | 1/1 | 0/1 (1 n/a) | 2/2 | 3/3 | 3/3 |
 | `vgs_min` | Lowest permitted gate-source voltage | 5/5 |  | 2/2 | 1/1 | 0/1 (1 n/a) | 2/2 | 3/3 | 3/3 |
@@ -51,11 +51,12 @@ Reasons a quantity is absent:
 | `pd_max` | Power dissipation rating | 8/10 (2 not stated) | 2/2 | 3/3 | 1/1 | 0/1 (1 not stated) | 2/2 | 3/3 | 5/5 |
 | `tj_max` | Highest junction temperature | 10/10 | 2/2 | 3/3 | 1/1 | 1/1 | 2/2 | 3/3 | 5/5 |
 | `tj_min` | Lowest junction temperature | 10/10 | 2/2 |  | 1/1 | 1/1 | 2/2 | 3/3 | 5/5 |
-| `eas` | Single-pulse avalanche energy rating | 4/4 |  |  |  |  | 2/2 |  | 4/4 |
+| `eas` | Single-pulse avalanche energy rating | 4/5 (1 not yet) |  | 0/2 (2 not yet) | 0/1 (1 not yet) | 0/1 (1 not yet) | 2/2 | 0/3 (3 not yet) | 4/4 |
 | `tsc` | Short-circuit withstand time | 3/3 |  | 1/1 |  |  | 1/1 |  |  |
 | `v_isolation_rms` | Isolation test voltage (RMS) | 2/2 | 2/2 |  |  |  |  | 1/1 |  |
 | `rds_on` | On-state resistance | 5/5 |  | 2/2 | 1/1 | 1/1 | 2/2 | 3/3 | 3/3 |
 | `vce_sat` | Collector-emitter saturation voltage | 4/4 | 2/2 |  |  |  |  |  | 1/1 |
+| `vbr_dss` | Drain-source breakdown voltage | 0/5 (5 not yet) |  | 0/2 (2 not yet) | 0/1 (1 not yet) | 0/1 (1 not yet) | 0/2 (2 not yet) | 0/3 (3 not yet) | 0/3 (3 not yet) |
 | `vgs_th` | Gate threshold voltage (MOSFET, GaN) | 5/5 |  | 2/2 | 1/1 | 0/1 (1 n/a) | 2/2 | 3/3 | 3/3 |
 | `vge_th` | Gate threshold voltage (IGBT) | 4/4 | 2/2 |  |  |  |  |  | 1/1 |
 | `idss` | Drain leakage current, gate off | 5/5 |  | 2/2 | 1/1 | 1/1 | 2/2 | 3/3 | 3/3 |

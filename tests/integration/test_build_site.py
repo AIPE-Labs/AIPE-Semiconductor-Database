@@ -36,11 +36,11 @@ def test_every_device_file_states_source_and_rights(site):
         device = json.loads(path.read_text(encoding="utf-8"))
         assert device["sources"] and device["review_status"] != "reviewed"
         expected = (
-            "redistribution_permitted_by_repository_owner"
+            {"redistribution_permitted_by_repository_owner"}
             if device["collection"] == "canonical"
-            else "not_established"
+            else {"not_established", "source_terms_restrict_reuse_no_consent"}
         )
-        assert all(s["rights"]["status"] == expected for s in device["sources"])
+        assert all(s["rights"]["status"] in expected for s in device["sources"])
         assert (ROOT / device["record_path"]).is_file()
         for record in device["records"]:
             assert record["data_class"] in {"manufacturer_model", "manufacturer_datasheet"}
