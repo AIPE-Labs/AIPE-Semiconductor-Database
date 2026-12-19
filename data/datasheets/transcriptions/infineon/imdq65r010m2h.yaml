@@ -17,17 +17,28 @@ method: automated reading of the text layer (pdftotext -layout); units confirmed
 review:
   status: sample_checked
   checks:
-    - kind: independent_machine_reread
-      "on": "2026-12-19"
-      by: "automated second reader that saw the rendered datasheet pages, the field list and the transcription rules, not the transcription"
-      scope: "all table values of the quantities in the field list; datasheet drawn at random (seed 20261219, 20 % per maker)"
-      values_compared: 60
-      differences: 0
-      outcome: "no difference"
+  - kind: independent_machine_reread
+    'on': '2026-12-19'
+    by: automated second reader that saw the rendered datasheet pages, the field list and the transcription rules, not the transcription
+    scope: all table values of the quantities in the field list; datasheet drawn at random (seed 20261219, 20 % per maker)
+    values_compared: 60
+    differences: 0
+    outcome: no difference; one value (the drain-source voltage of the key-parameter table) was entered afterwards and was not part of this reading
 values:
+- quantity: vds_max
+  symbol: VDSS
+  value: 650.0
+  unit: V
+  conditions_printed: VDSS over full Tj,range
+  locator:
+    page: 1
+    table: Table 1 Key performance parameters
+  flags:
+  - printed_in_summary_table_only
+  note: Printed in the key-parameter table as a bare value (no min/typ/max column); the maximum ratings table has no drain-source voltage row.
 - quantity: eoss
   symbol: Eoss
-  typ: 28.8
+  value: 28.8
   unit: µJ
   conditions:
     drain_source_voltage:
@@ -38,7 +49,7 @@ values:
     page: 1
     table: Table 1 Key performance parameters
   flags:
-  - from_summary_table
+  - printed_in_summary_table_only
   note: Printed only in the key-parameter table, single 'Value' column; no table row prints Eoss (otherwise only a diagram)
 - quantity: id_max
   symbol: IDDC
@@ -1027,16 +1038,10 @@ values:
   - conditions_inherited_from_header
   - printed_as_forward_recovery
   note: Printed as 'MOSFET peak forward recovery current' Ifrm; body-diode recovery (the test-circuit table 9 is the body-diode test)
-absent:
-- quantity: vds_max
-  reason: not_stated_in_source
-  note: Table 2 Maximum ratings has no drain-source voltage row. The row 'Drain-source voltage' VDSS (Min. 650 V) of Table 5 Static characteristics is entered as vbr_dss; Table 1 Key performance parameters
-    prints 'VDSS over full Tj,range 650 V' (summary box, not entered)
 notes:
 - The maximum-ratings table is headed 'at Tj = 25°C, unless otherwise specified.'; this is kept in conditions_printed of its rows but not structured (rule 20).
 - Body-diode recovery is printed as forward recovery (tfr, Qfr, Ifrm) and entered under trr, qrr, irrm with the flag printed_as_forward_recovery.
-- 'Printed in tables but not entered: storage temperature Tstg -55...150 °C and mounting torque ''n.a.'' Ncm (Table 2); soldering temperature Tsold 260 °C (Table 3); total switching losses Etot 587 µJ (Table
-  6, no key).'
+- 'Printed in tables but not entered: storage temperature Tstg -55...150 °C and mounting torque ''n.a.'' Ncm (Table 2); soldering temperature Tsold 260 °C (Table 3); total switching losses Etot 587 µJ (Table 6, no key).'
 - Insulation withstand voltage VISO is printed as 'n.a.' (Vrms, Tc = 25°C, t = 1 min).
 - The other rows of Table 1 Key performance parameters (RDS(on),typ, RDS(on),max, QG,typ, ID,pulse, Qoss @ 400 V) are not entered; the tables print these quantities.
 - The text layer prints the non-breaking hyphen of the PDF; table titles, symbols and conditions are given with a plain hyphen.

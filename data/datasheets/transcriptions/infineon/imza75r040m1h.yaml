@@ -17,6 +17,17 @@ method: automated reading of the text layer (pdftotext -layout); units confirmed
 review:
   status: machine_transcribed
 values:
+- quantity: vds_max
+  symbol: VDSS
+  value: 750.0
+  unit: V
+  conditions_printed: VDSS over full Tj,range
+  locator:
+    page: 1
+    table: Key performance parameters (page 1)
+  flags:
+  - printed_in_summary_table_only
+  note: Printed in the key-parameter table as a bare value (no min/typ/max column); the maximum ratings table has no drain-source voltage row.
 - quantity: eoss
   symbol: Eoss,typ
   typ: 12.2
@@ -30,7 +41,7 @@ values:
     page: 1
     table: Table 1 Key Performance Parameters
   flags:
-  - from_summary_table
+  - printed_in_summary_table_only
   note: Table 1 has a single 'Value' column; no other table prints Eoss (otherwise only Diagram 16 'Typ. Coss stored energy').
 - quantity: id_max
   symbol: IDDC
@@ -299,8 +310,7 @@ values:
   locator:
     page: 5
     table: Table 5 Static characteristics
-  note: 'Printed as ''Drain-source voltage'' VDSS in the Min. column of the static characteristics. The row prints its own temperature range, which is not structured. Footnote 1: Tested at Tj = 25 °C, minimum
-    VDSS verified by design over full junction temperature range.'
+  note: 'Printed as ''Drain-source voltage'' VDSS in the Min. column of the static characteristics. The row prints its own temperature range, which is not structured. Footnote 1: Tested at Tj = 25 °C, minimum VDSS verified by design over full junction temperature range.'
 - quantity: vgs_th
   symbol: VGS(th)
   min: 3.5
@@ -945,10 +955,6 @@ values:
   - conditions_inherited_from_header
   note: Printed as 'MOSFET peak forward recovery current' Ifrm.
 absent:
-- quantity: vds_max
-  reason: not_stated_in_source
-  note: Table 2 (maximum ratings) has no drain-source voltage row; the breakdown row is 'Drain-source voltage' VDSS min. 750 V in Table 5, entered as vbr_dss. Table 1 prints 'VDSS over full Tj,range 750
-    V' (summary box, not entered).
 - quantity: eon
   reason: not_stated_in_source
   note: No switching energy in any table or diagram (document searched for Eon, Eoff, switching losses; diagrams 1 to 17 hold none).
@@ -957,8 +963,7 @@ absent:
   note: No switching energy in any table or diagram (document searched for Eon, Eoff, switching losses; diagrams 1 to 17 hold none).
 notes:
 - The maximum-ratings table is headed 'at Tj = 25 °C, unless otherwise specified.'; this is kept in conditions_printed of its rows but not structured (rating rows).
-- 'Printed in tables but without a quantity key, not entered: storage temperature Tstg -55 to 150 °C (Table 2); mounting torque max. 60 Ncm, M3 and M3.5 screws (Table 2); soldering temperature Tsold max.
-  260 °C, wave soldering only allowed at leads, 1.6mm (0.063 in.) from case for 10s (Table 3); gate-source voltage operating range including undershoots VGS -2 to 20 V (Table 4).'
+- 'Printed in tables but without a quantity key, not entered: storage temperature Tstg -55 to 150 °C (Table 2); mounting torque max. 60 Ncm, M3 and M3.5 screws (Table 2); soldering temperature Tsold max. 260 °C, wave soldering only allowed at leads, 1.6mm (0.063 in.) from case for 10s (Table 3); gate-source voltage operating range including undershoots VGS -2 to 20 V (Table 4).'
 - Table 1 (key performance parameters) also prints RDS(on),typ/max, QG,typ, IDM,max and Qoss,typ @ 500 V; these have table rows and are not entered from the summary box.
 - Insulation withstand voltage VISO is printed as 'n.a.' (Table 2).
 - Body-diode recovery is printed as forward recovery (tfr, Qfr, Ifrm) and entered as trr, qrr, irrm with the flag printed_as_forward_recovery.

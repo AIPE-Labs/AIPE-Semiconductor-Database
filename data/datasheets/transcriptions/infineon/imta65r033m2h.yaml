@@ -17,17 +17,28 @@ method: automated reading of the text layer (pdftotext -layout); units confirmed
 review:
   status: sample_checked
   checks:
-    - kind: independent_machine_reread
-      "on": "2026-12-19"
-      by: "automated second reader that saw the rendered datasheet pages, the field list and the transcription rules, not the transcription"
-      scope: "all table values of the quantities in the field list; datasheet drawn at random (seed 20261219, 20 % per maker)"
-      values_compared: 60
-      differences: 0
-      outcome: "no difference"
+  - kind: independent_machine_reread
+    'on': '2026-12-19'
+    by: automated second reader that saw the rendered datasheet pages, the field list and the transcription rules, not the transcription
+    scope: all table values of the quantities in the field list; datasheet drawn at random (seed 20261219, 20 % per maker)
+    values_compared: 60
+    differences: 0
+    outcome: no difference; one value (the drain-source voltage of the key-parameter table) was entered afterwards and was not part of this reading
 values:
+- quantity: vds_max
+  symbol: VDSS
+  value: 650.0
+  unit: V
+  conditions_printed: VDSS over full Tj,range
+  locator:
+    page: 1
+    table: Table 1 Key performance parameters
+  flags:
+  - printed_in_summary_table_only
+  note: Printed in the key-parameter table as a bare value (no min/typ/max column); the maximum ratings table has no drain-source voltage row.
 - quantity: eoss
   symbol: Eoss
-  typ: 8.8
+  value: 8.8
   unit: µJ
   conditions:
     drain_source_voltage:
@@ -38,7 +49,7 @@ values:
     page: 1
     table: Table 1 Key performance parameters
   flags:
-  - from_summary_table
+  - printed_in_summary_table_only
   note: Printed only in the key-parameter table (single 'Value' column); no table row of the characteristics prints Eoss, otherwise given as a diagram (Typ. Coss stored energy)
 - quantity: id_max
   symbol: IDDC
@@ -659,8 +670,7 @@ values:
     page: 7
     table: Table 6 Dynamic characteristics
   flags: *id004
-  note: 'Footnote 8: Values for 4-pin configuration based on TO-263-7 measurements; MOSFET used in half-bridge configuration without external diode. The condition cell is printed once for the rows Eon,
-    Eoff and Etot (merged cell)'
+  note: 'Footnote 8: Values for 4-pin configuration based on TO-263-7 measurements; MOSFET used in half-bridge configuration without external diode. The condition cell is printed once for the rows Eon, Eoff and Etot (merged cell)'
 - quantity: eoff
   symbol: Eoff
   typ: 22
@@ -677,8 +687,7 @@ values:
     page: 7
     table: Table 6 Dynamic characteristics
   flags: *id004
-  note: 'Footnote 8: Values for 4-pin configuration based on TO-263-7 measurements; MOSFET used in half-bridge configuration without external diode. The condition cell is printed once for the rows Eon,
-    Eoff and Etot (merged cell)'
+  note: 'Footnote 8: Values for 4-pin configuration based on TO-263-7 measurements; MOSFET used in half-bridge configuration without external diode. The condition cell is printed once for the rows Eon, Eoff and Etot (merged cell)'
 - quantity: qgs
   symbol: QGS(pl)
   typ: 8.9
@@ -879,15 +888,9 @@ values:
     table: Table 8 Reverse diode characteristics
   flags: *id017
   note: Printed as 'MOSFET peak forward recovery current' Ifrm; body-diode recovery (Table 9 'Body diode characteristics').
-absent:
-- quantity: vds_max
-  reason: not_stated_in_source
-  note: Table 2 Maximum ratings has no drain-source voltage row; the breakdown row 'Drain-source voltage' VDSS (min 650 V) of Table 5 is entered as vbr_dss. Table 1 prints 'VDSS over full Tj,range 650 V'
-    (summary box, not entered)
 notes:
 - The header line of the maximum-ratings table (Tj = 25 °C unless otherwise specified) is kept in conditions_printed of its rows but not entered as a structured junction temperature (ratings).
-- 'Printed in tables but without a quantity key, not transcribed: storage temperature Tstg -55 to 150 °C, mounting torque (printed ''n.a.'', unit Ncm), insulation withstand voltage VISO (printed ''n.a.'')
-  (Table 2); soldering temperature Tsold 260 °C, reflow MSL1 (Table 3); total switching losses Etot typ 57 µJ (Table 6, same conditions as Eon/Eoff).'
+- 'Printed in tables but without a quantity key, not transcribed: storage temperature Tstg -55 to 150 °C, mounting torque (printed ''n.a.'', unit Ncm), insulation withstand voltage VISO (printed ''n.a.'') (Table 2); soldering temperature Tsold 260 °C, reflow MSL1 (Table 3); total switching losses Etot typ 57 µJ (Table 6, same conditions as Eon/Eoff).'
 - Body-diode recovery values are printed as forward recovery (tfr, Qfr, Ifrm) and are entered as trr, qrr, irrm with the flag printed_as_forward_recovery.
 - Body-diode current ratings ISDC and ISM (Table 2) are entered as if_max and if_pulse_max.
 - Bounds in condition cells (tp ≤ 500 ns, duty cycle ≤ 1%, tp ≤ 250 ns, VDS = 0...400 V) stay in conditions_printed only.

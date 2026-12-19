@@ -18,13 +18,13 @@ method: automated reading of the text layer (pdftotext -layout); units confirmed
 review:
   status: sample_checked
   checks:
-    - kind: independent_machine_reread
-      "on": "2026-12-19"
-      by: "automated second reader that saw the rendered datasheet pages, the field list and the transcription rules, not the transcription"
-      scope: "all table values of the quantities in the field list; datasheet drawn at random (seed 20261219, 20 % per maker)"
-      values_compared: 50
-      differences: 0
-      outcome: "no difference"
+  - kind: independent_machine_reread
+    'on': '2026-12-19'
+    by: automated second reader that saw the rendered datasheet pages, the field list and the transcription rules, not the transcription
+    scope: all table values of the quantities in the field list; datasheet drawn at random (seed 20261219, 20 % per maker)
+    values_compared: 50
+    differences: 0
+    outcome: no difference
 values:
 - quantity: vds_max
   symbol: VDSS
@@ -189,7 +189,7 @@ values:
   note: Row "Recommended turn-on gate - source drive voltage", cell printed "+15 to +18" in the single Value column; *6 Please be advised not to use SiC-MOSFETs with VGS below 10V as doing so may cause thermal runaway.
 - quantity: vgs_off_recommended
   symbol: VGS_off
-  typ: 0
+  value: 0
   unit: V
   conditions: {}
   conditions_printed: 'table header: Tvj = 25°C unless otherwise specified'
@@ -210,14 +210,14 @@ values:
   note: Row "Virtual junction temperature"
 - quantity: pd_max
   symbol: PD
-  typ: 93
+  value: 93
   unit: W
   conditions: {}
   locator:
     page: 1
     table: untitled summary table at the top of page 1 (VDSS, RDS(on) (Typ.), ID, PD)
   flags:
-  - from_summary_table
+  - printed_in_summary_table_only
   note: PD is printed only in the summary table on page 1 (as "93W"), not in the absolute maximum ratings table; no conditions are printed with it; entered as typ per the summary-box rule
 - quantity: vbr_dss
   symbol: V(BR)DSS

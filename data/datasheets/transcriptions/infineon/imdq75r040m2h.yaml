@@ -30,7 +30,7 @@ values:
     page: 1
     table: Table 1 Key performance parameters
   flags:
-  - from_summary_table
+  - printed_in_summary_table_only
   note: Table 1 has a single 'Value' column; no other table prints Eoss (otherwise only Diagram 16 'Typ. Coss stored energy').
 - quantity: vds_max
   symbol: VDSS
@@ -222,8 +222,7 @@ values:
     table: Table 2 Maximum ratings
   flags:
   - transient_rating
-  note: 'Row ''Extended operating junction temperature'': a time-limited rating, not the operating junction temperature (175 °C, previous entry). Footnote 4: Up to 7500 temperature cycles, where maximum
-    delta T is limited to 100K.'
+  note: 'Row ''Extended operating junction temperature'': a time-limited rating, not the operating junction temperature (175 °C, previous entry). Footnote 4: Up to 7500 temperature cycles, where maximum delta T is limited to 100K.'
 - quantity: if_max
   symbol: ISDC
   max: 45
@@ -838,8 +837,7 @@ values:
     table: Table 6 Dynamic characteristics
   flags:
   - conditions_inherited_from_header
-  note: 'One condition cell spans the rows td(on), tr, td(off), tf, Eon, Eoff, Etot (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified
-    by characterization according to IEC 60747-8.'
+  note: 'One condition cell spans the rows td(on), tr, td(off), tf, Eon, Eoff, Etot (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified by characterization according to IEC 60747-8.'
 - quantity: eoff
   symbol: Eoff
   typ: 19
@@ -872,8 +870,7 @@ values:
     table: Table 6 Dynamic characteristics
   flags:
   - conditions_inherited_from_header
-  note: 'One condition cell spans the rows td(on), tr, td(off), tf, Eon, Eoff, Etot (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified
-    by characterization according to IEC 60747-8.'
+  note: 'One condition cell spans the rows td(on), tr, td(off), tf, Eon, Eoff, Etot (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified by characterization according to IEC 60747-8.'
 - quantity: qgs
   symbol: QGS(pl)
   typ: 7.7
@@ -1072,10 +1069,8 @@ values:
 absent: []
 notes:
 - The maximum-ratings table is headed 'at Tj = 25°C, unless otherwise specified.'; this is kept in conditions_printed of its rows but not structured (rating rows).
-- 'Printed in tables but without a quantity key or unit in the record format, not entered: forward transconductance gfs 13.0 S typ. at ID = 21.7 A, VDS = 20 V (Table 5); total switching losses Etot 63 μJ
-  typ. (Table 6, same conditions as Eon/Eoff); storage temperature Tstg -55 to 150 °C (Table 2); soldering temperature Tsold max. 260 °C, reflow MSL1 (Table 3).'
-- 'Table 2 prints two junction-temperature limits: ''Operating junction temperature'' 175 °C and ''Extended operating junction temperature'' 200 °C for ≤ 100 h in the application lifetime. Both are entered
-  as tj_max; the second carries the flag transient_rating.'
+- 'Printed in tables but without a quantity key or unit in the record format, not entered: forward transconductance gfs 13.0 S typ. at ID = 21.7 A, VDS = 20 V (Table 5); total switching losses Etot 63 μJ typ. (Table 6, same conditions as Eon/Eoff); storage temperature Tstg -55 to 150 °C (Table 2); soldering temperature Tsold max. 260 °C, reflow MSL1 (Table 3).'
+- 'Table 2 prints two junction-temperature limits: ''Operating junction temperature'' 175 °C and ''Extended operating junction temperature'' 200 °C for ≤ 100 h in the application lifetime. Both are entered as tj_max; the second carries the flag transient_rating.'
 - Table 1 (key performance parameters) also prints 'VDSS over full Tj,range 750 V', RDS(on),typ/max, QG,typ, ID,pulse and Qoss,typ @ 500 V; these have table rows and are not entered from the summary box.
 - Eon and Eoff are also shown as diagrams (Diagram 19 vs RG,ext, Diagram 20 vs switching current, Diagram 21 vs Tj); the diagrams are not digitised.
 - Mounting torque and insulation withstand voltage VISO are printed as 'n.a.' (Table 2).

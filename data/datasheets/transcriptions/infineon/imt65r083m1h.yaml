@@ -17,9 +17,24 @@ method: automated reading of the text layer (pdftotext -layout); units confirmed
 review:
   status: machine_transcribed
 values:
+- quantity: vds_max
+  symbol: VDS
+  value: 650.0
+  unit: V
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS @ TJ = 25 °C
+  locator:
+    page: 1
+    table: Table 1 Key Performance Parameters
+  flags:
+  - printed_in_summary_table_only
+  note: Printed in the key-parameter table as a bare value (no min/typ/max column); the maximum ratings table has no drain-source voltage row.
 - quantity: eoss
   symbol: Eoss
-  typ: 6.6
+  value: 6.6
   unit: μJ
   conditions:
     drain_source_voltage:
@@ -30,7 +45,7 @@ values:
     page: 1
     table: Table 1 Key Performance Parameters
   flags:
-  - from_summary_table
+  - printed_in_summary_table_only
   note: Table 1 has a single 'Value' column; no other table prints Eoss (otherwise only Diagram 16 'Typ. Coss stored energy').
 - quantity: id_max
   symbol: IDDC
@@ -855,10 +870,6 @@ values:
   - conditions_inherited_from_header
   note: Printed as 'MOSFET peak forward recovery current' Ifrm.
 absent:
-- quantity: vds_max
-  reason: not_stated_in_source
-  note: Table 2 Maximum ratings has no drain-source voltage row; the row 'Drain-source voltage' VDSS (min 650 V) of Table 5 Static characteristics is entered as vbr_dss. Table 1 prints 'VDS @ TJ = 25 °C
-    650 V' (summary box, not entered).
 - quantity: eon
   reason: not_stated_in_source
   note: No switching energy (Eon, Eoff) in any table or diagram; the whole text layer was searched.
@@ -867,8 +878,7 @@ absent:
   note: No switching energy (Eon, Eoff) in any table or diagram; the whole text layer was searched.
 notes:
 - The maximum-ratings table is headed 'at Tj = 25 °C, unless otherwise specified.'; this is kept in conditions_printed of its rows but not entered as a structured junction temperature (rule 20).
-- 'Printed in tables but without a quantity key, not entered: storage temperature Tstg -55 to 150 °C (Table 2); soldering temperature Tsold max 260 °C, reflow MSL2 (Table 3); gate-source voltage operating
-  range including undershoots -2 to 20 V (Table 4).'
+- 'Printed in tables but without a quantity key, not entered: storage temperature Tstg -55 to 150 °C (Table 2); soldering temperature Tsold max 260 °C, reflow MSL2 (Table 3); gate-source voltage operating range including undershoots -2 to 20 V (Table 4).'
 - Table 1 also prints 'IDM,max 59 A'; the rating row IDM of Table 2 is the entry.
 - Mounting torque and insulation withstand voltage VISO are printed as 'n.a.' (Table 2).
 - Body-diode recovery values are printed as forward recovery (tfr, Qfr, Ifrm) and are entered as trr, qrr, irrm with the flag printed_as_forward_recovery.

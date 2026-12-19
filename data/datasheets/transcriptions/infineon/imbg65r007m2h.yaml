@@ -17,6 +17,17 @@ method: automated reading of the text layer (pdftotext -layout); units confirmed
 review:
   status: machine_transcribed
 values:
+- quantity: vds_max
+  symbol: VDSS
+  value: 650.0
+  unit: V
+  conditions_printed: VDSS over full Tj,range
+  locator:
+    page: 1
+    table: Key performance parameters (page 1)
+  flags:
+  - printed_in_summary_table_only
+  note: Printed in the key-parameter table as a bare value (no min/typ/max column); the maximum ratings table has no drain-source voltage row.
 - quantity: id_max
   symbol: IDDC
   max: 238
@@ -1008,7 +1019,7 @@ values:
   - printed_as_forward_recovery
 - quantity: eoss
   symbol: Eoss
-  typ: 45.7
+  value: 45.7
   unit: µJ
   conditions:
     drain_source_voltage:
@@ -1020,15 +1031,9 @@ values:
     table: Table 1 Key Performance Parameters
   note: Printed only in the key-performance table on page 1; no row of Tables 5 to 8 prints Eoss
   flags:
-  - from_summary_table
-absent:
-- quantity: vds_max
-  reason: not_stated_in_source
-  note: Table 2 Maximum ratings has no drain-source voltage row; the row 'Drain-source voltage' VDSS min 650 V of Table 5 is entered as vbr_dss; 'VDSS over full Tj,range 650 V' of the key-performance table
-    is not entered
+  - printed_in_summary_table_only
 notes:
-- 'Printed in tables but without a quantity key, not transcribed: storage temperature Tstg -55/150 °C, mounting torque (no value), insulation withstand voltage VISO ''n.a.'' (Table 2); soldering temperature
-  Tsold 260 °C (Table 3); total switching losses Etot 2391 µJ (Table 6).'
+- 'Printed in tables but without a quantity key, not transcribed: storage temperature Tstg -55/150 °C, mounting torque (no value), insulation withstand voltage VISO ''n.a.'' (Table 2); soldering temperature Tsold 260 °C (Table 3); total switching losses Etot 2391 µJ (Table 6).'
 - Table 1 (Key Performance Parameters, page 1) also prints VDSS, RDS(on), QG, ID,pulse and Qoss @ 400V; these are printed in table rows and are entered from there. Only Eoss is taken from Table 1.
 - Body-diode recovery values are printed as forward recovery (tfr, Qfr, Ifrm) and are entered as trr, qrr, irrm with the flag printed_as_forward_recovery.
 - The text layer of this datasheet has no spaces inside the test conditions; conditions_printed gives them as on the rendered pages.

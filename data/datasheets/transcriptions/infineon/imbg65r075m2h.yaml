@@ -17,9 +17,20 @@ method: automated reading of the text layer (pdftotext -layout); units confirmed
 review:
   status: machine_transcribed
 values:
+- quantity: vds_max
+  symbol: VDSS
+  value: 650.0
+  unit: V
+  conditions_printed: VDSS over full Tj,range
+  locator:
+    page: 1
+    table: Table 1 Key performance parameters
+  flags:
+  - printed_in_summary_table_only
+  note: Printed in the key-parameter table as a bare value (no min/typ/max column); the maximum ratings table has no drain-source voltage row.
 - quantity: eoss
   symbol: Eoss
-  typ: 4.4
+  value: 4.4
   unit: μJ
   conditions:
     drain_source_voltage:
@@ -30,7 +41,7 @@ values:
     page: 1
     table: Table 1 Key performance parameters
   flags:
-  - from_summary_table
+  - printed_in_summary_table_only
   note: Table 1 has a single 'Value' column; no other table prints Eoss (otherwise only Diagram 16 'Typ. Coss stored energy').
 - quantity: id_max
   symbol: IDDC
@@ -746,8 +757,7 @@ values:
     table: Table 6 Dynamic characteristics
   flags:
   - conditions_inherited_from_header
-  note: 'One condition cell spans the rows Eon, Eoff, Etot (checked on the page image). Footnote 8: Values for 4-pin configuration based on PG-HDSOP-16 measurements; MOSFET used in half-bridge configuration
-    without external diode.'
+  note: 'One condition cell spans the rows Eon, Eoff, Etot (checked on the page image). Footnote 8: Values for 4-pin configuration based on PG-HDSOP-16 measurements; MOSFET used in half-bridge configuration without external diode.'
 - quantity: eoff
   symbol: Eoff
   typ: 10
@@ -777,8 +787,7 @@ values:
     table: Table 6 Dynamic characteristics
   flags:
   - conditions_inherited_from_header
-  note: 'One condition cell spans the rows Eon, Eoff, Etot (checked on the page image). Footnote 8: Values for 4-pin configuration based on PG-HDSOP-16 measurements; MOSFET used in half-bridge configuration
-    without external diode.'
+  note: 'One condition cell spans the rows Eon, Eoff, Etot (checked on the page image). Footnote 8: Values for 4-pin configuration based on PG-HDSOP-16 measurements; MOSFET used in half-bridge configuration without external diode.'
 - quantity: qgs
   symbol: QGS(pl)
   typ: 3.7
@@ -1029,15 +1038,9 @@ values:
   - printed_as_forward_recovery
   - conditions_inherited_from_header
   note: Printed as 'MOSFET peak forward recovery current' Ifrm.
-absent:
-- quantity: vds_max
-  reason: not_stated_in_source
-  note: Table 2 (maximum ratings) has no drain-source voltage row; the breakdown row is 'Drain-source voltage' VDSS min. 650 V in Table 5, entered as vbr_dss. Table 1 prints 'VDSS over full Tj,range 650
-    V' (summary box, not entered).
 notes:
 - The maximum-ratings table is headed 'at Tj = 25°C, unless otherwise specified.'; this is kept in conditions_printed of its rows but not structured (rating rows).
-- 'Printed in tables but without a quantity key, not entered: total switching losses Etot 30 μJ typ. (Table 6, same conditions as Eon/Eoff); storage temperature Tstg -55 to 150 °C (Table 2); soldering temperature
-  Tsold max. 260 °C, reflow MSL1 (Table 3).'
+- 'Printed in tables but without a quantity key, not entered: total switching losses Etot 30 μJ typ. (Table 6, same conditions as Eon/Eoff); storage temperature Tstg -55 to 150 °C (Table 2); soldering temperature Tsold max. 260 °C, reflow MSL1 (Table 3).'
 - Eon and Eoff are also shown as diagrams (Diagram 18 vs RG,ext, Diagram 19 vs switching current); the diagrams are not digitised.
 - Mounting torque and insulation withstand voltage VISO are printed as 'n.a.' (Table 2).
 - Body-diode recovery is printed as forward recovery (tfr, Qfr, Ifrm) and entered as trr, qrr, irrm with the flag printed_as_forward_recovery.

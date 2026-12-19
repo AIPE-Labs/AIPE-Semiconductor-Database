@@ -265,6 +265,7 @@ class TValue(Model):
     min: float | None = None
     typ: float | None = None
     max: float | None = None
+    value: float | None = None  # printed without a min/typ/max column; stays unspecified
     unit: str = Field(min_length=1)
     conditions: dict[str, TQuantity] = {}
     conditions_printed: str | None = None
@@ -276,8 +277,12 @@ class TValue(Model):
     def checks(self):
         if self.quantity not in QUANTITIES:
             raise ValueError(f"unknown quantity '{self.quantity}'")
-        if self.min is None and self.typ is None and self.max is None:
-            raise ValueError(f"{self.quantity}: a value needs min, typ or max")
+        if self.min is None and self.typ is None and self.max is None and self.value is None:
+            raise ValueError(f"{self.quantity}: a value needs min, typ, max or value")
+        if self.value is not None and not (
+            self.min is None and self.typ is None and self.max is None
+        ):
+            raise ValueError(f"{self.quantity}: a bare value has no min, typ or max beside it")
         for name in self.conditions:
             if name not in CONDITION_NAMES:
                 raise ValueError(f"{self.quantity}: unknown condition '{name}'")
@@ -498,6 +503,7 @@ def build_record(
             (Statistic.MINIMUM, value.min),
             (Statistic.TYPICAL, value.typ),
             (Statistic.MAXIMUM, value.max),
+            (Statistic.UNSPECIFIED, value.value),
         ):
             if number is None:
                 continue

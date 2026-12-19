@@ -19,10 +19,17 @@ published in, not a new decision.
   identity-only records with every quantity absent as `source_not_retrievable`. Left out and listed with the reason:
   282 automotive variants, 67 parts of other voltage classes, 6 parts marked obsolete, last shipments or not
   recommended. 59 Wolfspeed datasheet records link to the canonical model record of the same part.
+- **Voltage rating from the summary table.** 110 parts (Infineon 650 V and 750 V families) carry their
+  drain-source voltage rating from the datasheet's key-parameter table only, because the maximum-ratings table
+  has no such row; the value is entered without a min/typ/max column and flagged
+  `printed_in_summary_table_only`. `not_stated_in_source` is used only when no table of the document prints the
+  quantity.
 - **Second reading.** 97 of the 480 datasheets (20 % per maker, drawn with the recorded seed 20261219) were re-read
   from the rendered pages by an independent automated reader. 5 501 values were compared, 61 (1.1 %) were present
   in one reading only or in another column; no number was read differently from the same cell. The 74 datasheets
-  without a difference are `sample_checked`; the 23 others stay `machine_transcribed`.
+  without a difference are `sample_checked`; the 23 others stay `machine_transcribed`. The summary-table voltage
+  ratings were entered after this reading (24 of them in sampled datasheets) and were not part of it; the
+  affected records say so.
 - **Records are generated, not committed.** The transcriptions are the source and stay in git with
   `data/datasheets/index.json`. The generated records (38 MB) are neither committed nor in the wheel: a release
   carries them in the data asset `aipe-semiconductor-data-<version>.zip`, a complete `data/` root for

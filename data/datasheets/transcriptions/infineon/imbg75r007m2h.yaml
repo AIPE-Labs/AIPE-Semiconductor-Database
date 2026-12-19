@@ -30,7 +30,7 @@ values:
     page: 1
     table: Table 1 Key performance parameters
   flags:
-  - from_summary_table
+  - printed_in_summary_table_only
   note: Table 1 has a single 'Value' column; no other table prints Eoss (otherwise Diagram 16 only)
 - quantity: vds_max
   symbol: VDSS
@@ -743,8 +743,7 @@ values:
     table: Table 6 Dynamic characteristics
   flags:
   - conditions_inherited_from_header
-  note: 'One condition cell spans the seven switching rows (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified by characterization
-    according to IEC 60747-8.'
+  note: 'One condition cell spans the seven switching rows (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified by characterization according to IEC 60747-8.'
 - quantity: eoff
   symbol: Eoff
   typ: 365
@@ -763,8 +762,7 @@ values:
     table: Table 6 Dynamic characteristics
   flags:
   - conditions_inherited_from_header
-  note: 'One condition cell spans the seven switching rows (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified by characterization
-    according to IEC 60747-8.'
+  note: 'One condition cell spans the seven switching rows (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified by characterization according to IEC 60747-8.'
 - quantity: qgs
   symbol: QGS(pl)
   typ: 42
@@ -917,10 +915,8 @@ values:
 absent: []
 notes:
 - The maximum-ratings table is headed 'at Tj = 25°C, unless otherwise specified.'; this is kept in conditions_printed of its rows but not entered as a structured junction temperature (rule 20).
-- 'Table 2 prints a second junction-temperature limit, ''Extended operating junction temperature'' Tj max 200 °C, ''≤ 100 h in the application lifetime'' (footnote 4: Up to 7500 temperature cycles, where
-  maximum delta T is limited to 100K). It is not entered under tj_max, so that the operating limit of 175 °C stays the only tj_max value.'
-- 'Printed in tables but without a quantity key or unit in the record format, not entered: storage temperature Tstg -55 to 150 °C (Table 2); soldering temperature Tsold max 260 °C, reflow MSL1 (Table 3);
-  forward transconductance gfs typ 78 S at ID = 129.7 A, VDS = 20 V (Table 5); total switching losses Etot typ 543 μJ (Table 6).'
+- 'Table 2 prints a second junction-temperature limit, ''Extended operating junction temperature'' Tj max 200 °C, ''≤ 100 h in the application lifetime'' (footnote 4: Up to 7500 temperature cycles, where maximum delta T is limited to 100K). It is not entered under tj_max, so that the operating limit of 175 °C stays the only tj_max value.'
+- 'Printed in tables but without a quantity key or unit in the record format, not entered: storage temperature Tstg -55 to 150 °C (Table 2); soldering temperature Tsold max 260 °C, reflow MSL1 (Table 3); forward transconductance gfs typ 78 S at ID = 129.7 A, VDS = 20 V (Table 5); total switching losses Etot typ 543 μJ (Table 6).'
 - Mounting torque and insulation withstand voltage VISO are printed as 'n.a'/'n.a.'.
 - Body-diode recovery values are printed as forward recovery (tfr, Qfr, Ifrm) and are entered as trr, qrr, irrm with the flag printed_as_forward_recovery.
 - Switching losses are also given as diagrams (Diagrams 19 to 21); nothing is read from them.

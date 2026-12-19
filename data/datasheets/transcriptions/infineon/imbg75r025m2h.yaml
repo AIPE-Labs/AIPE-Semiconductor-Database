@@ -30,7 +30,7 @@ values:
     page: 1
     table: Table 1 Key performance parameters
   flags:
-  - from_summary_table
+  - printed_in_summary_table_only
   note: Table 1 has a single 'Value' column; no other table prints Eoss (otherwise only as a diagram).
 - quantity: vds_max
   symbol: VDSS
@@ -211,8 +211,7 @@ values:
   locator:
     page: 3
     table: Table 2 Maximum ratings
-  note: Row 'Operating junction temperature'; the Min. cell -55 spans the rows Tstg and Tj (checked on the page image). The separate row 'Extended operating junction temperature' (200 °C, ≤ 100 h) is not
-    entered, see notes.
+  note: Row 'Operating junction temperature'; the Min. cell -55 spans the rows Tstg and Tj (checked on the page image). The separate row 'Extended operating junction temperature' (200 °C, ≤ 100 h) is not entered, see notes.
 - quantity: if_max
   symbol: ISDC
   max: 64
@@ -827,8 +826,7 @@ values:
     table: Table 6 Dynamic characteristics
   flags:
   - conditions_inherited_from_header
-  note: 'One condition cell spans the seven rows td(on) to Etot (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified by characterization
-    according to IEC 60747-8.'
+  note: 'One condition cell spans the seven rows td(on) to Etot (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified by characterization according to IEC 60747-8.'
 - quantity: eoff
   symbol: Eoff
   typ: 31
@@ -861,8 +859,7 @@ values:
     table: Table 6 Dynamic characteristics
   flags:
   - conditions_inherited_from_header
-  note: 'One condition cell spans the seven rows td(on) to Etot (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified by characterization
-    according to IEC 60747-8.'
+  note: 'One condition cell spans the seven rows td(on) to Etot (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified by characterization according to IEC 60747-8.'
 - quantity: qgs
   symbol: QGS(pl)
   typ: 13
@@ -1061,10 +1058,8 @@ values:
 absent: []
 notes:
 - The maximum-ratings table is headed 'at Tj = 25°C, unless otherwise specified.'; this is kept in conditions_printed of its rows but not structured (rating rows).
-- 'Extended operating junction temperature Tj max. 200 °C, ''≤ 100 h in the application lifetime'' (Table 2; footnote 4: Up to 7500 temperature cycles, where maximum delta T is limited to 100K) is a time-limited
-  rating without a quantity key and is not entered as tj_max.'
-- 'Printed in tables but without a quantity key, not entered: total switching losses Etot 87 μJ typ. (Table 6, same conditions as Eon/Eoff); storage temperature Tstg -55 to 150 °C (Table 2); soldering temperature
-  Tsold max. 260 °C, reflow MSL1 (Table 3).'
+- 'Extended operating junction temperature Tj max. 200 °C, ''≤ 100 h in the application lifetime'' (Table 2; footnote 4: Up to 7500 temperature cycles, where maximum delta T is limited to 100K) is a time-limited rating without a quantity key and is not entered as tj_max.'
+- 'Printed in tables but without a quantity key, not entered: total switching losses Etot 87 μJ typ. (Table 6, same conditions as Eon/Eoff); storage temperature Tstg -55 to 150 °C (Table 2); soldering temperature Tsold max. 260 °C, reflow MSL1 (Table 3).'
 - Forward transconductance gfs 22 S typ. at ID = 36.7 A, VDS = 20 V (Table 5) has no unit in the record format and is not entered.
 - Mounting torque and insulation withstand voltage VISO are printed as 'n.a.' (Table 2).
 - Body-diode recovery is printed as forward recovery (tfr, Qfr, Ifrm) and entered as trr, qrr, irrm with the flag printed_as_forward_recovery.

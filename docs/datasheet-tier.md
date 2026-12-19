@@ -90,6 +90,10 @@ parts need something in between: generated, uniform, and honest about who checke
   gate voltage printed in a column without a heading, and body-diode ratings printed in two
   tables. 74 datasheets without a difference are `sample_checked`. Both readers are automated
   and of the same kind; no person has checked a value.
+- **Corrected before release.** 110 Infineon parts print their voltage rating only in the
+  key-parameter table; it had been left out as "not stated". It is entered from that table as
+  a bare value with the flag `printed_in_summary_table_only`, and the rule now says that
+  `not_stated_in_source` means no table of the document prints the quantity.
 - **Cost.** About 21 million tokens for 480 transcriptions and 97 second readings (about 36 000
   per transcription), and about two hours.
 - **Record size, settled.** The transcriptions (14 MB) and the index stay in git. The generated

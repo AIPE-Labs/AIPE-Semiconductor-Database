@@ -10,6 +10,8 @@ Review status of the records: 421 machine_transcribed, 80 sample_checked.
 - `sample_checked`: An independent automated second reading re-read this datasheet and every difference was resolved against the document. No person has checked it.
 - `reviewed`: A named person compared the transcription with the datasheet; the review says what was checked.
 
+110 parts carry their voltage rating from the datasheet's summary (key-parameter) table only, because its maximum-ratings table has no such row; the value is flagged `printed_in_summary_table_only`.
+
 Reasons a quantity is absent:
 
 - `not_stated_in_source` (not stated): The datasheet does not print this quantity.
@@ -47,7 +49,7 @@ From the part lists under `data/datasheets/partlists/`, each taken from the make
 
 | Quantity | Meaning | Infineon | Mitsubishi Electric | ROHM | Renesas | Texas Instruments | Vishay | Wolfspeed | onsemi |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `vds_max` | Drain-source voltage rating | 113/222 (109 not stated) |  | 73/73 | 1/1 | 1/1 | 12/12 | 110/110 | 70/72 (2 not retrievable) |
+| `vds_max` | Drain-source voltage rating | 222/222 |  | 73/73 | 1/1 | 1/1 | 12/12 | 110/110 | 70/72 (2 not retrievable) |
 | `vces_max` | Collector-emitter voltage rating | 4/4 | 2/2 |  |  |  |  |  | 1/1 |
 | `vrrm` | Repetitive peak reverse voltage rating (diode) | 7/7 |  | 1/1 |  |  |  |  | 1/1 |
 | `id_max` | Continuous drain current rating | 221/222 (1 not stated) |  | 73/73 | 1/1 | 1/1 | 12/12 | 110/110 | 70/72 (2 not retrievable) |
@@ -71,7 +73,7 @@ From the part lists under `data/datasheets/partlists/`, each taken from the make
 | `v_isolation_rms` | Isolation test voltage (RMS) | 2/2 | 2/2 |  |  |  |  | 1/1 |  |
 | `rds_on` | On-state resistance | 222/222 |  | 73/73 | 1/1 | 1/1 | 12/12 | 110/110 | 70/72 (2 not retrievable) |
 | `vce_sat` | Collector-emitter saturation voltage | 4/4 | 2/2 |  |  |  |  |  | 1/1 |
-| `vbr_dss` | Drain-source breakdown voltage | 137/222 (80 not stated, 5 not yet) |  | 71/73 (2 not yet) | 0/1 (1 not yet) | 0/1 (1 not yet) | 10/12 (2 not yet) | 99/110 (8 not stated, 3 not yet) | 67/72 (3 not yet, 2 not retrievable) |
+| `vbr_dss` | Drain-source breakdown voltage | 138/222 (80 not stated, 4 not yet) |  | 71/73 (2 not yet) | 0/1 (1 not yet) | 0/1 (1 not yet) | 10/12 (2 not yet) | 99/110 (8 not stated, 3 not yet) | 67/72 (3 not yet, 2 not retrievable) |
 | `vgs_th` | Gate threshold voltage (MOSFET, GaN) | 222/222 |  | 73/73 | 1/1 | 0/1 (1 n/a) | 12/12 | 110/110 | 70/72 (2 not retrievable) |
 | `vge_th` | Gate threshold voltage (IGBT) | 4/4 | 2/2 |  |  |  |  |  | 1/1 |
 | `idss` | Drain leakage current, gate off | 222/222 |  | 73/73 | 1/1 | 1/1 | 12/12 | 110/110 | 70/72 (2 not retrievable) |

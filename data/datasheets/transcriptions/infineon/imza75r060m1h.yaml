@@ -17,6 +17,17 @@ method: automated reading of the text layer (pdftotext -layout); units confirmed
 review:
   status: machine_transcribed
 values:
+- quantity: vds_max
+  symbol: VDSS
+  value: 750.0
+  unit: V
+  conditions_printed: VDSS over full Tj,range
+  locator:
+    page: 1
+    table: Key performance parameters (page 1)
+  flags:
+  - printed_in_summary_table_only
+  note: Printed in the key-parameter table as a bare value (no min/typ/max column); the maximum ratings table has no drain-source voltage row.
 - quantity: eoss
   symbol: Eoss,typ
   typ: 9.6
@@ -30,7 +41,7 @@ values:
     page: 1
     table: Table 1 Key Performance Parameters
   flags:
-  - from_summary_table
+  - printed_in_summary_table_only
   note: Printed only in the key-parameter table (single 'Value' column); no table row of the characteristics prints Eoss, otherwise given only as a diagram (Eoss=f(VDS), page 10).
 - quantity: id_max
   symbol: IDDC
@@ -297,8 +308,7 @@ values:
   locator:
     page: 5
     table: Table 5 Static characteristics
-  note: 'Row ''Drain-source voltage'' VDSS of the static characteristics, printed in the Min. column (breakdown row; Table 2 has no drain-source voltage rating). The printed temperature range (-55 °C to
-    175 °C) stays in conditions_printed. Footnote 1: Tested at Tj = 25 °C, minimum VDSS verified by design over full junction temperature range.'
+  note: 'Row ''Drain-source voltage'' VDSS of the static characteristics, printed in the Min. column (breakdown row; Table 2 has no drain-source voltage rating). The printed temperature range (-55 °C to 175 °C) stays in conditions_printed. Footnote 1: Tested at Tj = 25 °C, minimum VDSS verified by design over full junction temperature range.'
 - quantity: vgs_th
   symbol: VGS(th)
   min: 3.5
@@ -912,10 +922,6 @@ values:
   - printed_as_forward_recovery
   note: Printed as 'MOSFET peak forward recovery current' Ifrm; body-diode recovery (Table 9 'Body diode characteristics').
 absent:
-- quantity: vds_max
-  reason: not_stated_in_source
-  note: Table 2 Maximum ratings has no drain-source voltage row; the breakdown row 'Drain-source voltage' VDSS (min 750 V) of Table 5 is entered as vbr_dss. Table 1 prints 'VDSS over full Tj,range 750 V'
-    (summary box, not entered)
 - quantity: eon
   reason: not_stated_in_source
   note: No turn-on energy in any table or diagram of this datasheet (searched for Eon, switching losses)
@@ -924,14 +930,11 @@ absent:
   note: No turn-off energy in any table or diagram of this datasheet (searched for Eoff, switching losses)
 notes:
 - The header line of the maximum-ratings table (Tj = 25 °C unless otherwise specified) is kept in conditions_printed of its rows but not entered as a structured junction temperature (ratings).
-- 'Printed in tables but without a quantity key, not transcribed: storage temperature Tstg -55 to 150 °C, mounting torque max. 60 Ncm (M3 and M3.5 screws), insulation withstand voltage VISO (printed ''n.a.'')
-  (Table 2); soldering temperature Tsold max 260 °C, wave soldering only allowed at leads (Table 3); ''Gate-source voltage operating range including undershoots'' VGS min -2 V, max 20 V (Table 4, with an
-  important notice on exceeding the operating range, application note AN2018-09).'
+- 'Printed in tables but without a quantity key, not transcribed: storage temperature Tstg -55 to 150 °C, mounting torque max. 60 Ncm (M3 and M3.5 screws), insulation withstand voltage VISO (printed ''n.a.'') (Table 2); soldering temperature Tsold max 260 °C, wave soldering only allowed at leads (Table 3); ''Gate-source voltage operating range including undershoots'' VGS min -2 V, max 20 V (Table 4, with an important notice on exceeding the operating range, application note AN2018-09).'
 - Body-diode recovery values are printed as forward recovery (tfr, Qfr, Ifrm) and are entered as trr, qrr, irrm with the flag printed_as_forward_recovery.
 - Body-diode current ratings ISDC and ISM (Table 2) are entered as if_max and if_pulse_max.
 - Bounds and ranges in condition cells (pulse width ≤ 500 ns, duty cycle ≤ 1%, tp ≤ 250 ns, VDS = 0...500 V, Tj = -55 °C to 175 °C) stay in conditions_printed only.
 - The switching-time rows print a single gate voltage (VGS = 18 V), entered as gate_voltage_on; no off level is printed in the row.
-- 'Table 1 also prints VDSS over full Tj,range 750 V, RDS(on),typ 60 mΩ, RDS(on),max 78 mΩ, QG,typ 23 nC, IDM,max 89 A and Qoss,typ @ 500 V 54 nC; these repeat table rows (VDSS: the Table 5 row) and are
-  not entered a second time.'
+- 'Table 1 also prints VDSS over full Tj,range 750 V, RDS(on),typ 60 mΩ, RDS(on),max 78 mΩ, QG,typ 23 nC, IDM,max 89 A and Qoss,typ @ 500 V 54 nC; these repeat table rows (VDSS: the Table 5 row) and are not entered a second time.'
 - The text layer of this file has no spaces inside condition cells; conditions_printed follows the spacing of the rendered page. Table titles are given with the spacing of the rendered page.
 - Units with a prefix (mΩ, µA, nA, pF, nC, ns, µJ, mJ, mA, V/ns, A/µs, kHz, MHz) were confirmed on the rendered pages 1, 3, 4, 5 and 6.

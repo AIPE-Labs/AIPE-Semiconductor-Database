@@ -17,9 +17,20 @@ method: automated reading of the text layer (pdftotext -layout); units confirmed
 review:
   status: machine_transcribed
 values:
+- quantity: vds_max
+  symbol: VDSS
+  value: 650.0
+  unit: V
+  conditions_printed: VDSS over full Tj,range
+  locator:
+    page: 1
+    table: Table 1 Key performance parameters
+  flags:
+  - printed_in_summary_table_only
+  note: Printed in the key-parameter table as a bare value (no min/typ/max column); the maximum ratings table has no drain-source voltage row.
 - quantity: eoss
   symbol: Eoss
-  typ: 6.3
+  value: 6.3
   unit: μJ
   conditions:
     drain_source_voltage:
@@ -30,7 +41,7 @@ values:
     page: 1
     table: Table 1 Key performance parameters
   flags:
-  - from_summary_table
+  - printed_in_summary_table_only
   note: Printed only in the key-parameter table (single 'Value' column); no other table prints Eoss (otherwise only Diagram 16 'Typ. Coss stored energy')
 - quantity: id_max
   symbol: IDDC
@@ -1029,10 +1040,6 @@ values:
   - conditions_inherited_from_header
   - printed_as_forward_recovery
   note: 'Printed as ''MOSFET peak forward recovery current'' Ifrm; body-diode recovery (test circuit: table 9)'
-absent:
-- quantity: vds_max
-  reason: not_stated_in_source
-  note: Table 2 Maximum ratings has no drain-source voltage row. The row 'Drain-source voltage' VDSS (Min. 650 V) of Table 5 Static characteristics is entered as vbr_dss; Table 1 prints 'VDSS over full Tj,range 650 V' (summary box, not entered)
 notes:
 - The maximum-ratings table is headed 'at Tj = 25°C, unless otherwise specified.'; this is kept in conditions_printed of its rows but not structured (rule 20).
 - Body-diode recovery is printed as forward recovery (tfr, Qfr, Ifrm) and entered under trr, qrr, irrm with the flag printed_as_forward_recovery.

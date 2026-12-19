@@ -70,17 +70,21 @@ enter and under which key. The rules below close those gaps.
     ratings are separate entries; the transient one carries its pulse condition in
     `conditions_printed` and the flag `transient_rating`.
 14. **A value without a column.** In a table with a single "Value" column: an absolute maximum
-    rating is `max` (a lower limit `min`); a thermal resistance or energy printed that way is
-    `max` only if the table says so, otherwise `typ` with the flag `single_value_column`. A value
-    that stands only in a key-parameter or summary box is entered as `typ` with the flag
-    `from_summary_table`, and only when no table row prints the quantity.
+    rating is `max` (a lower limit `min`). Any other value printed without a min/typ/max column
+    is entered as `value` (a bare value; the record keeps it as "unspecified") with the flag
+    `single_value_column`; no column is invented for it. A row whose label itself says "typ" or
+    "max" goes into that column.
+    **Summary tables.** A quantity that a datasheet prints in a table only in its summary or
+    key-parameter table is entered from there, with that table as locator and the flag
+    `printed_in_summary_table_only`, in the column the table prints or as `value` when it prints
+    none. A quantity printed both in the summary and in a proper table is entered once, from the
+    proper table. `not_stated_in_source` means that no table of the document prints the
+    quantity.
 15. **Rating and breakdown voltage are two quantities.** `vds_max` / `vces_max` come from the
-    maximum-ratings table only. The breakdown-voltage row of the characteristics (V(BR)DSS,
-    BVDSS, V(BR)CES) is `vbr_dss` / `vbr_ces` in its printed column. A datasheet without a
-    rating row has `vds_max` absent as `not_stated_in_source` with a note naming the
-    breakdown row. (Datasheets transcribed before 2026-12-19 entered the breakdown row under
-    `vds_max` with its printed symbol; they are not changed.) "VDS at Tj,max" from a summary
-    box is not entered.
+    maximum-ratings table, or, when that table has no such row, from the summary table (rule
+    14). The breakdown-voltage row of the characteristics (V(BR)DSS, BVDSS, V(BR)CES) is
+    `vbr_dss` / `vbr_ces` in its printed column. A voltage "at Tj,max" printed beside a lower
+    rating is not the rating and is named in `notes`.
 16. **Printed in a column that looks wrong.** A rating printed in the "Typ." column, or a
     leakage with only a typical value at high temperature, is entered in the printed column.
 17. **Diode current ratings.** `if_max`, `if_pulse_max` and `ifsm` are used for a diode product,

@@ -30,7 +30,7 @@ values:
     page: 1
     table: Table 1 Key performance parameters
   flags:
-  - from_summary_table
+  - printed_in_summary_table_only
   note: Table 1 has a single 'Value' column; no other table prints Eoss (otherwise only Diagram 16 'Typ. Coss stored energy').
 - quantity: vds_max
   symbol: VDSS
@@ -794,8 +794,7 @@ values:
     page: 7
     table: Table 6 Dynamic characteristics
   flags: *id003
-  note: 'One condition cell spans the rows td(on), tr, td(off), tf, Eon, Eoff, Etot (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified
-    by characterization according to IEC 60747-8.'
+  note: 'One condition cell spans the rows td(on), tr, td(off), tf, Eon, Eoff, Etot (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified by characterization according to IEC 60747-8.'
 - quantity: eoff
   symbol: Eoff
   typ: 17
@@ -827,8 +826,7 @@ values:
     page: 7
     table: Table 6 Dynamic characteristics
   flags: *id003
-  note: 'One condition cell spans the rows td(on), tr, td(off), tf, Eon, Eoff, Etot (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified
-    by characterization according to IEC 60747-8.'
+  note: 'One condition cell spans the rows td(on), tr, td(off), tf, Eon, Eoff, Etot (checked on the page image). Footnote 11: MOSFET used in half-bridge configuration without external diode. Parameter verified by characterization according to IEC 60747-8.'
 - quantity: qgs
   symbol: QGS(pl)
   typ: 6.2
@@ -1024,12 +1022,8 @@ values:
 absent: []
 notes:
 - The maximum-ratings table is headed 'at Tj = 25°C, unless otherwise specified.'; this is kept in conditions_printed of its rows but not structured (rating rows).
-- 'Printed in tables but not entered (no key or no unit in the record format): extended operating junction temperature Tj max. 200 °C, ''≤ 100 h in the application lifetime'' (Table 2, footnote 4: up to
-  7500 temperature cycles, where maximum delta T is limited to 100K); storage temperature Tstg -55 to 150 °C (Table 2); mounting torque max. 60 Ncm, M3 and M3.5 screws (Table 2); insulation withstand voltage
-  VISO printed ''n.a.'' (Table 2); soldering temperature Tsold max. 260 °C, wave soldering only allowed at leads (Table 3); forward transconductance gfs 11.0 S typ. at ID = 17.2 A, VDS = 20 V (Table 5,
-  siemens has no unit in the record format); total switching losses Etot 52 μJ typ. (Table 6, same conditions as Eon/Eoff).'
-- Table 1 (summary box) also prints VDSS over full Tj,range 750 V, RDS(on),typ 50 mΩ, RDS(on),max 65 mΩ, QG,typ 24 nC, ID,pulse 115 A, Qoss,typ @ 500 V 52 nC; these quantities have table rows and are not
-  entered from the box.
+- 'Printed in tables but not entered (no key or no unit in the record format): extended operating junction temperature Tj max. 200 °C, ''≤ 100 h in the application lifetime'' (Table 2, footnote 4: up to 7500 temperature cycles, where maximum delta T is limited to 100K); storage temperature Tstg -55 to 150 °C (Table 2); mounting torque max. 60 Ncm, M3 and M3.5 screws (Table 2); insulation withstand voltage VISO printed ''n.a.'' (Table 2); soldering temperature Tsold max. 260 °C, wave soldering only allowed at leads (Table 3); forward transconductance gfs 11.0 S typ. at ID = 17.2 A, VDS = 20 V (Table 5, siemens has no unit in the record format); total switching losses Etot 52 μJ typ. (Table 6, same conditions as Eon/Eoff).'
+- Table 1 (summary box) also prints VDSS over full Tj,range 750 V, RDS(on),typ 50 mΩ, RDS(on),max 65 mΩ, QG,typ 24 nC, ID,pulse 115 A, Qoss,typ @ 500 V 52 nC; these quantities have table rows and are not entered from the box.
 - Eon and Eoff are also shown as diagrams (Diagram 19 vs RG,ext, Diagram 20 vs switching current, Diagram 21 vs TJ); the diagrams are not digitised.
 - Bounds and ranges in condition cells (tp ≤ 500 ns, duty cycle ≤ 1%, tp ≤ 250 ns, VDS = 0…500 V, Tj = -55°C to 175°C) stay in conditions_printed only.
 - Body-diode recovery is printed as forward recovery (tfr, Qfr, Ifrm) and entered as trr, qrr, irrm with the flag printed_as_forward_recovery.

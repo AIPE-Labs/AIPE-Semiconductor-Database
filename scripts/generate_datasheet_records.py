@@ -78,6 +78,20 @@ def render_coverage(records) -> str:
         "",
     ]
     lines += [f"- `{k}`: {v}" for k, v in REVIEW_STATUSES.items()]
+    summary_only = sum(
+        1
+        for r in records
+        if any(
+            s.name in ("vds_max", "vces_max") and "printed_in_summary_table_only" in s.quality.flags
+            for s in r.device.ratings
+        )
+    )
+    lines += [
+        "",
+        f"{summary_only} parts carry their voltage rating from the datasheet's summary "
+        "(key-parameter) table only, because its maximum-ratings table has no such row; the "
+        "value is flagged `printed_in_summary_table_only`.",
+    ]
     lines += ["", "Reasons a quantity is absent:", ""]
     lines += [f"- `{k}` ({SHORT[k]}): {v}" for k, v in ABSENT_REASONS.items()]
     names = sorted(makers)

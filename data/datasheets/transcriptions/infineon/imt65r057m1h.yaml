@@ -17,9 +17,24 @@ method: automated reading of the text layer (pdftotext -layout); units confirmed
 review:
   status: machine_transcribed
 values:
+- quantity: vds_max
+  symbol: VDS
+  value: 650.0
+  unit: V
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS @ TJ = 25 °C
+  locator:
+    page: 1
+    table: Table 1 Key Performance Parameters
+  flags:
+  - printed_in_summary_table_only
+  note: Printed in the key-parameter table as a bare value (no min/typ/max column); the maximum ratings table has no drain-source voltage row.
 - quantity: eoss
   symbol: Eoss
-  typ: 9.8
+  value: 9.8
   unit: μJ
   conditions:
     drain_source_voltage:
@@ -30,7 +45,7 @@ values:
     page: 1
     table: Table 1 Key Performance Parameters
   flags:
-  - from_summary_table
+  - printed_in_summary_table_only
   note: Printed only in the key-parameter table (single 'Value' column); no other table prints Eoss (otherwise only Diagram 16 'Typ. Coss stored energy')
 - quantity: id_max
   symbol: IDDC
@@ -857,9 +872,6 @@ values:
   - printed_as_forward_recovery
   note: 'Printed as ''MOSFET peak forward recovery current'' Ifrm; body-diode recovery (test circuit: table 9)'
 absent:
-- quantity: vds_max
-  reason: not_stated_in_source
-  note: Table 2 Maximum ratings has no drain-source voltage row. The row 'Drain-source voltage' VDSS (Min. 650 V) of Table 5 Static characteristics is entered as vbr_dss; Table 1 prints 'VDS @ TJ = 25 °C 650 V' (summary box, not entered)
 - quantity: eon
   reason: not_stated_in_source
   note: No switching energy in any table or diagram (searched for Eon, Eoff, switching losses)

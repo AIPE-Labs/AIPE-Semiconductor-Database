@@ -290,3 +290,39 @@ def test_data_asset_is_a_complete_data_root_without_original_files(tmp_path):
     zipfile.ZipFile(asset).extractall(tmp_path / "unpacked")
     db = Database(tmp_path / "unpacked/data")
     assert db.tier_installed and db.summary()["collections"]["canonical"]["devices"] == 163
+
+
+def test_not_stated_is_not_used_for_a_value_the_document_prints():
+    """An absent entry may not say in its own note that a table prints the value."""
+    import re
+
+    import yaml
+
+    told = re.compile(
+        r"(summary|key[- ]?(performance|parameter)|table 1\b)[^.;]*\b(not entered|is not entered)"
+        r"|not entered from the (summary|box|key)",
+        re.IGNORECASE,
+    )
+    offenders = []
+    for path in sorted((ROOT / "data/datasheets/transcriptions").glob("*/*.yaml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for entry in data.get("absent") or []:
+            if entry["reason"] == "not_stated_in_source" and told.search(entry.get("note") or ""):
+                offenders.append(f"{path.name}: {entry['quantity']}")
+    assert offenders == []
+
+
+def test_a_bare_value_keeps_no_column():
+    values = copy.deepcopy(BASE["values"])
+    values[2] = {
+        "quantity": "qc",
+        "value": 100,
+        "unit": "nC",
+        "locator": {"page": 1, "table": "Key parameters"},
+        "flags": ["printed_in_summary_table_only"],
+    }
+    record = build_record(make(values=values)).device.capacitance.scalars[0]
+    assert str(record.statistic) == "unspecified" and record.quantity.value == pytest.approx(100e-9)
+    values[2]["typ"] = 100
+    with pytest.raises(ValueError, match="bare value"):
+        make(values=values)

@@ -17,6 +17,21 @@ method: automated reading of the text layer (pdftotext -layout); page images con
 review:
   status: machine_transcribed
 values:
+- quantity: vds_max
+  symbol: VDS
+  value: 650.0
+  unit: V
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS @ TJ = 25 °C
+  locator:
+    page: 1
+    table: Table 1 Key performance parameters
+  flags:
+  - printed_in_summary_table_only
+  note: Printed in the key-parameter table as a bare value (no min/typ/max column); the maximum ratings table has no drain-source voltage row.
 - quantity: eoss
   symbol: Eoss
   typ: 11.7
@@ -190,7 +205,7 @@ values:
   locator:
     page: 5
     table: Table 4 Operating range
-- quantity: vds_max
+- quantity: vbr_dss
   symbol: VDSS
   min: 650
   unit: V
@@ -707,8 +722,7 @@ values:
     table: Table 8 Reverse diode characteristics
   flags:
   - conditions_inherited_from_header
-  note: Printed as 'MOSFET forward recovery time' tfr; the datasheet uses 'forward recovery' for the body-diode recovery (Table 9 'Body diode characteristics', page 13); entered under the reverse-recovery
-    key. One condition cell spans the three recovery rows (checked on the page image).
+  note: Printed as 'MOSFET forward recovery time' tfr; the datasheet uses 'forward recovery' for the body-diode recovery (Table 9 'Body diode characteristics', page 13); entered under the reverse-recovery key. One condition cell spans the three recovery rows (checked on the page image).
 - quantity: qrr
   symbol: Qfr
   typ: 125
@@ -732,8 +746,7 @@ values:
     table: Table 8 Reverse diode characteristics
   flags:
   - conditions_inherited_from_header
-  note: 'Printed as ''MOSFET forward recovery charge'' Qfr; the datasheet uses ''forward recovery'' for the body-diode recovery (Table 9 ''Body diode characteristics'', page 13); entered under the reverse-recovery
-    key. One condition cell spans the three recovery rows (checked on the page image). Footnote 9: Qfr includes Qoss.'
+  note: 'Printed as ''MOSFET forward recovery charge'' Qfr; the datasheet uses ''forward recovery'' for the body-diode recovery (Table 9 ''Body diode characteristics'', page 13); entered under the reverse-recovery key. One condition cell spans the three recovery rows (checked on the page image). Footnote 9: Qfr includes Qoss.'
 - quantity: irrm
   symbol: Ifrm
   typ: 8.4
@@ -757,12 +770,14 @@ values:
     table: Table 8 Reverse diode characteristics
   flags:
   - conditions_inherited_from_header
-  note: Printed as 'MOSFET peak forward recovery current' Ifrm; the datasheet uses 'forward recovery' for the body-diode recovery (Table 9 'Body diode characteristics', page 13); entered under the reverse-recovery
-    key. One condition cell spans the three recovery rows (checked on the page image).
+  note: Printed as 'MOSFET peak forward recovery current' Ifrm; the datasheet uses 'forward recovery' for the body-diode recovery (Table 9 'Body diode characteristics', page 13); entered under the reverse-recovery key. One condition cell spans the three recovery rows (checked on the page image).
 absent:
-- {quantity: vbr_dss, reason: not_yet_transcribed, note: "Added to the expected quantities after this datasheet was transcribed; the datasheet was not read again."}
-- {quantity: if_max, reason: not_yet_transcribed, note: "Added to the expected quantities after this datasheet was transcribed; the datasheet was not read again."}
-- {quantity: if_pulse_max, reason: not_yet_transcribed, note: "Added to the expected quantities after this datasheet was transcribed; the datasheet was not read again."}
+- quantity: if_max
+  reason: not_yet_transcribed
+  note: Added to the expected quantities after this datasheet was transcribed; the datasheet was not read again.
+- quantity: if_pulse_max
+  reason: not_yet_transcribed
+  note: Added to the expected quantities after this datasheet was transcribed; the datasheet was not read again.
 - quantity: eon
   reason: not_stated_in_source
   note: No switching energy in any table or diagram
@@ -770,10 +785,8 @@ absent:
   reason: not_stated_in_source
   note: No switching energy in any table or diagram
 notes:
-- The maximum-ratings table is headed 'at Tj = 25 °C, unless otherwise specified.'; this is kept in conditions_printed of its rows but not entered as a structured junction temperature, because the rows
-  are ratings over case temperature or temperature limits.
-- 'Printed in tables but without a quantity key, not transcribed: repetitive avalanche energy EAR, avalanche current IAS, dv/dt ruggedness, storage temperature, mounting torque, continuous and peak reverse
-  drain current ISDC, ISM (Table 2); soldering temperature (Table 3); gate-source voltage operating range -2 to 20 V (Table 4).'
+- The maximum-ratings table is headed 'at Tj = 25 °C, unless otherwise specified.'; this is kept in conditions_printed of its rows but not entered as a structured junction temperature, because the rows are ratings over case temperature or temperature limits.
+- 'Printed in tables but without a quantity key, not transcribed: repetitive avalanche energy EAR, avalanche current IAS, dv/dt ruggedness, storage temperature, mounting torque, continuous and peak reverse drain current ISDC, ISM (Table 2); soldering temperature (Table 3); gate-source voltage operating range -2 to 20 V (Table 4).'
 - Insulation withstand voltage VISO is printed as 'n.a.'.
 - Body-diode recovery values are printed as forward recovery (tfr, Qfr, Ifrm) and are entered as trr, qrr, irrm with a note on each row.
 - Units are entered with the Greek letter mu where the datasheet text layer has it (μA, μJ, A/μs).
