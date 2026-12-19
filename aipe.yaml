@@ -6,7 +6,7 @@
   "domains": [
     "power-electronics"
   ],
-  "description": "Canonical V3 power semiconductor records with SI curves, source rights, evidence lineage, a conservative Core candidate adapter, DAB switch loss evaluation on actual waveform stress, evidence-tiered device screening, datasheet candidate import and prioritised measurement requests.",
+  "description": "Canonical V3 power semiconductor records with SI curves, source rights, evidence lineage, a conservative Core candidate adapter, DAB switch loss evaluation on actual waveform stress, evidence-tiered device screening, a datasheet tier of machine-transcribed manufacturer datasheet values (not reviewed by a person), a register of manufacturers, datasheet candidate import and prioritised measurement requests.",
   "status": "active",
   "maturity": "usable",
   "repository": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database",
@@ -80,6 +80,14 @@
     {
       "name": "candidate-device-record",
       "description": "Unreviewed schema 3.0.0 candidate records with datasheet URL evidence, absent-field flags and canonical links; never canonical."
+    },
+    {
+      "name": "datasheet-tier-record",
+      "description": "Schema 3.0.0 records transcribed by machine from the tables of manufacturers' datasheets, one per datasheet, with min/typ/max apart, printed conditions, page and table, a review status (machine_transcribed, sample_checked, reviewed) and every expected quantity present or absent with a reason; never canonical. The installed package lists them from an index; the records are in the release data asset aipe-semiconductor-data-<version>.zip, read through AIPE_DEVICES_DATA."
+    },
+    {
+      "name": "manufacturer-register",
+      "description": "data/manufacturers.json: makers of power semiconductors with the result of reading their sites, where their datasheets are, a quotation from their published terms with URL and date, record counts and a status; place-holders for makers nothing was collected from."
     }
   ],
   "dependencies": [
@@ -277,18 +285,21 @@
       "tests/integration/test_agent_entry_point.py",
       "tests/integration/test_build_site.py",
       "tests/integration/test_contribution.py",
+      "tests/unit/test_datasheet_tier.py",
       ".github/workflows/tests.yml"
     ],
     "limitations": [
       "Identity/source mapping only; detailed ratings and curves stay in V3 records.",
       "Manufacturer model data is not converted into measured evidence.",
-      "Code is MIT; redistribution and commercial-use rights in the manufacturer data are not established (LICENSING.md).",
+      "Code is MIT. Manufacturer data keep their owners' rights. Wolfspeed model data: redistribution rests on the repository owner's determination of 2026-12-08; no licence is named. Datasheet values: rights not established; for the makers whose published terms were read, the terms restrict reuse and no consent was obtained, and the repository owner decided to publish the values labelled so (LICENSING.md).",
+      "Datasheet tier (501 records on 2026-12-19, mostly discrete SiC MOSFETs): transcribed by machine from manufacturers' datasheets; 20 % of the batch's datasheets were re-read by a second machine reading (80 records sample_checked); no person has reviewed any record; values printed only as curves are not included.",
+      "The wheel alone lists the datasheet tier from its index; the full datasheet records are in the release data asset read through AIPE_DEVICES_DATA.",
       "DAB losses derive from manufacturer PLECS tensors and datasheet points; ZVS turn-on loss is zero by assumption without Coss/Eoss evidence.",
       "Candidate device records are unreviewed datasheet transcriptions and are not canonical evidence."
     ]
   },
   "quickstart": {
-    "install": "python -m pip install \"aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.0\"",
+    "install": "python -m pip install \"aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.1\"",
     "requires": [
       "python>=3.10",
       "git"
@@ -315,13 +326,13 @@
       },
       {
         "kind": "documentation",
-        "url": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.0/docs/agents.md"
+        "url": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/agents.md"
       }
     ]
   },
   "tasks": [
     {
-      "task": "Look up SiC device records (manufacturer model tables, datasheet values) with unit, conditions, source and rights status",
+      "task": "Look up device records (Wolfspeed SiC model tables; datasheet values, mostly SiC MOSFET discretes, few IGBT, Si, GaN, diode) with unit, source and rights",
       "capability": "semiconductor-query"
     },
     {
@@ -357,6 +368,10 @@
     "site/README.md",
     "CONTRIBUTING.md",
     "LICENSING.md",
-    "data/candidates/README.md"
+    "data/candidates/README.md",
+    "data/datasheets/README.md",
+    "docs/datasheet-tier.md",
+    "docs/datasheet-coverage.md",
+    "docs/manufacturers.md"
   ]
 }

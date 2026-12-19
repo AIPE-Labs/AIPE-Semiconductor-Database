@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.5.1 — Manifest in line with 3.5.0 (2026-12-19)
+
+No change to code behaviour, to the domain schema or to any record; the data asset holds the same 501 datasheet
+records.
+
+- `aipe.yaml` now says what 3.5.0 added: the datasheet tier and the manufacturer register as outputs; the
+  limitation that the tier is transcribed by machine, that a fifth of the batch was re-read by a second machine
+  reading, that no person has reviewed any record and that values printed only as curves are not included; that
+  the full records are in the release data asset; the rights sentence as in `LICENSING.md`; the first task names
+  what the collections hold.
+- README: the counts are checked against the data by a test (163 canonical, 19 candidates, 501 datasheet records,
+  43 makers in the register), as are the counts the manifest states.
+
 ## 3.5.0 — Manufacturer register and datasheet tier: SiC MOSFET discretes, batch 1 (2026-12-19)
 
 No change to the domain schema (3.0.0), to any canonical or candidate record, or to the DAB results.

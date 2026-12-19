@@ -326,3 +326,37 @@ def test_a_bare_value_keeps_no_column():
     values[2]["typ"] = 100
     with pytest.raises(ValueError, match="bare value"):
         make(values=values)
+
+
+def test_readme_and_manifest_counts_agree_with_the_data():
+    import re
+
+    index = json.loads((ROOT / "data/datasheets/index.json").read_text(encoding="utf-8"))["records"]
+    tier = len(index)
+    checked = sum(r["review_status"] == "sample_checked" for r in index)
+    canonical = len(list((ROOT / "data/canonical").glob("*.json")))
+    candidates = len(
+        [
+            p
+            for p in (ROOT / "data/candidates/records").glob("*.json")
+            if not p.name.endswith(".dossier.json") and p.name != "index.json"
+        ]
+    )
+    makers = len(load_register(ROOT / "data/manufacturers.json").manufacturers)
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for pattern, expected in (
+        (r"- (\d+) canonical device records", canonical),
+        (r"- (\d+) unreviewed datasheet transcriptions", candidates),
+        (r"- (\d+) datasheet records of", tier),
+        (r"register of (\d+) manufacturers", makers),
+        (r"(\d+) `sample_checked`", checked),
+    ):
+        found = re.search(pattern, readme)
+        assert found, pattern
+        assert int(found.group(1)) == expected, pattern
+    assert "all Wolfspeed" not in readme
+    manifest = (ROOT / "aipe.yaml").read_text(encoding="utf-8")
+    stated = re.search(
+        r"Datasheet tier \((\d+) records on [\d-]+.*?\((\d+) records sample_checked\)", manifest
+    )
+    assert stated and (int(stated.group(1)), int(stated.group(2))) == (tier, checked)

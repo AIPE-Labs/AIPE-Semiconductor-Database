@@ -12,7 +12,7 @@ Its `aipe.yaml` advertises the capabilities to AIPE-Registry. The domain schema 
 
 ## What is in it
 
-- 163 device records, all Wolfspeed SiC (119 discrete, 44 module models), rebuilt from the manufacturer's
+- 163 canonical device records (Wolfspeed SiC: 119 discrete, 44 module models), rebuilt from the manufacturer's
   simulation model files, which are kept byte-identical under `data/raw/`. They are model values, not
   measurements. Their redistribution is permitted by the repository owner's determination of 2026-12-08; no
   licence is named ([LICENSING.md](LICENSING.md)).
@@ -42,13 +42,13 @@ layer. A release carries the device records (not the original manufacturer files
 without a clone:
 
 ```sh
-python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.0"
+python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.1"
 aipe-devices self-test
 aipe-devices devices --query C3M0040120K
 ```
 
 The datasheet tier's values are not in the package. To read them, download
-`aipe-semiconductor-data-3.5.0.zip` from the
+`aipe-semiconductor-data-3.5.1.zip` from the
 [release](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/releases), unpack it and set
 `AIPE_DEVICES_DATA` to its `data/` directory; in a checkout, run `python scripts/generate_datasheet_records.py`.
 
@@ -114,14 +114,15 @@ validated, reviewed). See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 
 ## Project Information
 
-- Version: 3.5.0 (`pyproject.toml`, package `aipe-devices`; domain schema 3.0.0)
+- Version: 3.5.1 (`pyproject.toml`, package `aipe-devices`; domain schema 3.0.0)
 - Status: Alpha (`aipe.yaml`: status `active`, maturity `usable`; no measured evidence backs any loss
   result)
 - Developer: Fulong Li
 - Organisation: Spirit Connect / AIPE Labs
 - License: code [MIT](LICENSE). Manufacturer data keep their owners' rights and nothing is relicensed. Wolfspeed
   model data: redistribution permitted by the repository owner's determination of 2026-12-08, no licence named,
-  AIPE not affiliated with or endorsed by Wolfspeed. Datasheet candidates: rights not established. AIPE's own data
+  AIPE not affiliated with or endorsed by Wolfspeed. Datasheet values (candidates and datasheet tier): rights not established; where the makers' published terms
+  were read they restrict reuse and no consent was obtained. AIPE's own data
   layer is CC BY 4.0 to the extent AIPE holds rights. See [LICENSING.md](LICENSING.md).
 - Repository: <https://github.com/AIPE-Labs/AIPE-Semiconductor-Database>
 
