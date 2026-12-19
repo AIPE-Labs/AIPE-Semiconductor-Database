@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased
+
+No change to the domain schema (3.0.0), to any canonical or candidate record, or to the DAB results.
+
+- **Manufacturer register.** `data/manufacturers.json` and the generated `docs/manufacturers.md` list 43 makers
+  of power semiconductors: whether their site could be read automatically on 2026-12-19, where their datasheets
+  are, a short quotation from their own terms with URL and date where those could be read, how many records the
+  repository holds, and a status. Makers nothing was collected from are place-holders; company facts not checked
+  on an official page are marked. Rights status is `not_established` for every maker.
+- **Datasheet tier (pilot).** `data/datasheets/`: one transcription per datasheet and a generated schema 3.0.0
+  record with its dossier, for 27 parts of 8 manufacturers. Minimum, typical and maximum are kept apart, with the
+  printed unit, the printed conditions, page and table. Every quantity the technology expects is present or
+  absent with one reason from a closed list. A record's review status is `machine_transcribed`, `sample_checked`
+  or `reviewed`; none is `reviewed`. Records of parts that have a canonical record link to it and are never
+  merged with it. No datasheet file, figure or descriptive text is stored. The values are transcribed from
+  manufacturers' datasheets whose reuse rights are not established.
+- The query interface, the command line, the MCP server and the Data Explorer know the collection `datasheet`
+  and show its review status; the Explorer's count "Reviewed by a person" now counts only records a person
+  reviewed. The wheel bundles the tier's records and the register.
+- New: `scripts/generate_datasheet_records.py`, `scripts/generate_manufacturers.py`,
+  `scripts/compare_datasheet_reread.py`, `docs/datasheet-tier.md`, `docs/datasheet-transcription.md`,
+  `docs/datasheet-coverage.md`. The unit registry gained µA, nA, kA, pC, K/kW, % and a few rate units.
+
 ## 3.4.1 — Core from PyPI, manifest follow-ups (2026-12-09)
 
 No change to code behaviour, to the domain schema or to any record.

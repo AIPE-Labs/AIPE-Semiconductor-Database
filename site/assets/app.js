@@ -36,7 +36,12 @@
     inferred: ["Inferred", "der", "Inferred from other records; not stated by a source."],
     synthetic: ["Synthetic", "der", "Generated example data."]
   };
-  var COLLECTION = { canonical: "Manufacturer model record", candidate: "Datasheet candidate (unreviewed)" };
+  var REVIEW = {
+    unreviewed: "Not reviewed by a person",
+    machine_transcribed: "Machine-transcribed, not checked by a person",
+    sample_checked: "Machine-transcribed, re-read by a second machine reading, not checked by a person"
+  };
+  var COLLECTION = { canonical: "Manufacturer model record", candidate: "Datasheet candidate (unreviewed)", datasheet: "Datasheet tier (machine-transcribed)" };
   var GROUP = { ratings: "Ratings", package: "Package", conduction: "Conduction", switching: "Switching", capacitance: "Capacitance",
     gate_charge: "Gate", reverse_conduction: "Reverse conduction", soa: "Safe operating area", thermal: "Thermal" };
   var QTY = { voltage_drop: "Voltage drop", Eon: "Turn-on energy Eon", Eoff: "Turn-off energy Eoff", rds_on: "On-resistance RDS(on)",
@@ -84,7 +89,7 @@
   }
   function review(status) {
     return '<span class="badge ' + (status === "reviewed" ? "exp" : "warn") + '" title="Whether a person has checked this record.">' +
-      esc(status === "unreviewed" ? "Not reviewed by a person" : status) + "</span>";
+      esc(REVIEW[status] || status) + "</span>";
   }
   function rightsLine(r) {
     if (r.status === "not_established")
@@ -142,7 +147,8 @@
         stat("#/devices?collection=canonical", "Manufacturer model records", c.canonical.devices, c.canonical.manufacturers.join(", ")) +
         stat("#/devices?collection=candidate", "Datasheet candidates", c.candidate.devices, c.candidate.manufacturers.length + " manufacturers, unreviewed") +
         stat("#/sources", "Measured records", s.measured_records, "no laboratory measurement yet") +
-        stat("#/sources", "Reviewed by a person", s.reviewed_devices, "of " + (c.canonical.devices + c.candidate.devices) + " devices") +
+        stat("#/devices?collection=datasheet", "Datasheet tier", c.datasheet.devices, c.datasheet.manufacturers.length + " manufacturers, machine-transcribed, rights not established") +
+        stat("#/sources", "Reviewed by a person", s.reviewed_devices, "of " + (c.canonical.devices + c.candidate.devices + c.datasheet.devices) + " devices") +
         "</div>" +
         '<div class="notice"><strong>What this is not.</strong> None of these values is a measurement, and none has been checked by a person. ' +
         "Manufacturer data keep their owners' rights; every device page states its source and what is known about the right to redistribute it.</div>" +
@@ -169,7 +175,7 @@
         }).join("");
       }
       app.innerHTML = "<h1>Devices</h1>" +
-        '<p class="lead">' + rows.length + " device records. A part can appear twice: once from the manufacturer's model file and once as a datasheet candidate.</p>" +
+        '<p class="lead">' + rows.length + " device records. A part can appear twice: once from the manufacturer's model file and once from its datasheet (candidate or datasheet tier).</p>" +
         '<div class="filters"><label class="wide">Search<input type="search" id="f-q" value="' + esc(st.q) + '" placeholder="Part number or manufacturer"></label>' +
         '<label>Manufacturer<select id="f-manufacturer">' + options("manufacturer") + "</select></label>" +
         '<label>Record type<select id="f-collection">' + options("collection", COLLECTION) + "</select></label>" +

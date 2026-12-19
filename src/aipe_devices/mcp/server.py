@@ -106,7 +106,9 @@ def build_server(database: Database | None = None):
         description="Devices filtered by text, manufacturer, technology (SiC_MOSFET, "
         "Si_MOSFET, IGBT, GaN, diode), integration (discrete | module) or collection "
         "(canonical = manufacturer model records, candidate = unreviewed datasheet "
-        "transcriptions).",
+        "transcriptions, datasheet = machine-transcribed datasheet values; each device "
+        "carries review_status: machine_transcribed means no person has compared it with "
+        "the datasheet).",
     )
     def list_devices(
         query: str | None = None,

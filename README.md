@@ -17,7 +17,14 @@ Its `aipe.yaml` advertises the capabilities to AIPE-Registry. The domain schema 
   measurements. Their redistribution is permitted by the repository owner's determination of 2026-12-08; no
   licence is named ([LICENSING.md](LICENSING.md)).
 - 19 unreviewed datasheet transcriptions (Infineon, onsemi, ROHM, STMicroelectronics, Microchip, Wolfspeed)
-  under `data/candidates/`; the only records with voltage and current ratings.
+  under `data/candidates/`.
+- 27 datasheet records of 8 manufacturers in the [datasheet tier](docs/datasheet-tier.md)
+  (`data/datasheets/`): table values transcribed by machine, with ratings, each record stating who
+  checked it. 21 are `machine_transcribed`, 6 `sample_checked` by a second machine reading; no person has
+  reviewed any. Rights not established. What is missing is counted in
+  [docs/datasheet-coverage.md](docs/datasheet-coverage.md).
+- A [register of 43 manufacturers](docs/manufacturers.md): which sites can be read, what their own terms say,
+  and place-holders for the makers nothing has been collected from yet.
 - No laboratory measurement yet. A [contribution window](CONTRIBUTING.md) is open.
 - Loss evaluation of one switch position from a Component Stress record: conduction, switching, the loss
   over time, any number of devices in parallel; evaluation over a set of operating points (worst case and

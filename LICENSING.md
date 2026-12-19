@@ -20,6 +20,11 @@ states what the source said; where a source said nothing, `license`, `redistribu
   they are model values, not measurements. Commercial-use rights are not stated.
 - **Datasheet candidates** (values transcribed from the datasheets of several manufacturers): rights **not
   established**. They are not covered by the determination above.
+- **Datasheet tier** (`data/datasheets/`, values transcribed by machine from the datasheets of several manufacturers):
+  rights **not established**, for every manufacturer. The terms of use that the manufacturers publish on their own
+  sites were read where reachable and are quoted, with URL and date, in [`data/manufacturers.json`](data/manufacturers.json)
+  ([docs/manufacturers.md](docs/manufacturers.md)); the quotations are not an interpretation and not a permission. Not
+  covered by the determination above.
 
 **AIPE's own data layer** (the selection and arrangement of the records, the normalisation to domain schema 3.0.0,
 quality flags, coverage and migration reports, and the documentation) is offered under
@@ -37,6 +42,8 @@ endorsed by it.
 | `data/canonical/` (163 device records normalised from those files) | none named for the values; same determination. CC BY 4.0 for AIPE's own layer | Every record names Wolfspeed as owner and is flagged `manufacturer_model_not_measurement`. Bundled into the wheel. |
 | `legacy/v1/`, `legacy/v2/` (326 JSON files, earlier conversions of the same Wolfspeed models) | none named; same determination | Kept byte-identical as fixtures for the V1/V2 migration tests; not the official corpus. Not bundled. |
 | `data/candidates/` (datasheet transcriptions and candidate records for Wolfspeed, Infineon and other manufacturers' parts) | not established | Individual values transcribed with datasheet URL and locator; no datasheet PDF or vendor model file is stored. Unreviewed, never canonical. The records are bundled into the wheel. |
+| `data/datasheets/` (one transcription and one generated record per datasheet) | not established | Individual table values with document number, revision, page and table; no datasheet PDF, figure, image or descriptive text is stored. Each record states who checked it (`machine_transcribed`, `sample_checked`, `reviewed`). Never canonical. The records are bundled into the wheel. |
+| `data/manufacturers.json` (the manufacturer register) | CC BY 4.0 for AIPE's own compilation; the quoted terms remain their owners' | Short quotations from the manufacturers' published terms, each with URL and date. |
 | `data/contributed/<id>/` (community contributions; none yet) | CC BY 4.0 or CC0, as declared in each `contribution.json` | The contributor declares the right to share; attribution text is in the declaration. See [CONTRIBUTING.md](CONTRIBUTING.md). |
 | `examples/`, `tests/golden/fixtures/` | MIT | Synthetic or illustrative data written for this repository; not device characterisation. |
 

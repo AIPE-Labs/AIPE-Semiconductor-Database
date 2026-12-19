@@ -24,6 +24,8 @@ jobs:
           aipe-devices validate-contribution --allow-synthetic examples/contribution/*/
       - run: python scripts/generate_wanted.py --check
       - run: python scripts/generate_inverter_report.py --check
+      - run: python scripts/generate_datasheet_records.py --check
+      - run: python scripts/generate_manufacturers.py --check
       - run: python -m build
       - run: aipe-devices self-test
       - name: Manifest validates with AIPE-Registry v0.3.1 (together with Core's manifest)

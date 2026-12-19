@@ -1,0 +1,395 @@
+{
+  "$defs": {
+    "Access": {
+      "additionalProperties": false,
+      "properties": {
+        "checked_on": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Checked On"
+        },
+        "result": {
+          "title": "Result",
+          "type": "string"
+        }
+      },
+      "required": [
+        "checked_on",
+        "result"
+      ],
+      "title": "Access",
+      "type": "object"
+    },
+    "HostNeeded": {
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "title": "Host",
+          "type": "string"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "host",
+        "evidence"
+      ],
+      "title": "HostNeeded",
+      "type": "object"
+    },
+    "Manufacturer": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "name_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Name Source"
+        },
+        "includes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Includes",
+          "type": "array"
+        },
+        "country": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Country"
+        },
+        "technologies": {
+          "items": {
+            "enum": [
+              "Si MOSFET",
+              "superjunction MOSFET",
+              "IGBT",
+              "SiC MOSFET",
+              "SiC diode",
+              "GaN",
+              "thyristor/diode",
+              "modules"
+            ],
+            "type": "string"
+          },
+          "title": "Technologies",
+          "type": "array"
+        },
+        "official_site": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Official Site"
+        },
+        "datasheets_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Datasheets At"
+        },
+        "parametric_tables_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parametric Tables At"
+        },
+        "access": {
+          "$ref": "#/$defs/Access"
+        },
+        "terms_of_reuse": {
+          "$ref": "#/$defs/Terms"
+        },
+        "rights_status": {
+          "enum": [
+            "not_established",
+            "stated_by_owner"
+          ],
+          "title": "Rights Status",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "placeholder",
+            "needs_another_host",
+            "site_reachable_datasheets_not_located",
+            "robots_not_readable",
+            "source_not_retrievable_automatically",
+            "source_reachable",
+            "pilot",
+            "in_progress"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "not_verified": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Not Verified",
+          "type": "array"
+        },
+        "manual_download_links": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Manual Download Links",
+          "type": "array"
+        },
+        "hosts_needed": {
+          "items": {
+            "$ref": "#/$defs/HostNeeded"
+          },
+          "title": "Hosts Needed",
+          "type": "array"
+        },
+        "records": {
+          "$ref": "#/$defs/Records"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "name_source",
+        "includes",
+        "country",
+        "technologies",
+        "official_site",
+        "datasheets_at",
+        "parametric_tables_at",
+        "access",
+        "terms_of_reuse",
+        "rights_status",
+        "status",
+        "not_verified",
+        "manual_download_links",
+        "hosts_needed",
+        "records",
+        "notes"
+      ],
+      "title": "Manufacturer",
+      "type": "object"
+    },
+    "Records": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical": {
+          "minimum": 0,
+          "title": "Canonical",
+          "type": "integer"
+        },
+        "candidate": {
+          "minimum": 0,
+          "title": "Candidate",
+          "type": "integer"
+        },
+        "datasheet": {
+          "minimum": 0,
+          "title": "Datasheet",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "canonical",
+        "candidate",
+        "datasheet"
+      ],
+      "title": "Records",
+      "type": "object"
+    },
+    "Terms": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "read",
+            "not_read"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Url"
+        },
+        "read_on": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Read On"
+        },
+        "quotation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Quotation"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "status",
+        "url",
+        "read_on",
+        "quotation"
+      ],
+      "title": "Terms",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "aipe-manufacturer-register/0.1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "about": {
+      "title": "About",
+      "type": "string"
+    },
+    "checked_on": {
+      "title": "Checked On",
+      "type": "string"
+    },
+    "environment_note": {
+      "title": "Environment Note",
+      "type": "string"
+    },
+    "technologies": {
+      "items": {
+        "enum": [
+          "Si MOSFET",
+          "superjunction MOSFET",
+          "IGBT",
+          "SiC MOSFET",
+          "SiC diode",
+          "GaN",
+          "thyristor/diode",
+          "modules"
+        ],
+        "type": "string"
+      },
+      "title": "Technologies",
+      "type": "array"
+    },
+    "statuses": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "propertyNames": {
+        "enum": [
+          "placeholder",
+          "needs_another_host",
+          "site_reachable_datasheets_not_located",
+          "robots_not_readable",
+          "source_not_retrievable_automatically",
+          "source_reachable",
+          "pilot",
+          "in_progress"
+        ]
+      },
+      "title": "Statuses",
+      "type": "object"
+    },
+    "manufacturers": {
+      "items": {
+        "$ref": "#/$defs/Manufacturer"
+      },
+      "title": "Manufacturers",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "about",
+    "checked_on",
+    "environment_note",
+    "technologies",
+    "statuses",
+    "manufacturers"
+  ],
+  "title": "Register",
+  "type": "object"
+}

@@ -1,0 +1,492 @@
+{
+  "$defs": {
+    "Locator": {
+      "additionalProperties": false,
+      "description": "Where the value stands in the datasheet named in the header.",
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "table": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Table"
+        }
+      },
+      "required": [
+        "page"
+      ],
+      "title": "Locator",
+      "type": "object"
+    },
+    "ReviewCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "independent_machine_reread",
+            "person"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "on": {
+          "title": "On",
+          "type": "string"
+        },
+        "by": {
+          "title": "By",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "values_compared": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Values Compared"
+        },
+        "differences": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Differences"
+        },
+        "outcome": {
+          "title": "Outcome",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "on",
+        "by",
+        "scope",
+        "outcome"
+      ],
+      "title": "ReviewCheck",
+      "type": "object"
+    },
+    "TAbsent": {
+      "additionalProperties": false,
+      "properties": {
+        "quantity": {
+          "title": "Quantity",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "not_stated_in_source",
+            "stated_only_as_figure",
+            "not_applicable_to_technology",
+            "source_not_retrievable",
+            "not_yet_transcribed"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "quantity",
+        "reason"
+      ],
+      "title": "TAbsent",
+      "type": "object"
+    },
+    "TDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "pattern": "^https://",
+          "title": "Url",
+          "type": "string"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "pages": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pages"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "retrieved_on": {
+          "title": "Retrieved On",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "retrieved_on"
+      ],
+      "title": "TDocument",
+      "type": "object"
+    },
+    "TQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "TQuantity",
+      "type": "object"
+    },
+    "TReview": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "default": "machine_transcribed",
+          "enum": [
+            "machine_transcribed",
+            "sample_checked",
+            "reviewed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "checks": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ReviewCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        }
+      },
+      "title": "TReview",
+      "type": "object"
+    },
+    "TValue": {
+      "additionalProperties": false,
+      "properties": {
+        "quantity": {
+          "title": "Quantity",
+          "type": "string"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "typ": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Typ"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "conditions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/TQuantity"
+          },
+          "default": {},
+          "title": "Conditions",
+          "type": "object"
+        },
+        "conditions_printed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conditions Printed"
+        },
+        "locator": {
+          "$ref": "#/$defs/Locator"
+        },
+        "flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "quantity",
+        "unit",
+        "locator"
+      ],
+      "title": "TValue",
+      "type": "object"
+    },
+    "Technology": {
+      "enum": [
+        "Si_MOSFET",
+        "SiC_MOSFET",
+        "IGBT",
+        "GaN",
+        "diode",
+        "unknown"
+      ],
+      "title": "Technology",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "aipe-datasheet-transcription/0.2",
+      "title": "Schema",
+      "type": "string"
+    },
+    "manufacturer": {
+      "minLength": 1,
+      "title": "Manufacturer",
+      "type": "string"
+    },
+    "part_number": {
+      "minLength": 1,
+      "title": "Part Number",
+      "type": "string"
+    },
+    "technology": {
+      "$ref": "#/$defs/Technology"
+    },
+    "integration": {
+      "enum": [
+        "discrete",
+        "module"
+      ],
+      "title": "Integration",
+      "type": "string"
+    },
+    "package": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Package"
+    },
+    "configuration": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Configuration"
+    },
+    "datasheet": {
+      "$ref": "#/$defs/TDocument"
+    },
+    "transcribed_on": {
+      "title": "Transcribed On",
+      "type": "string"
+    },
+    "method": {
+      "title": "Method",
+      "type": "string"
+    },
+    "review": {
+      "$ref": "#/$defs/TReview",
+      "default": {
+        "status": "machine_transcribed",
+        "checks": []
+      }
+    },
+    "values": {
+      "items": {
+        "$ref": "#/$defs/TValue"
+      },
+      "minItems": 1,
+      "title": "Values",
+      "type": "array"
+    },
+    "absent": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/TAbsent"
+      },
+      "title": "Absent",
+      "type": "array"
+    },
+    "notes": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "manufacturer",
+    "part_number",
+    "technology",
+    "integration",
+    "datasheet",
+    "transcribed_on",
+    "method",
+    "values"
+  ],
+  "title": "DatasheetTranscription",
+  "type": "object"
+}
