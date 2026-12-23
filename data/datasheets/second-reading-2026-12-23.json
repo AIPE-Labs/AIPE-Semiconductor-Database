@@ -1,0 +1,1663 @@
+{
+ "schema": "aipe-datasheet-second-reading/0.1",
+ "on": "2026-12-23",
+ "seed": 20261223,
+ "method": "random.Random(seed).sample over the sorted keys of the retrieved datasheets outside the pilot, per maker (infineon, mitsubishi, onsemi, rohm, wolfspeed) and scope (SiC module, IGBT discrete, IGBT module) in that order; 20 % each, rounded, at least one",
+ "reader": "automated second reader that saw the rendered datasheet pages, the field list and the transcription rules, not the transcription",
+ "per_group": {
+  "infineon|SiC module": {
+   "retrieved": 80,
+   "sampled": 16
+  },
+  "infineon|IGBT discrete": {
+   "retrieved": 133,
+   "sampled": 27
+  },
+  "infineon|IGBT module": {
+   "retrieved": 79,
+   "sampled": 16
+  },
+  "mitsubishi|SiC module": {
+   "retrieved": 13,
+   "sampled": 3
+  },
+  "mitsubishi|IGBT module": {
+   "retrieved": 33,
+   "sampled": 7
+  },
+  "onsemi|SiC module": {
+   "retrieved": 28,
+   "sampled": 6
+  },
+  "onsemi|IGBT discrete": {
+   "retrieved": 34,
+   "sampled": 7
+  },
+  "onsemi|IGBT module": {
+   "retrieved": 5,
+   "sampled": 1
+  },
+  "rohm|SiC module": {
+   "retrieved": 3,
+   "sampled": 1
+  },
+  "rohm|IGBT discrete": {
+   "retrieved": 21,
+   "sampled": 4
+  },
+  "wolfspeed|SiC module": {
+   "retrieved": 53,
+   "sampled": 11
+  }
+ },
+ "pilot": [
+  "infineon-ff11mr12w2m1h-b70",
+  "infineon-ff300r12me7-b11",
+  "infineon-fp100r12n2t7",
+  "infineon-fs13mr12w2m1h-b70",
+  "mitsubishi-cm100dy-24t",
+  "mitsubishi-fmf400bx-24b",
+  "onsemi-nxh006p120m3f1pg",
+  "onsemi-nxh800h120l7qdsg",
+  "rohm-bsm300d12p4g101",
+  "wolfspeed-cab530m12bm3",
+  "wolfspeed-ccb021m12fm3"
+ ],
+ "totals": {
+  "datasheets": 110,
+  "of_which_pilot": 11,
+  "values_compared": 6952,
+  "values_agreed": 6823,
+  "datasheets_without_difference": 59,
+  "element_compared": 4589,
+  "element_agreed": 4519
+ },
+ "note": "A difference is a value present in one reading only, in another column, or filed under another quantity of the field list (for example a diode forward voltage under vf or vf_diode, a second junction temperature limit). None was a different number read from the same cell. Datasheets with a difference stay machine_transcribed; the differences are listed here and were not resolved. The element (transistor, diode, module ...) was compared for the values both readings hold; a disagreement of element alone does not count as a difference of value and is not listed per datasheet.",
+ "datasheets": {
+  "infineon-df17mr12w1m1hf-b68": {
+   "compared": 102,
+   "agreed": 90,
+   "differences": [
+    {
+     "quantity": "vsd",
+     "statistic": "typ",
+     "transcription_only": [
+      1.4,
+      1.7,
+      1.85,
+      0.95,
+      0.95
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "vsd",
+     "statistic": "max",
+     "transcription_only": [
+      1.85
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "vf_diode",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      1.4,
+      1.7,
+      1.85,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "quantity": "vf_diode",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      1.85
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-df4-19mr20w3m1hf-b11": {
+   "compared": 70,
+   "agreed": 62,
+   "differences": [
+    {
+     "quantity": "vf",
+     "statistic": "typ",
+     "transcription_only": [
+      1.5,
+      2.17,
+      2.67
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "vf",
+     "statistic": "max",
+     "transcription_only": [
+      1.85
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "vf_diode",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      1.5,
+      2.17,
+      2.67
+     ]
+    },
+    {
+     "quantity": "vf_diode",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      1.85
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-f3l11mr12w2m1hp-b19": {
+   "compared": 115,
+   "agreed": 115,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-f4-10mr20w3m1h-b11": {
+   "compared": 78,
+   "agreed": 77,
+   "differences": [
+    {
+     "quantity": "id_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      120.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-f4-11mr12w2m1h-b70": {
+   "compared": 77,
+   "agreed": 77,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-f4-11mr12w3m1h-b11": {
+   "compared": 77,
+   "agreed": 77,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-f4-6mr20w3m1h-b11": {
+   "compared": 78,
+   "agreed": 77,
+   "differences": [
+    {
+     "quantity": "id_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      160.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-ff100r12w1t7e-b11": {
+   "compared": 69,
+   "agreed": 68,
+   "differences": [
+    {
+     "quantity": "vrrm",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      1200.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-ff11mr12w2m1h-b70": {
+   "compared": 60,
+   "agreed": 60,
+   "differences": [],
+   "pilot": true
+  },
+  "infineon-ff1600r12ip7": {
+   "compared": 76,
+   "agreed": 76,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ff1mr12mm1hw-b11": {
+   "compared": 77,
+   "agreed": 76,
+   "differences": [
+    {
+     "quantity": "rth_jhs",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      0.12
+     ]
+    }
+   ],
+   "temperature_differences": [
+    {
+     "quantity": "id_max",
+     "statistic": "max",
+     "value_si": 500.0,
+     "transcription": [
+      175.0
+     ],
+     "second_reading": [
+      50.0
+     ]
+    },
+    {
+     "quantity": "if_max",
+     "statistic": "max",
+     "value_si": 295.0,
+     "transcription": [
+      175.0
+     ],
+     "second_reading": [
+      25.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-ff200r12w2t7e-b11": {
+   "compared": 70,
+   "agreed": 70,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ff2400r12ip7": {
+   "compared": 76,
+   "agreed": 76,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ff2mr12km1hp": {
+   "compared": 57,
+   "agreed": 56,
+   "differences": [
+    {
+     "quantity": "id_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      420.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-ff300r12ke4-b2": {
+   "compared": 67,
+   "agreed": 67,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ff300r12kt4": {
+   "compared": 67,
+   "agreed": 67,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ff300r12me7-b11": {
+   "compared": 71,
+   "agreed": 71,
+   "differences": [],
+   "pilot": true
+  },
+  "infineon-ff3mr12km1h-s": {
+   "compared": 74,
+   "agreed": 73,
+   "differences": [
+    {
+     "quantity": "id_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      280.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-ff6mr12w2m1h-b70": {
+   "compared": 79,
+   "agreed": 79,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ff6mr12w2m1hp-b11": {
+   "compared": 79,
+   "agreed": 79,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ff6mr20w2m1h-b70": {
+   "compared": 77,
+   "agreed": 77,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ff750r12me7-b11": {
+   "compared": 71,
+   "agreed": 71,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ff900r12me7-b11": {
+   "compared": 71,
+   "agreed": 69,
+   "differences": [
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      3400.0
+     ]
+    },
+    {
+     "quantity": "vrrm",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      1200.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-ff900r12me7": {
+   "compared": 71,
+   "agreed": 69,
+   "differences": [
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      3400.0
+     ]
+    },
+    {
+     "quantity": "vrrm",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      1200.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-fp100r12n2t7": {
+   "compared": 140,
+   "agreed": 139,
+   "differences": [
+    {
+     "quantity": "if_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      100.0
+     ]
+    }
+   ],
+   "pilot": true
+  },
+  "infineon-fp17mr12w2m1h-b31": {
+   "compared": 90,
+   "agreed": 87,
+   "differences": [
+    {
+     "quantity": "vf_diode",
+     "statistic": "typ",
+     "transcription_only": [
+      0.95
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "if_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      50.0
+     ]
+    },
+    {
+     "quantity": "vf",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      0.95
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-fs100r12w2t7-b11": {
+   "compared": 69,
+   "agreed": 69,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-fs13mr12w2m1h-b70": {
+   "compared": 60,
+   "agreed": 60,
+   "differences": [],
+   "pilot": true
+  },
+  "infineon-fs13mr12w2m1h-c55": {
+   "compared": 60,
+   "agreed": 60,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-fs150r12n2t7-b54": {
+   "compared": 70,
+   "agreed": 70,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-fs150r12w3t7-b11": {
+   "compared": 68,
+   "agreed": 68,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-fs200r12w3t7-b11": {
+   "compared": 68,
+   "agreed": 67,
+   "differences": [
+    {
+     "quantity": "vrrm",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      1200.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-fs25r12w1t7p-b11": {
+   "compared": 65,
+   "agreed": 65,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-fs50r12kt4-b15": {
+   "compared": 70,
+   "agreed": 70,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-fs50r12w2t7-b11": {
+   "compared": 68,
+   "agreed": 68,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-fs55mr12w1m1h-b11": {
+   "compared": 62,
+   "agreed": 61,
+   "differences": [
+    {
+     "quantity": "id_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      15.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-igb03n120s7": {
+   "compared": 40,
+   "agreed": 40,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-igb15n120s7": {
+   "compared": 40,
+   "agreed": 40,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-igb15n65s5": {
+   "compared": 52,
+   "agreed": 52,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-igp20n65f5": {
+   "compared": 51,
+   "agreed": 51,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-igp20n65h5": {
+   "compared": 51,
+   "agreed": 51,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-igp40n65f5": {
+   "compared": 52,
+   "agreed": 52,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-igw50n65f5": {
+   "compared": 51,
+   "agreed": 51,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-igz100n65h5": {
+   "compared": 39,
+   "agreed": 39,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ihw30n65r6": {
+   "compared": 60,
+   "agreed": 56,
+   "differences": [
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      448.15
+     ]
+    },
+    {
+     "quantity": "ir",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      4e-05
+     ]
+    },
+    {
+     "quantity": "ir",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      0.001
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-ika08n65f5": {
+   "compared": 71,
+   "agreed": 71,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ikb40n65eh5": {
+   "compared": 72,
+   "agreed": 72,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ikp40n65f5": {
+   "compared": 72,
+   "agreed": 72,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ikq120n120cs7": {
+   "compared": 60,
+   "agreed": 60,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ikq120n65eh7": {
+   "compared": 58,
+   "agreed": 58,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ikq75n120ch7": {
+   "compared": 58,
+   "agreed": 58,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ikq75n120cs7": {
+   "compared": 60,
+   "agreed": 55,
+   "differences": [
+    {
+     "quantity": "isc",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      450.0
+     ]
+    },
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      448.15
+     ]
+    },
+    {
+     "quantity": "pd_max_diode",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      356.0,
+      178.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-ikw40n120cs6": {
+   "compared": 52,
+   "agreed": 52,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ikw40n65wr5": {
+   "compared": 53,
+   "agreed": 51,
+   "differences": [
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      448.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-ikw50n120cs7": {
+   "compared": 63,
+   "agreed": 59,
+   "differences": [
+    {
+     "quantity": "ir",
+     "statistic": "max",
+     "transcription_only": [
+      4e-05
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "ir",
+     "statistic": "typ",
+     "transcription_only": [
+      0.004
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      448.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-ikw50n65rh5": {
+   "compared": 62,
+   "agreed": 60,
+   "differences": [
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      448.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-ikw75n65el5": {
+   "compared": 54,
+   "agreed": 54,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ikw75n65et7": {
+   "compared": 76,
+   "agreed": 74,
+   "differences": [
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      448.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-ikwh100n65eh7": {
+   "compared": 58,
+   "agreed": 56,
+   "differences": [
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      448.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "infineon-iky40n120cs6": {
+   "compared": 51,
+   "agreed": 51,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ikza50n120ch7": {
+   "compared": 58,
+   "agreed": 58,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ikza50n65ss5": {
+   "compared": 62,
+   "agreed": 62,
+   "differences": [],
+   "pilot": false
+  },
+  "infineon-ikza75n65ss5": {
+   "compared": 62,
+   "agreed": 61,
+   "differences": [
+    {
+     "quantity": "vrrm",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      650.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "mitsubishi-cm100dy-24t": {
+   "compared": 54,
+   "agreed": 51,
+   "differences": [
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "typ",
+     "transcription_only": [
+      4000.0
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      4000.0
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": true
+  },
+  "mitsubishi-cm1800dw-24me": {
+   "compared": 59,
+   "agreed": 58,
+   "differences": [
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "mitsubishi-cm225dx-24t": {
+   "compared": 57,
+   "agreed": 55,
+   "differences": [
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    },
+    {
+     "quantity": "vce_sat",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      17.5
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "mitsubishi-cm225dx-24t1": {
+   "compared": 57,
+   "agreed": 56,
+   "differences": [
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "mitsubishi-cm300dy-24t": {
+   "compared": 53,
+   "agreed": 52,
+   "differences": [
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "mitsubishi-cm600dx-24t1": {
+   "compared": 58,
+   "agreed": 51,
+   "differences": [
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "max",
+     "transcription_only": [
+      2500.0
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      2500.0
+     ]
+    },
+    {
+     "quantity": "r_lead",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      0.00075
+     ]
+    },
+    {
+     "quantity": "ntc_r25",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      4850.0
+     ]
+    },
+    {
+     "quantity": "ntc_r25",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      5000.0
+     ]
+    },
+    {
+     "quantity": "ntc_r25",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      5150.0
+     ]
+    },
+    {
+     "quantity": "ntc_b",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      3375.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "mitsubishi-cm800dx-24t1": {
+   "compared": 57,
+   "agreed": 56,
+   "differences": [
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "mitsubishi-cmh600du-24nfh": {
+   "compared": 40,
+   "agreed": 40,
+   "differences": [],
+   "pilot": false
+  },
+  "mitsubishi-fmf300e3xz-34b": {
+   "compared": 64,
+   "agreed": 62,
+   "differences": [
+    {
+     "quantity": "qc",
+     "statistic": "typ",
+     "transcription_only": [
+      2e-06
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "mitsubishi-fmf400bx-24b": {
+   "compared": 63,
+   "agreed": 53,
+   "differences": [
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "typ",
+     "transcription_only": [
+      5000.0
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "vds_on",
+     "statistic": "typ",
+     "transcription_only": [
+      1.65,
+      2.1,
+      2.2,
+      1.35,
+      1.8,
+      1.9
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "vds_on",
+     "statistic": "max",
+     "transcription_only": [
+      2.3
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      5000.0
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": true
+  },
+  "mitsubishi-fmf600dxz-24b": {
+   "compared": 63,
+   "agreed": 62,
+   "differences": [
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "mitsubishi-fmf800dxza-24b": {
+   "compared": 63,
+   "agreed": 62,
+   "differences": [
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "onsemi-fgaf40s65aq": {
+   "compared": 63,
+   "agreed": 62,
+   "differences": [
+    {
+     "quantity": "ic_pulse_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      160.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "onsemi-fgh40t120smd": {
+   "compared": 52,
+   "agreed": 50,
+   "differences": [
+    {
+     "quantity": "vges_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      30.0
+     ]
+    },
+    {
+     "quantity": "vbr_ces",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      1200.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "onsemi-fgh4l40t120swd": {
+   "compared": 76,
+   "agreed": 72,
+   "differences": [
+    {
+     "quantity": "trr",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      116.68,
+      192.54,
+      238.9,
+      287.47
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "onsemi-fghl40t65lqdt": {
+   "compared": 75,
+   "agreed": 74,
+   "differences": [
+    {
+     "quantity": "ic_pulse_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      160.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "onsemi-fghl50t65mqdt": {
+   "compared": 75,
+   "agreed": 75,
+   "differences": [],
+   "pilot": false
+  },
+  "onsemi-fgy4l140t120swd": {
+   "compared": 77,
+   "agreed": 77,
+   "differences": [],
+   "pilot": false
+  },
+  "onsemi-fgy60t120swd": {
+   "compared": 76,
+   "agreed": 76,
+   "differences": [],
+   "pilot": false
+  },
+  "onsemi-nxh006p120m3f1pg": {
+   "compared": 48,
+   "agreed": 46,
+   "differences": [
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "typ",
+     "transcription_only": [
+      4800.0
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      4800.0
+     ]
+    }
+   ],
+   "pilot": true
+  },
+  "onsemi-nxh006p120m3f2pthg": {
+   "compared": 49,
+   "agreed": 47,
+   "differences": [
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "onsemi-nxh010p120m3f1ptg": {
+   "compared": 50,
+   "agreed": 48,
+   "differences": [
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "onsemi-nxh011f120m3f2pthg": {
+   "compared": 49,
+   "agreed": 47,
+   "differences": [
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "onsemi-nxh015f120m3f1ptg": {
+   "compared": 52,
+   "agreed": 49,
+   "differences": [
+    {
+     "quantity": "igss",
+     "statistic": "min",
+     "transcription_only": [
+      -2e-06
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "onsemi-nxh022s120m3f1ptg": {
+   "compared": 50,
+   "agreed": 48,
+   "differences": [
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "onsemi-nxh040p120mnf1ptg": {
+   "compared": 52,
+   "agreed": 50,
+   "differences": [
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    },
+    {
+     "quantity": "tj_max",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      423.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "onsemi-nxh160t120l2q2f2s1g": {
+   "compared": 127,
+   "agreed": 126,
+   "differences": [
+    {
+     "quantity": "tj_min",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      233.15
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "onsemi-nxh800h120l7qdsg": {
+   "compared": 66,
+   "agreed": 64,
+   "differences": [
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "typ",
+     "transcription_only": [
+      3400.0
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      3400.0
+     ]
+    }
+   ],
+   "pilot": true
+  },
+  "rohm-bsm300d12p4g101": {
+   "compared": 44,
+   "agreed": 37,
+   "differences": [
+    {
+     "quantity": "vds_on",
+     "statistic": "typ",
+     "transcription_only": [
+      1.2,
+      1.9,
+      2.2
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "vds_on",
+     "statistic": "max",
+     "transcription_only": [
+      1.6,
+      2.9
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "typ",
+     "transcription_only": [
+      2500.0
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      2500.0
+     ]
+    }
+   ],
+   "pilot": true
+  },
+  "rohm-bst400d12p4a101": {
+   "compared": 48,
+   "agreed": 45,
+   "differences": [
+    {
+     "quantity": "if_pulse_max",
+     "statistic": "max",
+     "transcription_only": [
+      788.0
+     ],
+     "second_reading_only": []
+    },
+    {
+     "quantity": "ifsm",
+     "statistic": "max",
+     "transcription_only": [],
+     "second_reading_only": [
+      788.0
+     ]
+    },
+    {
+     "quantity": "v_isolation_rms",
+     "statistic": "min",
+     "transcription_only": [],
+     "second_reading_only": [
+      4200.0
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "rohm-rgtv00tk65d": {
+   "compared": 53,
+   "agreed": 53,
+   "differences": [],
+   "pilot": false
+  },
+  "rohm-rgtv60tk65": {
+   "compared": 38,
+   "agreed": 38,
+   "differences": [],
+   "pilot": false
+  },
+  "rohm-rgtv80tk65": {
+   "compared": 38,
+   "agreed": 38,
+   "differences": [],
+   "pilot": false
+  },
+  "rohm-rgw80tk65": {
+   "compared": 37,
+   "agreed": 37,
+   "differences": [],
+   "pilot": false
+  },
+  "wolfspeed-cab004a12gm4": {
+   "compared": 61,
+   "agreed": 61,
+   "differences": [],
+   "pilot": false
+  },
+  "wolfspeed-cab3r5m12dm4": {
+   "compared": 51,
+   "agreed": 51,
+   "differences": [],
+   "pilot": false
+  },
+  "wolfspeed-cab525f12xm3": {
+   "compared": 52,
+   "agreed": 51,
+   "differences": [
+    {
+     "quantity": "rth_jhs",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      0.145
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "wolfspeed-cab530m12bm3": {
+   "compared": 54,
+   "agreed": 54,
+   "differences": [],
+   "pilot": true
+  },
+  "wolfspeed-cab760m12hm3": {
+   "compared": 54,
+   "agreed": 52,
+   "differences": [
+    {
+     "quantity": "r_lead",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      106.5,
+      126.3
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "wolfspeed-cas175m12bm3": {
+   "compared": 59,
+   "agreed": 59,
+   "differences": [],
+   "pilot": false
+  },
+  "wolfspeed-cbb010a12fm4": {
+   "compared": 61,
+   "agreed": 61,
+   "differences": [],
+   "pilot": false
+  },
+  "wolfspeed-cbb011m12gm4": {
+   "compared": 61,
+   "agreed": 61,
+   "differences": [],
+   "pilot": false
+  },
+  "wolfspeed-ccb021m12fm3": {
+   "compared": 61,
+   "agreed": 61,
+   "differences": [],
+   "pilot": true
+  },
+  "wolfspeed-clb800m12hm3p": {
+   "compared": 41,
+   "agreed": 39,
+   "differences": [
+    {
+     "quantity": "r_lead",
+     "statistic": "typ",
+     "transcription_only": [],
+     "second_reading_only": [
+      106.5,
+      126.3
+     ]
+    }
+   ],
+   "pilot": false
+  },
+  "wolfspeed-has175m12bm3": {
+   "compared": 59,
+   "agreed": 59,
+   "differences": [],
+   "pilot": false
+  },
+  "wolfspeed-has310m17bm3": {
+   "compared": 59,
+   "agreed": 59,
+   "differences": [],
+   "pilot": false
+  },
+  "wolfspeed-was350m12bm3": {
+   "compared": 59,
+   "agreed": 59,
+   "differences": [],
+   "pilot": false
+  }
+ }
+}

@@ -1,0 +1,1239 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: Infineon
+part_number: IKW75N65RH5
+technology: IGBT
+integration: discrete
+package: PG-TO247-3
+configuration: single switch (IGBT with antiparallel diode)
+datasheet:
+  url: https://www.infineon.com/assets/row/public/documents/24/49/infineon-ikw75n65rh5-datasheet-en.pdf
+  document_id: IFX-AAL366-003
+  revision: Revision 1.10
+  date: '2022-09-22'
+  pages: 16
+  sha256: d9aa3ee15e936451c6cfa872cc164f034564b5d8ddd093c5b0aaf97884c13d4b
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: rth_ja
+  symbol: Rth(j-a)
+  max: 40
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 1 Characteristic values
+  note: Row "Thermal resistance, junction-ambient"
+- quantity: vces_max
+  symbol: VCE
+  max: 650
+  unit: V
+  conditions: {}
+  conditions_printed: Tvj ≥ 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: The bound stays in conditions_printed
+- quantity: ic_max
+  symbol: IC
+  max: 80
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: limited by bondwire, Tc = 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "DC collector current, limited by Tvjmax"; the cell "limited by bondwire" spans both temperatures
+- quantity: ic_max
+  symbol: IC
+  max: 75
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: limited by bondwire, Tc = 100 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "DC collector current, limited by Tvjmax"; the cell "limited by bondwire" spans both temperatures
+- quantity: ic_pulse_max
+  symbol: ICpulse
+  max: 300
+  unit: A
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "Pulsed collector current, tp limited by Tvjmax"; no test condition printed
+- quantity: vges_max
+  symbol: VGE
+  max: 20
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "Gate-emitter voltage"; printed as ±20
+- quantity: vges_max
+  symbol: VGE
+  max: 30
+  unit: V
+  conditions: {}
+  conditions_printed: tp ≤ 10 µs, D < 0.01
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "Transient gate-emitter voltage"; printed as ±30
+  flags:
+  - transient_rating
+- quantity: pd_max
+  symbol: Ptot
+  max: 395
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tc = 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: IGBT table
+- quantity: pd_max
+  symbol: Ptot
+  max: 198
+  unit: W
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Tc = 100 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: IGBT table
+- quantity: vce_sat
+  symbol: VCEsat
+  typ: 1.65
+  max: 2.1
+  unit: V
+  conditions:
+    collector_current:
+      value: 75
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IC = 75 A, VGE = 15 V, Tvj = 25 °C
+  locator:
+    page: 3
+    table: Table 3 Characteristic values
+- quantity: vce_sat
+  symbol: VCEsat
+  typ: 1.85
+  unit: V
+  conditions:
+    collector_current:
+      value: 75
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IC = 75 A, VGE = 15 V, Tvj = 125 °C
+  locator:
+    page: 3
+    table: Table 3 Characteristic values
+- quantity: vce_sat
+  symbol: VCEsat
+  typ: 1.95
+  unit: V
+  conditions:
+    collector_current:
+      value: 75
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IC = 75 A, VGE = 15 V, Tvj = 175 °C
+  locator:
+    page: 3
+    table: Table 3 Characteristic values
+- quantity: vge_th
+  symbol: VGEth
+  min: 3.2
+  typ: 4
+  max: 4.8
+  unit: V
+  conditions:
+    collector_current:
+      value: 0.75
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IC = 0.75 mA, VCE = VGE; Note below Table 5 (page 6): Electrical Characteristic at Tvj = 25°C, unless otherwise specified.'
+  locator:
+    page: 3
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: ices
+  symbol: ICES
+  max: 1000
+  unit: µA
+  conditions:
+    collector_emitter_voltage:
+      value: 650
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 650 V, VGE = 0 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: ices
+  symbol: ICES
+  typ: 2500
+  unit: µA
+  conditions:
+    collector_emitter_voltage:
+      value: 650
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VCE = 650 V, VGE = 0 V, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  note: Printed in the Typ. column (checked on the page image)
+- quantity: ices
+  symbol: ICES
+  max: 30
+  unit: µA
+  conditions:
+    collector_emitter_voltage:
+      value: 480
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 480 V, VGE = 0 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  note: Second row "Zero gate-voltage collector current", at VCE = 480 V
+- quantity: iges
+  symbol: IGES
+  max: 100
+  unit: nA
+  conditions:
+    collector_emitter_voltage:
+      value: 0
+      unit: V
+    gate_voltage:
+      value: 20
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE = 0 V, VGE = 20 V; Note below Table 5 (page 6): Electrical Characteristic at Tvj = 25°C, unless otherwise specified.'
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: cies
+  symbol: Cies
+  typ: 4000
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 25
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 250
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE = 25 V, VGE = 0 V, f = 250 kHz; Note below Table 5 (page 6): Electrical Characteristic at Tvj = 25°C, unless otherwise specified.'
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: coes
+  symbol: Coes
+  typ: 460
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 25
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 250
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE = 25 V, VGE = 0 V, f = 250 kHz; Note below Table 5 (page 6): Electrical Characteristic at Tvj = 25°C, unless otherwise specified.'
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: cres
+  symbol: Cres
+  typ: 15
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 25
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 250
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE = 25 V, VGE = 0 V, f = 250 kHz; Note below Table 5 (page 6): Electrical Characteristic at Tvj = 25°C, unless otherwise specified.'
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: qg_total
+  symbol: QG
+  typ: 168
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 520
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IC = 75 A, VGE = 15 V, VCC = 520 V; Note below Table 5 (page 6): Electrical Characteristic at Tvj = 25°C, unless otherwise specified.'
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_on
+  symbol: td(on)
+  typ: 26
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 37.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 25 °C, IC = 37.5 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: td_on
+  symbol: td(on)
+  typ: 26
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 7.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 25 °C, IC = 7.5 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: td_on
+  symbol: td(on)
+  typ: 24
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 150
+      unit: °C
+    collector_current:
+      value: 37.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 150 °C, IC = 37.5 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: td_on
+  symbol: td(on)
+  typ: 20
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 150
+      unit: °C
+    collector_current:
+      value: 7.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 150 °C, IC = 7.5 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: tr
+  symbol: tr
+  typ: 9
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 37.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 25 °C, IC = 37.5 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: tr
+  symbol: tr
+  typ: 3
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 7.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 25 °C, IC = 7.5 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: tr
+  symbol: tr
+  typ: 12
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 150
+      unit: °C
+    collector_current:
+      value: 37.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 150 °C, IC = 37.5 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: tr
+  symbol: tr
+  typ: 5
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 150
+      unit: °C
+    collector_current:
+      value: 7.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 150 °C, IC = 7.5 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: td_off
+  symbol: td(off)
+  typ: 180
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 37.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 25 °C, IC = 37.5 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: td_off
+  symbol: td(off)
+  typ: 220
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 7.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 25 °C, IC = 7.5 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: td_off
+  symbol: td(off)
+  typ: 205
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 150
+      unit: °C
+    collector_current:
+      value: 37.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 150 °C, IC = 37.5 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: td_off
+  symbol: td(off)
+  typ: 240
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 150
+      unit: °C
+    collector_current:
+      value: 7.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 150 °C, IC = 7.5 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: tf
+  symbol: tf
+  typ: 15
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 37.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 25 °C, IC = 37.5 A
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+- quantity: tf
+  symbol: tf
+  typ: 35
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 7.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 25 °C, IC = 7.5 A
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+- quantity: tf
+  symbol: tf
+  typ: 18
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 150
+      unit: °C
+    collector_current:
+      value: 37.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 150 °C, IC = 37.5 A
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+- quantity: tf
+  symbol: tf
+  typ: 40
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 150
+      unit: °C
+    collector_current:
+      value: 7.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 150 °C, IC = 7.5 A
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+- quantity: eon
+  symbol: Eon
+  typ: 0.36
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 37.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 25 °C, IC = 37.5 A
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+- quantity: eon
+  symbol: Eon
+  typ: 0.07
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 7.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 25 °C, IC = 7.5 A
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+- quantity: eon
+  symbol: Eon
+  typ: 0.45
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 150
+      unit: °C
+    collector_current:
+      value: 37.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 150 °C, IC = 37.5 A
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+- quantity: eon
+  symbol: Eon
+  typ: 0.09
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 150
+      unit: °C
+    collector_current:
+      value: 7.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 150 °C, IC = 7.5 A
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.3
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 37.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 25 °C, IC = 37.5 A
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.08
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 7.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 25 °C, IC = 7.5 A
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.4
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 150
+      unit: °C
+    collector_current:
+      value: 37.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 150 °C, IC = 37.5 A
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.11
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance_on:
+      value: 9
+      unit: Ω
+    gate_resistance_off:
+      value: 9
+      unit: Ω
+    stray_inductance:
+      value: 30
+      unit: nH
+    junction_temperature:
+      value: 150
+      unit: °C
+    collector_current:
+      value: 7.5
+      unit: A
+  conditions_printed: VCC = 400 V, VGE = 15 V, RGon = 9 Ω, RGoff = 9 Ω, Lσ = 30 nH, Cσ = 30 pF, Tvj = 150 °C, IC = 7.5 A
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+- quantity: rth_jc
+  symbol: Rth(j-c)
+  max: 0.38
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+  note: Row "IGBT thermal resistance, junction-case"
+- quantity: tj_min
+  symbol: Tvj
+  min: -40
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+  note: Row "Operating junction temperature" of the IGBT table, Min. column
+- quantity: tj_max
+  symbol: Tvj
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+  note: Row "Operating junction temperature" of the IGBT table, Max. column
+- quantity: vrrm
+  symbol: VRRM
+  max: 650
+  unit: V
+  conditions: {}
+  conditions_printed: Tvj ≥ 25 °C
+  locator:
+    page: 6
+    table: Table 4 Maximum rated values
+  note: Antiparallel diode; the bound stays in conditions_printed
+- quantity: if_max
+  symbol: IF
+  max: 45.7
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tc = 25 °C
+  locator:
+    page: 6
+    table: Table 4 Maximum rated values
+  note: Antiparallel diode; row "Diode forward current, limited by Tvjmax"
+- quantity: if_max
+  symbol: IF
+  max: 30.7
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Tc = 100 °C
+  locator:
+    page: 6
+    table: Table 4 Maximum rated values
+  note: Antiparallel diode; row "Diode forward current, limited by Tvjmax"
+- quantity: if_pulse_max
+  symbol: IFpulse
+  max: 112.5
+  unit: A
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 6
+    table: Table 4 Maximum rated values
+  note: 'Antiparallel diode; row "Diode pulsed current, tp limited by Tvjmax"; no test condition printed; footnote 1): Pulse current level depends on Tvj of diode chip, see also Fig. "Maximum pulse current as a function of junction temperature"'
+- quantity: vf_diode
+  symbol: VF
+  typ: 1.35
+  max: 1.5
+  unit: V
+  conditions:
+    forward_current:
+      value: 30
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IF = 30 A, Tvj = 25 °C
+  locator:
+    page: 6
+    table: Table 5 Characteristic values
+- quantity: vf_diode
+  symbol: VF
+  typ: 1.55
+  unit: V
+  conditions:
+    forward_current:
+      value: 30
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IF = 30 A, Tvj = 125 °C
+  locator:
+    page: 6
+    table: Table 5 Characteristic values
+- quantity: vf_diode
+  symbol: VF
+  typ: 1.65
+  unit: V
+  conditions:
+    forward_current:
+      value: 30
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IF = 30 A, Tvj = 175 °C
+  locator:
+    page: 6
+    table: Table 5 Characteristic values
+- quantity: rth_jc_diode
+  symbol: Rth(j-c)
+  max: 1.2
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 6
+    table: Table 5 Characteristic values
+  note: Row "Diode thermal resistance, junction-case"
+absent:
+- quantity: qrr
+  reason: not_stated_in_source
+  note: The co-packed diode is a CoolSiC (SiC Schottky) diode; no table prints reverse recovery values; the document was searched for Qrr / QC
+- quantity: trr
+  reason: not_stated_in_source
+  note: The co-packed diode is a CoolSiC (SiC Schottky) diode; no table prints reverse recovery values; the document was searched for trr
+- quantity: irrm
+  reason: not_stated_in_source
+  note: The co-packed diode is a CoolSiC (SiC Schottky) diode; no table prints reverse recovery values; the document was searched for Irrm
+- quantity: err
+  reason: not_stated_in_source
+  note: The co-packed diode is a CoolSiC (SiC Schottky) diode; no table prints reverse recovery values; the document was searched for Erec / Err
+notes:
+- 'IGBT co-packed with an antiparallel diode (printed as "half-rated 6th generation CoolSiC diode"); both are transcribed (diode: vrrm, if_max, if_pulse_max, vf_diode, rth_jc_diode).'
+- 'Printed in tables but not transcribed because the format has no quantity key or no way to tell them from the IGBT value: internal emitter inductance LE (typ 13.0 nH), storage temperature Tstg (-55 / 150 °C), soldering temperature (max 260 °C), mounting torque M (max 0.6 Nm), turn-off safe operating area current (300 A at VCE ≤ 650 V, tp = 1 µs, Tvj ≤ 175 °C), total switching energy Ets (typ 0.66 / 0.15 mJ at 25 °C and 0.85 / 0.2 mJ at 150 °C for IC = 37.5 / 7.5 A), diode operating junction temperature (-40 / 175 °C, Table 5, same as the IGBT row). Transconductance gfs (typ 105 S at IC = 75 A, VCE = 20 V) has no unit in the record format (rule 25).'
+- Where a characteristic row prints no temperature, the note "Electrical Characteristic at Tvj = 25°C, unless otherwise specified." (page 6) is appended to conditions_printed after a semicolon and structured with the flag conditions_inherited_from_header.
+- The switching rows print "VGE = 15 V" only (no off level) and are tested at IC = 37.5 A and 7.5 A, not at the nominal 75 A. VCC of the switching rows and of the gate charge is entered as dc_bus_voltage; the printed Lσ = 30 nH is stray_inductance, Cσ has no condition name.
+- 'ICES is printed for two voltages: 650 V (max 1000 µA at 25 °C, typ 2500 µA at 175 °C) and 480 V (max 30 µA at 25 °C).'
+- Bounds printed with ≤ or ≥ (Tvj ≥ 25 °C, tp ≤ 10 µs, VCC ≤ ..., tSC ≤ ...) stay in conditions_printed only.
+- The features list on page 1 states VCE = 650 V and IC = 75 A; the nominal current has no row in the maximum ratings and is not entered as a rating.

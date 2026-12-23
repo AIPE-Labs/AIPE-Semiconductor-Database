@@ -1,0 +1,1493 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: onsemi
+part_number: FGY60T120SWD
+technology: IGBT
+integration: discrete
+package: TO−247−3LD
+configuration: single switch with antiparallel diode
+datasheet:
+  url: https://www.onsemi.com/download/data-sheet/pdf/fgy60t120swd-d.pdf
+  document_id: FGY60T120SWD/D
+  revision: Rev. 2
+  date: August, 2024
+  pages: 9
+  sha256: 1e55b822387a9fce759d5cfa216ac7382b58c6a6f737000aad15f7c3db79951e
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: sample_checked
+  checks:
+    - kind: independent_machine_reread
+      "on": "2026-12-23"
+      by: "automated second reader that saw the rendered datasheet pages, the field list and the transcription rules, not the transcription"
+      scope: "all table values of the quantities in the field list; datasheet drawn at random (seed 20261223, 20 % per maker and scope)"
+      values_compared: 76
+      differences: 0
+      outcome: "no difference"
+values:
+- quantity: vces_max
+  symbol: VCES
+  max: 1200
+  unit: V
+  conditions: {}
+  conditions_printed: Collector−to−Emitter Voltage
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+- quantity: vges_max
+  symbol: VGES
+  max: 20
+  unit: V
+  conditions: {}
+  conditions_printed: Gate−to−Emitter Voltage ±20
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+  note: Printed as ±20.
+- quantity: vges_max
+  symbol: VGES
+  max: 30
+  unit: V
+  conditions: {}
+  conditions_printed: Transient Gate−to−Emitter Voltage ±30
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+  flags:
+  - transient_rating
+  note: Printed as ±30; no pulse condition is printed.
+- quantity: ic_max
+  symbol: IC
+  max: 105
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Collector Current, TC = 25°C (Note 1); Note 1: Value limit by bond wire'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+- quantity: ic_max
+  symbol: IC
+  max: 60
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Collector Current, TC = 100°C
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+- quantity: pd_max
+  symbol: PD
+  max: 635
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Power Dissipation, TC = 25°C
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+- quantity: pd_max
+  symbol: PD
+  max: 317
+  unit: W
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Power Dissipation, TC = 100°C
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+- quantity: ic_pulse_max
+  symbol: ICM
+  max: 240
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+    pulse_width:
+      value: 10
+      unit: µs
+  conditions_printed: 'Pulsed Collector Current, TC = 25°C, tP = 10 µs (Note 2); Note 2: Repetitive rating: Pulse width limited by max. Junction temperature'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+- quantity: if_max
+  symbol: IF
+  max: 120
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Diode Forward Current, TC = 25°C
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+  note: Antiparallel diode.
+- quantity: if_max
+  symbol: IF
+  max: 60
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Diode Forward Current, TC = 100°C
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+  note: Antiparallel diode.
+- quantity: if_pulse_max
+  symbol: IFM
+  max: 240
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+    pulse_width:
+      value: 10
+      unit: µs
+  conditions_printed: 'Pulsed Diode Maximum Forward Current, TC = 25°C, tP = 10 µs (Note 2); Note 2: Repetitive rating: Pulse width limited by max. Junction temperature'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+  note: Antiparallel diode.
+- quantity: tj_min
+  symbol: TJ, TSTG
+  min: -55
+  unit: °C
+  conditions: {}
+  conditions_printed: Operating Junction and Storage Temperature Range −55 to +175
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+- quantity: tj_max
+  symbol: TJ, TSTG
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: Operating Junction and Storage Temperature Range −55 to +175
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS (TJ = 25°C unless otherwise noted)
+- quantity: rth_jc
+  symbol: RθJC
+  value: 0.24
+  unit: °C/W
+  conditions: {}
+  conditions_printed: Thermal Resistance, Junction−to−Case for IGBT
+  locator:
+    page: 2
+    table: THERMAL CHARACTERISTICS
+  flags:
+  - single_value_column
+- quantity: rth_jc_diode
+  symbol: RθJC
+  value: 0.41
+  unit: °C/W
+  conditions: {}
+  conditions_printed: Thermal Resistance, Junction−to−Case for Diode
+  locator:
+    page: 2
+    table: THERMAL CHARACTERISTICS
+  flags:
+  - single_value_column
+  note: The symbol cell of this row is merged with the IGBT row (RθJC).
+- quantity: rth_ja
+  symbol: RθJA
+  value: 40
+  unit: °C/W
+  conditions: {}
+  conditions_printed: Thermal Resistance, Junction−to−Ambient
+  locator:
+    page: 2
+    table: THERMAL CHARACTERISTICS
+  flags:
+  - single_value_column
+- quantity: vbr_ces
+  symbol: BVCES
+  min: 1200
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    collector_current:
+      value: 5
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 0 V, IC = 5 mA; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: ices
+  symbol: ICES
+  max: 40
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 0 V, VCE = VCES; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: iges
+  symbol: IGES
+  max: 400
+  unit: nA
+  conditions:
+    gate_voltage:
+      value: 20
+      unit: V
+    collector_emitter_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 20 V, VCE = 0 V; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+  note: Printed as ±400.
+- quantity: vge_th
+  symbol: VGE(TH)
+  min: 5.6
+  typ: 6.55
+  max: 7.4
+  unit: V
+  conditions:
+    collector_current:
+      value: 60
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = VCE, IC = 60 mA; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: vce_sat
+  symbol: VCE(SAT)
+  min: 1.35
+  typ: 1.68
+  max: 2.0
+  unit: V
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 15 V, IC = 60 A, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted)
+- quantity: vce_sat
+  symbol: VCE(SAT)
+  typ: 2.25
+  unit: V
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 15 V, IC = 60 A, TJ = 175°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted)
+- quantity: cies
+  symbol: CIES
+  typ: 5093
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 30
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 0 V, VCE = 30 V, f = 1 MHz; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: coes
+  symbol: COES
+  typ: 193
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 30
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 0 V, VCE = 30 V, f = 1 MHz; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: cres
+  symbol: CRES
+  typ: 25.2
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 30
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 0 V, VCE = 30 V, f = 1 MHz; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qg_total
+  symbol: QG
+  typ: 174
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 15 V, IC = 60 A; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgs
+  symbol: QGE
+  typ: 43.4
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 15 V, IC = 60 A; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgd
+  symbol: QGC
+  typ: 65.1
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 15 V, IC = 60 A; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_on
+  symbol: td(on)
+  typ: 30.4
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 0/15 V, IC = 30 A, RG = 4.7 Ω, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: td_off
+  symbol: td(off)
+  typ: 146.4
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 0/15 V, IC = 30 A, RG = 4.7 Ω, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: tr
+  symbol: tr
+  typ: 15.2
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 0/15 V, IC = 30 A, RG = 4.7 Ω, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: tf
+  symbol: tf
+  typ: 68
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 0/15 V, IC = 30 A, RG = 4.7 Ω, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: eon
+  symbol: Eon
+  typ: 1.6
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 0/15 V, IC = 30 A, RG = 4.7 Ω, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.9
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 0/15 V, IC = 30 A, RG = 4.7 Ω, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: td_on
+  symbol: td(on)
+  typ: 31.2
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 0/15 V, IC = 60 A, RG = 4.7 Ω, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: td_off
+  symbol: td(off)
+  typ: 130
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 0/15 V, IC = 60 A, RG = 4.7 Ω, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: tr
+  symbol: tr
+  typ: 40.8
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 0/15 V, IC = 60 A, RG = 4.7 Ω, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: tf
+  symbol: tf
+  typ: 68.8
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 0/15 V, IC = 60 A, RG = 4.7 Ω, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: eon
+  symbol: Eon
+  typ: 4
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 0/15 V, IC = 60 A, RG = 4.7 Ω, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: eoff
+  symbol: Eoff
+  typ: 1.9
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 600 V, VGE = 0/15 V, IC = 60 A, RG = 4.7 Ω, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: td_on
+  symbol: td(on)
+  typ: 27.2
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 0/15 V, IC = 30 A, VCE = 600 V, RG = 4.7 Ω, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: td_off
+  symbol: td(off)
+  typ: 168
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 0/15 V, IC = 30 A, VCE = 600 V, RG = 4.7 Ω, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: tr
+  symbol: tr
+  typ: 16
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 0/15 V, IC = 30 A, VCE = 600 V, RG = 4.7 Ω, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: tf
+  symbol: tf
+  typ: 102.4
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 0/15 V, IC = 30 A, VCE = 600 V, RG = 4.7 Ω, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: eon
+  symbol: Eon
+  typ: 2.6
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 0/15 V, IC = 30 A, VCE = 600 V, RG = 4.7 Ω, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: eoff
+  symbol: Eoff
+  typ: 1.2
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 0/15 V, IC = 30 A, VCE = 600 V, RG = 4.7 Ω, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: td_on
+  symbol: td(on)
+  typ: 28.8
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 0/15 V, IC = 60 A, VCE = 600 V, RG = 4.7 Ω, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: td_off
+  symbol: td(off)
+  typ: 153.6
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 0/15 V, IC = 60 A, VCE = 600 V, RG = 4.7 Ω, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: tr
+  symbol: tr
+  typ: 38.4
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 0/15 V, IC = 60 A, VCE = 600 V, RG = 4.7 Ω, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: tf
+  symbol: tf
+  typ: 120
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 0/15 V, IC = 60 A, VCE = 600 V, RG = 4.7 Ω, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: eon
+  symbol: Eon
+  typ: 5.7
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 0/15 V, IC = 60 A, VCE = 600 V, RG = 4.7 Ω, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: eoff
+  symbol: Eoff
+  typ: 2.8
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 0/15 V, IC = 60 A, VCE = 600 V, RG = 4.7 Ω, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF IGBT (TJ = 25°C unless otherwise noted) / SWITCHING CHARACTERISTICS
+- quantity: vf_diode
+  symbol: VF
+  min: 1.62
+  typ: 1.91
+  max: 2.22
+  unit: V
+  conditions:
+    forward_current:
+      value: 60
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IF = 60 A, TJ = 25°C
+  locator:
+    page: 3
+    table: DIODE CHARACTERISTICS
+- quantity: vf_diode
+  symbol: VF
+  typ: 2
+  unit: V
+  conditions:
+    forward_current:
+      value: 60
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IF = 60 A, TJ = 175°C
+  locator:
+    page: 3
+    table: DIODE CHARACTERISTICS
+- quantity: trr
+  symbol: trr
+  typ: 143
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 30
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 30 A, dIF/dt = 1000 A/µs, TJ = 25°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: qrr
+  symbol: Qrr
+  typ: 2262
+  unit: nC
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 30
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 30 A, dIF/dt = 1000 A/µs, TJ = 25°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: err
+  symbol: Erec
+  typ: 0.7
+  unit: mJ
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 30
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 30 A, dIF/dt = 1000 A/µs, TJ = 25°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: irrm
+  symbol: IRRM
+  typ: 32
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 30
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 30 A, dIF/dt = 1000 A/µs, TJ = 25°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: trr
+  symbol: trr
+  typ: 200
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 60
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 60 A, dIF/dt = 1000 A/µs, TJ = 25°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: qrr
+  symbol: Qrr
+  typ: 3486
+  unit: nC
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 60
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 60 A, dIF/dt = 1000 A/µs, TJ = 25°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: err
+  symbol: Erec
+  typ: 1.1
+  unit: mJ
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 60
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 60 A, dIF/dt = 1000 A/µs, TJ = 25°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: irrm
+  symbol: IRRM
+  typ: 35
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 60
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 60 A, dIF/dt = 1000 A/µs, TJ = 25°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: trr
+  symbol: trr
+  typ: 221
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 30
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 30 A, dIF/dt = 1000 A/µs, TJ = 175°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: qrr
+  symbol: Qrr
+  typ: 4908
+  unit: nC
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 30
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 30 A, dIF/dt = 1000 A/µs, TJ = 175°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: err
+  symbol: Erec
+  typ: 1.7
+  unit: mJ
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 30
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 30 A, dIF/dt = 1000 A/µs, TJ = 175°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: irrm
+  symbol: IRRM
+  typ: 44
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 30
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 30 A, dIF/dt = 1000 A/µs, TJ = 175°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: trr
+  symbol: trr
+  typ: 334
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 60
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 60 A, dIF/dt = 1000 A/µs, TJ = 175°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: qrr
+  symbol: Qrr
+  typ: 8665
+  unit: nC
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 60
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 60 A, dIF/dt = 1000 A/µs, TJ = 175°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: err
+  symbol: Erec
+  typ: 3.1
+  unit: mJ
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 60
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 60 A, dIF/dt = 1000 A/µs, TJ = 175°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+- quantity: irrm
+  symbol: IRRM
+  typ: 52
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 60
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 60 A, dIF/dt = 1000 A/µs, TJ = 175°C
+  locator:
+    page: 3
+    table: DIODE SWITCHING CHARACTERISTIC, INDUCTIVE LOAD
+absent: []
+notes:
+- The summary table on page 1 prints BVCES 1200 V, VCE(SAT) 1.7 V, IC 60 A; the characteristics table prints VCE(SAT) typ 1.68 V at 25°C, which is the value entered.
+- The maximum-ratings header prints "TJ = 25°C unless otherwise noted"; it is not structured on rating rows. The header temperature of the electrical characteristics is structured on rows that print no temperature of their own.
+- 'Printed in tables but without a quantity key, not transcribed: storage temperature (same row as TJ, −55 to +175 °C), TL = 260 °C, ΔBVCES/ΔTJ = 1225 mV/°C typ (no test condition printed), Ets = 2.6 mJ and 5.8 mJ (TJ = 25°C, IC = 30 A and 60 A), 3.8 mJ and 8.5 mJ (TJ = 175°C, IC = 30 A and 60 A).'
+- In the gate-charge rows the printed VCE = 600 V is structured as dc_bus_voltage..
+- The title names the part "Non-SCR"; no short-circuit withstand rating and no internal gate resistance are printed. Only the collector-current row at TC = 25°C carries Note 1 (bond wire); the diode-current row does not.
+- The text layer prints µ as "m", Ω as "W" and θ as "q"; units (µA, µs, A/µs, Ω) were read from the rendered pages 1 to 3. In the text layer the Min/Typ/Max columns collapse (empty cells are blank); the columns were read from the rendered pages 2 and 3.

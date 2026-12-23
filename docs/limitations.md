@@ -8,8 +8,9 @@
   simulator/XSD validation is claimed.
 - Ratings, capacitance, gate charge, SOA, reliability and internal module connectivity remain unknown in the
   canonical corpus; unreviewed datasheet candidates carry some of them for 19 parts, and the datasheet tier
-  for 501 parts, 484 of them discrete SiC MOSFETs (machine-transcribed; no person has checked any; curves
-  printed as figures are not digitised; 59 of the 163 canonical records are linked to a datasheet record).
+  for 998 datasheets (SiC MOSFET and IGBT, discretes and modules; machine-transcribed; no person has checked any; curves
+  printed as figures are not digitised; 88 datasheet records are linked to a canonical record of the same part).
+  Module values keep the basis the datasheet prints (per switch, per module, not stated) and are not converted.
   Screening does not read the datasheet tier yet. Synthetic fixtures
   exercise other technology schemas only.
 - 1D and N-D linear interpolation, Cauer/Foster thermal responses and a DAB switch loss evaluator are

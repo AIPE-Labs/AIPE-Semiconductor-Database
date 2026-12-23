@@ -1,0 +1,621 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: Mitsubishi Electric
+part_number: CMH100DY-24NFH
+technology: IGBT
+integration: module
+package: insulated type, flat base type, copper base plate
+topology: dual switch (Half-Bridge)
+switch_count: 2
+datasheet:
+  url: https://www.mitsubishielectric.com/semiconductors/powerdevices/datasheets/sic/cmh100dy-24nfh_e.pdf
+  date: December 2020
+  pages: 9
+  sha256: 2d87ea35559b91689b059ccab1f86194581df61320204a4086e0d1e79b3574a0
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vces_max
+  symbol: VCES
+  max: 1200
+  unit: V
+  conditions_printed: 'G-E short-circuited; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+- quantity: vges_max
+  symbol: VGES
+  max: 20
+  unit: V
+  conditions_printed: 'C-E short-circuited; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  note: printed as ± 20
+- quantity: ic_max
+  symbol: IC
+  max: 100
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'DC, TC=25 °C (Note2, 4); header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+- quantity: ic_pulse_max
+  symbol: ICRM
+  max: 200
+  unit: A
+  conditions_printed: 'Pulse, Repetitive (Note3); header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+- quantity: pd_max
+  symbol: Ptot
+  max: 730
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'TC=25 °C (Note2, 4); header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+- quantity: if_max
+  symbol: IE
+  max: 100
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'DC, TC=25 °C (Note2, 4); header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: diode
+  basis: per_arm
+  note: emitter current of the anti-parallel diode (Note1 on the symbol)
+- quantity: if_pulse_max
+  symbol: IERM
+  max: 200
+  unit: A
+  conditions_printed: 'Pulse, Repetitive (Note3); header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: diode
+  basis: per_arm
+  note: emitter current of the anti-parallel diode (Note1 on the symbol)
+- quantity: v_isolation_rms
+  symbol: Visol
+  value: 4000
+  unit: V
+  conditions:
+    measurement_frequency:
+      value: 60
+      unit: Hz
+    test_duration:
+      value: 1
+      unit: min
+  conditions_printed: 'Terminals to base plate, RMS, f=60 Hz, AC 1 min; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: module
+  basis: not_stated
+  flags:
+  - single_value_column
+  note: printed in the Rating column; terminals to base plate, a value of the whole module
+- quantity: tj_max
+  symbol: Tj
+  max: 150
+  unit: °C
+  conditions_printed: '- (Note8); printed -40 ~ +150; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: module
+  basis: per_arm
+  note: upper end of the junction temperature rating; page 1 prints Maximum junction temperature Tjmax 150 °C
+- quantity: tj_min
+  symbol: Tj
+  min: -40
+  unit: °C
+  conditions_printed: '- (Note8); printed -40 ~ +150; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: module
+  basis: per_arm
+  note: lower end of the junction temperature rating
+- quantity: ices
+  symbol: ICES
+  max: 6.0
+  unit: mA
+  conditions:
+    junction_temperature: &id001
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE=VCES, G-E short-circuited; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  flags: &id002
+  - conditions_inherited_from_header
+  note: VCE=VCES is printed symbolically and is not entered as a structured condition
+- quantity: iges
+  symbol: IGES
+  max: 0.5
+  unit: µA
+  conditions:
+    junction_temperature: *id001
+  conditions_printed: 'VGE=VGES, C-E short-circuited; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  flags: *id002
+  note: VGE=VGES is printed symbolically and is not entered as a structured condition
+- quantity: vge_th
+  symbol: VGE(th)
+  min: 4.5
+  typ: 6.0
+  max: 7.5
+  unit: V
+  conditions:
+    collector_current:
+      value: 10
+      unit: mA
+    collector_emitter_voltage:
+      value: 10
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IC=10 mA, VCE=10 V; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  flags: *id002
+- quantity: vce_sat
+  symbol: VCEsat
+  typ: 5.0
+  max: 6.5
+  unit: V
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IC=100 A, VGE=15 V (Note5), Refer to the figure of test circuit, Tj=25 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+- quantity: vce_sat
+  symbol: VCEsat
+  typ: 5.0
+  unit: V
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IC=100 A, VGE=15 V (Note5), Refer to the figure of test circuit, Tj=125 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+- quantity: cies
+  symbol: Cies
+  max: 16
+  unit: nF
+  conditions:
+    collector_emitter_voltage:
+      value: 10
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE=10 V, G-E short-circuited; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  flags: *id002
+  note: printed in the Max. column
+- quantity: coes
+  symbol: Coes
+  max: 1.3
+  unit: nF
+  conditions:
+    collector_emitter_voltage:
+      value: 10
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE=10 V, G-E short-circuited; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  flags: *id002
+  note: printed in the Max. column
+- quantity: cres
+  symbol: Cres
+  max: 0.3
+  unit: nF
+  conditions:
+    collector_emitter_voltage:
+      value: 10
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE=10 V, G-E short-circuited; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  flags: *id002
+  note: printed in the Max. column
+- quantity: qg_total
+  symbol: QG
+  typ: 450
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 100
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=100 A, VGE=15 V; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  flags: *id002
+- quantity: td_on
+  symbol: td(on)
+  max: 100
+  unit: ns
+  conditions:
+    dc_bus_voltage: &id003
+      value: 600
+      unit: V
+    gate_voltage_on: &id004
+      value: 15
+      unit: V
+    gate_voltage_off: &id005
+      value: -15
+      unit: V
+    gate_resistance: &id006
+      value: 3.1
+      unit: Ω
+    collector_current:
+      value: 100
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=100 A, VGE=±15 V, RG=3.1 Ω, Inductive load; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  flags: *id002
+  note: printed in the Max. column
+- quantity: tr
+  symbol: tr
+  max: 50
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id003
+    gate_voltage_on: *id004
+    gate_voltage_off: *id005
+    gate_resistance: *id006
+    collector_current:
+      value: 100
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=100 A, VGE=±15 V, RG=3.1 Ω, Inductive load; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  flags: *id002
+  note: printed in the Max. column
+- quantity: td_off
+  symbol: td(off)
+  max: 250
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id003
+    gate_voltage_on: *id004
+    gate_voltage_off: *id005
+    gate_resistance: *id006
+    collector_current:
+      value: 100
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=100 A, VGE=±15 V, RG=3.1 Ω, Inductive load; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  flags: *id002
+  note: printed in the Max. column
+- quantity: tf
+  symbol: tf
+  max: 150
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id003
+    gate_voltage_on: *id004
+    gate_voltage_off: *id005
+    gate_resistance: *id006
+    collector_current:
+      value: 100
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=100 A, VGE=±15 V, RG=3.1 Ω, Inductive load; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  flags: *id002
+  note: printed in the Max. column
+- quantity: vf_diode
+  symbol: VEC
+  typ: 1.7
+  max: 2.2
+  unit: V
+  conditions:
+    forward_current:
+      value: 100
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IE=100 A, G-E short-circuited (Note5), Refer to the figure of test circuit, Tj=25 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: diode
+  basis: per_arm
+  note: emitter-collector voltage of the anti-parallel diode (Note1 on the symbol)
+- quantity: vf_diode
+  symbol: VEC
+  typ: 2.2
+  unit: V
+  conditions:
+    forward_current:
+      value: 100
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IE=100 A, G-E short-circuited (Note5), Refer to the figure of test circuit, Tj=125 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: diode
+  basis: per_arm
+  note: emitter-collector voltage of the anti-parallel diode (Note1 on the symbol)
+- quantity: qc
+  symbol: QC
+  typ: 1.0
+  unit: µC
+  conditions:
+    dc_bus_voltage: *id003
+    gate_voltage_on: *id004
+    gate_voltage_off: *id005
+    gate_resistance: *id006
+    forward_current:
+      value: 100
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IE=100 A, VGE=±15 V, RG=3.1 Ω, Inductive load; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: diode
+  basis: per_arm
+  flags: *id002
+  note: printed as 'Collector - emitter charge' QC (Note1 on the symbol); the diode is a silicon carbide Schottky barrier diode; the test waveform on page 4 defines Qc=0.5×Irr×trr
+- quantity: eon
+  symbol: Eon
+  typ: 1.7
+  unit: mJ
+  conditions:
+    dc_bus_voltage: *id003
+    gate_voltage_on: *id004
+    gate_voltage_off: *id005
+    gate_resistance: *id006
+    collector_current: &id007
+      value: 100
+      unit: A
+    junction_temperature: &id008
+      value: 125
+      unit: °C
+  conditions_printed: VCC=600 V, IC/IE=100 A, VGE=±15 V, RG=3.1 Ω, Tj=125 °C, Inductive load
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  note: Turn-on switching energy per pulse
+- quantity: eoff
+  symbol: Eoff
+  typ: 4.5
+  unit: mJ
+  conditions:
+    dc_bus_voltage: *id003
+    gate_voltage_on: *id004
+    gate_voltage_off: *id005
+    gate_resistance: *id006
+    collector_current: *id007
+    junction_temperature: *id008
+  conditions_printed: VCC=600 V, IC/IE=100 A, VGE=±15 V, RG=3.1 Ω, Tj=125 °C, Inductive load
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_arm
+  note: Turn-off switching energy per pulse
+- quantity: err
+  symbol: Erec
+  typ: 0.3
+  unit: mJ
+  conditions:
+    dc_bus_voltage: *id003
+    gate_voltage_on: *id004
+    gate_voltage_off: *id005
+    gate_resistance: *id006
+    forward_current:
+      value: 100
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: VCC=600 V, IC/IE=100 A, VGE=±15 V, RG=3.1 Ω, Tj=125 °C, Inductive load
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: diode
+  basis: per_arm
+  note: Reverse energy per pulse (Note1 on the symbol)
+- quantity: rg_internal
+  symbol: rg
+  typ: 0
+  unit: Ω
+  conditions:
+    junction_temperature: *id001
+  conditions_printed: 'Per switch; header: Tj=25 °C, unless otherwise specified, per 1/2 module'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tj=25 °C, unless otherwise specified, per 1/2 module)
+  element: transistor
+  basis: per_switch
+  flags: *id002
+- quantity: rth_jc
+  symbol: Rth(j-c)Q
+  max: 0.17
+  unit: K/W
+  conditions_printed: 'Junction to case (Note4); header: per 1/2 module'
+  locator:
+    page: 2
+    table: THERMAL RESISTANCE CHARACTERISTICS (per 1/2 module)
+  element: transistor
+  basis: per_arm
+- quantity: rth_jc_diode
+  symbol: Rth(j-c)D
+  max: 0.49
+  unit: K/W
+  conditions_printed: 'Junction to case (Note4); header: per 1/2 module'
+  locator:
+    page: 2
+    table: THERMAL RESISTANCE CHARACTERISTICS (per 1/2 module)
+  element: diode
+  basis: per_arm
+- quantity: rth_ch
+  symbol: Rth(c-s)
+  typ: 0.07
+  unit: K/W
+  conditions_printed: 'Case to heat sink, Thermal grease applied (Note4, 6, 8); header: per 1/2 module'
+  locator:
+    page: 2
+    table: THERMAL RESISTANCE CHARACTERISTICS (per 1/2 module)
+  element: module
+  basis: per_arm
+  note: 'contact thermal resistance; Note6: Typical value is measured by using thermally conductive grease of λ=0.9 W/(m·K).'
+- quantity: vgs_on_recommended
+  symbol: VGEon
+  min: 13.5
+  typ: 15.0
+  max: 16.5
+  unit: V
+  conditions_printed: Gate (-emitter drive) voltage; Applied across G1-Es1/G2-Es2 terminals
+  locator:
+    page: 3
+    table: RECOMMENDED OPERATING CONDITIONS
+  element: transistor
+  basis: not_stated
+absent:
+- quantity: qrr
+  reason: not_stated_in_source
+  note: the diode is a SiC Schottky barrier diode; the table prints the charge QC (entered as qc) and no Qrr
+- quantity: trr
+  reason: stated_only_as_figure
+  note: page 7, REVERSE RECOVERY CHARACTERISTICS (TYPICAL)
+- quantity: irrm
+  reason: stated_only_as_figure
+  note: page 7, REVERSE RECOVERY CHARACTERISTICS (TYPICAL)
+- quantity: lstray
+  reason: not_stated_in_source
+notes:
+- 'Hybrid SiC module: silicon IGBT with anti-parallel silicon carbide Schottky barrier diode (page 1; Tr1/Tr2: IGBT, Di1/Di2: DIODE). The diode rows (Note1) carry element diode.'
+- The table headers read 'per 1/2 module'; basis per_arm is taken from that for the rows of these tables. The internal gate resistance row prints 'Per switch'. The isolation voltage (terminals to base plate) is entered with basis not_stated.
+- The maximum-ratings table is one table for the whole part without sections; the junction temperature Tj (-40 ~ +150 °C) carries element module.
+- Diode quantities are printed with the symbols IE / VEC (emitter current, emitter-collector voltage, Note1); IE is entered as forward_current.
+- 'Printed in tables without a quantity key, not entered: Tstg -40 ~ +125 °C, recommended VCC (typ 600 V, max 800 V, applied across C1-E2 terminals), recommended external RG (min 3.1 Ω, max 31 Ω, per switch), mechanical characteristics.'
+- 'Printed below the thermal table: ''Caution; No short-circuit capability is designed.'''
+- The internal connection (page 1) shows two switches with the gates G1 and G2; switch_count 2 is taken from it and from the printed "dual switch (Half-Bridge)".
+- The document carries no document number or revision; only the publication date is printed.

@@ -1,0 +1,827 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: onsemi
+part_number: NXH040P120MNF1PTG
+technology: SiC_MOSFET
+integration: module
+also_covers:
+- NXH040P120MNF1PG
+package: F1, PIM18 33.8x42.5 (PRESS FIT), CASE 180BW
+topology: 2-PACK Half Bridge
+switch_count: 2
+datasheet:
+  url: https://www.onsemi.com/download/data-sheet/pdf/nxh040p120mnf1-d.pdf
+  document_id: NXH040P120MNF1/D
+  revision: Rev. 0
+  date: September, 2023
+  pages: 13
+  sha256: d4621de3fd38ddc5a64c543fc4e935afc51344f8e50acf5343beb76fb312a8e1
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vds_max
+  symbol: VDSS
+  max: 1200
+  unit: V
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET"
+- quantity: vgs_max
+  symbol: VGS
+  max: 25
+  unit: V
+  conditions_printed: +25/−15
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET"; printed as "+25/−15" in one Value cell
+- quantity: vgs_min
+  symbol: VGS
+  min: -15
+  unit: V
+  conditions_printed: +25/−15
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET"; printed as "+25/−15" in one Value cell
+- quantity: id_max
+  symbol: ID
+  max: 30
+  unit: A
+  conditions:
+    case_temperature:
+      value: 80
+      unit: °C
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: '@ TC = 80°C (TJ = 175°C)'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET"
+- quantity: id_pulse_max
+  symbol: IDpulse
+  max: 60
+  unit: A
+  conditions:
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: (TJ = 175°C)
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET"
+- quantity: pd_max
+  symbol: Ptot
+  max: 113
+  unit: W
+  conditions:
+    case_temperature:
+      value: 80
+      unit: °C
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: '@ TC = 80°C (TJ = 175°C)'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET"
+- quantity: tj_min
+  symbol: TJMIN
+  min: -40
+  unit: °C
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET"; row "Minimum Operating Junction Temperature"
+- quantity: tj_max
+  symbol: TJMAX
+  max: 175
+  unit: °C
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET"; row "Maximum Operating Junction Temperature"
+- quantity: v_isolation_rms
+  symbol: Vis
+  value: 4800
+  unit: Vrms
+  conditions:
+    test_duration:
+      value: 1
+      unit: s
+  conditions_printed: t = 1 s, 60 Hz
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS
+  element: module
+  basis: per_module
+  flags:
+  - single_value_column
+  note: Section "INSULATION PROPERTIES"; unit printed as VRMS; single "Value" column, entered as a bare value (rule 32); the test frequency 60 Hz is in conditions_printed only
+- quantity: vbr_dss
+  symbol: V(BR)DSS
+  min: 1200
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_current:
+      value: 200
+      unit: µA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, ID = 200 µA; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "SiC MOSFET CHARACTERISTICS"
+- quantity: idss
+  symbol: IDSS
+  max: 100
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, VDS = 1200 V; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "SiC MOSFET CHARACTERISTICS"
+- quantity: rds_on
+  symbol: RDS(ON)
+  typ: 42
+  max: 56
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 20
+      unit: V
+    drain_current:
+      value: 25
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 20 V, ID = 25 A, TJ = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"
+- quantity: rds_on
+  symbol: RDS(ON)
+  typ: 55
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 20
+      unit: V
+    drain_current:
+      value: 25
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: VGS = 20 V, ID = 25 A, TJ = 125°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"
+- quantity: rds_on
+  symbol: RDS(ON)
+  typ: 61
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 20
+      unit: V
+    drain_current:
+      value: 25
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: VGS = 20 V, ID = 25 A, TJ = 150°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"
+- quantity: vgs_th
+  symbol: VGS(TH)
+  min: 1.8
+  typ: 2.81
+  max: 4.3
+  unit: V
+  conditions:
+    drain_current:
+      value: 10
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = VDS, ID = 10 mA; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "SiC MOSFET CHARACTERISTICS"
+- quantity: igss
+  symbol: IGSS
+  min: -250
+  max: 250
+  unit: nA
+  conditions:
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = −10/20 V, VDS = 0 V; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "SiC MOSFET CHARACTERISTICS"; the two gate voltages of the row are in conditions_printed only
+- quantity: rg_internal
+  symbol: RG
+  typ: 2.2
+  unit: Ω
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "SiC MOSFET CHARACTERISTICS"; row "Internal Gate Resistance", no test condition printed
+- quantity: ciss
+  symbol: CISS
+  typ: 1505
+  unit: pF
+  conditions:
+    drain_source_voltage: &id001
+      value: 800
+      unit: V
+    gate_voltage: &id002
+      value: 0
+      unit: V
+    measurement_frequency: &id003
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 800 V, VGS = 0 V, f = 1 MHz; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the three capacitance rows
+- quantity: crss
+  symbol: CRSS
+  typ: 12
+  unit: pF
+  conditions:
+    drain_source_voltage: *id001
+    gate_voltage: *id002
+    measurement_frequency: *id003
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 800 V, VGS = 0 V, f = 1 MHz; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the three capacitance rows
+- quantity: coss
+  symbol: COSS
+  typ: 159
+  unit: pF
+  conditions:
+    drain_source_voltage: *id001
+    gate_voltage: *id002
+    measurement_frequency: *id003
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 800 V, VGS = 0 V, f = 1 MHz; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the three capacitance rows
+- quantity: eoss
+  symbol: EOSS
+  typ: 66
+  unit: µJ
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 0 V to 800 V, VGS = 0 V; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "SiC MOSFET CHARACTERISTICS"; row "COSS Stored Energy"; the voltage range 0 V to 800 V is in conditions_printed only
+- quantity: qg_total
+  symbol: QG(TOTAL)
+  typ: 122.1
+  unit: nC
+  conditions:
+    dc_bus_voltage: &id004
+      value: 800
+      unit: V
+    gate_voltage_on: &id005
+      value: 20
+      unit: V
+    drain_current: &id006
+      value: 25
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 800 V, VGS = 20 V, ID = 25 A; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the three gate-charge rows
+- quantity: qgs
+  symbol: QGS
+  typ: 32.2
+  unit: nC
+  conditions:
+    dc_bus_voltage: *id004
+    gate_voltage_on: *id005
+    drain_current: *id006
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 800 V, VGS = 20 V, ID = 25 A; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the three gate-charge rows
+- quantity: qgd
+  symbol: QGD
+  typ: 34.7
+  unit: nC
+  conditions:
+    dc_bus_voltage: *id004
+    gate_voltage_on: *id005
+    drain_current: *id006
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 800 V, VGS = 20 V, ID = 25 A; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the three gate-charge rows
+- quantity: td_on
+  symbol: td(on)
+  typ: 43.3
+  unit: ns
+  conditions:
+    junction_temperature: &id007
+      value: 25
+      unit: °C
+    drain_current: &id008
+      value: 25
+      unit: A
+    gate_voltage_off: &id009
+      value: -5
+      unit: V
+    gate_voltage_on: &id010
+      value: 18
+      unit: V
+    dc_bus_voltage: &id011
+      value: 600
+      unit: V
+  conditions_printed: TJ = 25°C, VDS = 600 V, ID = 25 A, VGS = −5 V/18 V, RG = TBD Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows; the gate resistor is printed as "RG = TBD Ω" and is not structured
+- quantity: tr
+  symbol: tr
+  typ: 6.35
+  unit: ns
+  conditions:
+    junction_temperature: *id007
+    drain_current: *id008
+    gate_voltage_off: *id009
+    gate_voltage_on: *id010
+    dc_bus_voltage: *id011
+  conditions_printed: TJ = 25°C, VDS = 600 V, ID = 25 A, VGS = −5 V/18 V, RG = TBD Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows; the gate resistor is printed as "RG = TBD Ω" and is not structured
+- quantity: td_off
+  symbol: td(off)
+  typ: 97
+  unit: ns
+  conditions:
+    junction_temperature: *id007
+    drain_current: *id008
+    gate_voltage_off: *id009
+    gate_voltage_on: *id010
+    dc_bus_voltage: *id011
+  conditions_printed: TJ = 25°C, VDS = 600 V, ID = 25 A, VGS = −5 V/18 V, RG = TBD Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows; the gate resistor is printed as "RG = TBD Ω" and is not structured
+- quantity: tf
+  symbol: tf
+  typ: 6.5
+  unit: ns
+  conditions:
+    junction_temperature: *id007
+    drain_current: *id008
+    gate_voltage_off: *id009
+    gate_voltage_on: *id010
+    dc_bus_voltage: *id011
+  conditions_printed: TJ = 25°C, VDS = 600 V, ID = 25 A, VGS = −5 V/18 V, RG = TBD Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows; the gate resistor is printed as "RG = TBD Ω" and is not structured
+- quantity: eon
+  symbol: EON
+  typ: 0.13
+  unit: mJ
+  conditions:
+    junction_temperature: *id007
+    drain_current: *id008
+    gate_voltage_off: *id009
+    gate_voltage_on: *id010
+    dc_bus_voltage: *id011
+  conditions_printed: TJ = 25°C, VDS = 600 V, ID = 25 A, VGS = −5 V/18 V, RG = TBD Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows; the gate resistor is printed as "RG = TBD Ω" and is not structured
+- quantity: eoff
+  symbol: EOFF
+  typ: 0.05
+  unit: mJ
+  conditions:
+    junction_temperature: *id007
+    drain_current: *id008
+    gate_voltage_off: *id009
+    gate_voltage_on: *id010
+    dc_bus_voltage: *id011
+  conditions_printed: TJ = 25°C, VDS = 600 V, ID = 25 A, VGS = −5 V/18 V, RG = TBD Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows; the gate resistor is printed as "RG = TBD Ω" and is not structured
+- quantity: td_on
+  symbol: td(on)
+  typ: 41.3
+  unit: ns
+  conditions:
+    junction_temperature: &id012
+      value: 150
+      unit: °C
+    drain_current: &id013
+      value: 25
+      unit: A
+    gate_voltage_off: &id014
+      value: -5
+      unit: V
+    gate_voltage_on: &id015
+      value: 18
+      unit: V
+  conditions_printed: TJ = 150°C, VDS = 6 V, ID = 25 A, VGS = −5 V/18 V, RG = TBD Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows; the gate resistor is printed as "RG = TBD Ω" and is not structured; the supply voltage of this block is printed as "VDS = 6 V" (the 25°C block prints 600 V); it is left in conditions_printed and not structured
+- quantity: tr
+  symbol: tr
+  typ: 5.9
+  unit: ns
+  conditions:
+    junction_temperature: *id012
+    drain_current: *id013
+    gate_voltage_off: *id014
+    gate_voltage_on: *id015
+  conditions_printed: TJ = 150°C, VDS = 6 V, ID = 25 A, VGS = −5 V/18 V, RG = TBD Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows; the gate resistor is printed as "RG = TBD Ω" and is not structured; the supply voltage of this block is printed as "VDS = 6 V" (the 25°C block prints 600 V); it is left in conditions_printed and not structured
+- quantity: td_off
+  symbol: td(off)
+  typ: 102
+  unit: ns
+  conditions:
+    junction_temperature: *id012
+    drain_current: *id013
+    gate_voltage_off: *id014
+    gate_voltage_on: *id015
+  conditions_printed: TJ = 150°C, VDS = 6 V, ID = 25 A, VGS = −5 V/18 V, RG = TBD Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows; the gate resistor is printed as "RG = TBD Ω" and is not structured; the supply voltage of this block is printed as "VDS = 6 V" (the 25°C block prints 600 V); it is left in conditions_printed and not structured
+- quantity: tf
+  symbol: tf
+  typ: 5.5
+  unit: ns
+  conditions:
+    junction_temperature: *id012
+    drain_current: *id013
+    gate_voltage_off: *id014
+    gate_voltage_on: *id015
+  conditions_printed: TJ = 150°C, VDS = 6 V, ID = 25 A, VGS = −5 V/18 V, RG = TBD Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows; the gate resistor is printed as "RG = TBD Ω" and is not structured; the supply voltage of this block is printed as "VDS = 6 V" (the 25°C block prints 600 V); it is left in conditions_printed and not structured
+- quantity: eon
+  symbol: EON
+  typ: 0.18
+  unit: mJ
+  conditions:
+    junction_temperature: *id012
+    drain_current: *id013
+    gate_voltage_off: *id014
+    gate_voltage_on: *id015
+  conditions_printed: TJ = 150°C, VDS = 6 V, ID = 25 A, VGS = −5 V/18 V, RG = TBD Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows; the gate resistor is printed as "RG = TBD Ω" and is not structured; the supply voltage of this block is printed as "VDS = 6 V" (the 25°C block prints 600 V); it is left in conditions_printed and not structured
+- quantity: eoff
+  symbol: EOFF
+  typ: 0.05
+  unit: mJ
+  conditions:
+    junction_temperature: *id012
+    drain_current: *id013
+    gate_voltage_off: *id014
+    gate_voltage_on: *id015
+  conditions_printed: TJ = 150°C, VDS = 6 V, ID = 25 A, VGS = −5 V/18 V, RG = TBD Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows; the gate resistor is printed as "RG = TBD Ω" and is not structured; the supply voltage of this block is printed as "VDS = 6 V" (the 25°C block prints 600 V); it is left in conditions_printed and not structured
+- quantity: vsd
+  symbol: VSD
+  typ: 3.97
+  max: 6
+  unit: V
+  conditions:
+    source_current:
+      value: 25
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 25 A, TJ = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; body diode of the MOSFET, current printed as ID
+- quantity: vsd
+  symbol: VSD
+  typ: 3.44
+  unit: V
+  conditions:
+    source_current:
+      value: 25
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: ID = 25 A, TJ = 150°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; body diode of the MOSFET, current printed as ID
+- quantity: rth_jc
+  symbol: RthJC
+  typ: 0.8356
+  unit: °C/W
+  conditions_printed: M1, M2
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; row "Thermal Resistance − Chip−to−Case"
+- quantity: rth_jhs
+  symbol: RthJH
+  typ: 1.291
+  unit: °C/W
+  conditions_printed: Thermal grease, Thickness = 2 Mil _2%, A = 2.8 W/mK
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "SiC MOSFET CHARACTERISTICS"; row "Thermal Resistance − Chip−to−Heatsink"
+- quantity: ntc_r25
+  symbol: R25
+  typ: 5
+  unit: kΩ
+  conditions_printed: TNTC = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: ntc
+  basis: per_module
+  note: Section "THERMISTOR CHARACTERISTICS"
+- quantity: ntc_b
+  symbol: B
+  typ: 3375
+  unit: K
+  conditions_printed: B(25/50), tolerance ±2%
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: ntc
+  basis: per_module
+  note: Section "THERMISTOR CHARACTERISTICS"; no symbol printed
+- quantity: ntc_b
+  symbol: B
+  typ: 3436
+  unit: K
+  conditions_printed: B(25/100), tolerance ±2%
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: ntc
+  basis: per_module
+  note: Section "THERMISTOR CHARACTERISTICS"; no symbol printed
+- quantity: ntc_b
+  symbol: B
+  typ: 3375
+  unit: K
+  conditions_printed: B(25/50), tolerance ±3%
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS
+  element: ntc
+  basis: per_module
+  note: Section "THERMISTOR CHARACTERISTICS" (continued on page 4); second pair of B-value rows with tolerance ±3%; no symbol printed
+- quantity: ntc_b
+  symbol: B
+  typ: 3455
+  unit: K
+  conditions_printed: B(25/100), tolerance ±3%
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS
+  element: ntc
+  basis: per_module
+  note: Section "THERMISTOR CHARACTERISTICS" (continued on page 4); second pair of B-value rows with tolerance ±3%; no symbol printed
+absent:
+- quantity: qrr
+  reason: not_stated_in_source
+  note: No reverse-recovery rows and no recovery figures in this datasheet.
+- quantity: trr
+  reason: not_stated_in_source
+  note: No reverse-recovery rows and no recovery figures in this datasheet.
+- quantity: irrm
+  reason: not_stated_in_source
+  note: No reverse-recovery rows and no recovery figures in this datasheet.
+- quantity: if_max
+  reason: not_stated_in_source
+  note: No current rating of the body diode is printed.
+- quantity: if_pulse_max
+  reason: not_stated_in_source
+  note: No current rating of the body diode is printed.
+- quantity: eas
+  reason: not_stated_in_source
+  note: No avalanche rating.
+- quantity: lstray
+  reason: not_stated_in_source
+  note: No stray inductance is printed.
+notes:
+- 'Title: "Silicon Carbide (SiC) Module – EliteSiC, 40 mohm SiC M1 MOSFET, 1200 V, 2-PACK Half Bridge Topology, F1 Package"; topology is copied from it. switch_count counts the separately gated MOSFETs of Figure 1 (M1, M2).'
+- The datasheet covers the variant with pre-applied thermal interface material (…PTG) and the one without (…PG); no table row is printed per variant.
+- basis is not_stated wherever the datasheet does not print what a value refers to; the isolation voltage and the thermistor values are per_module.
+- 'The text layer prints µ as "m" and Ω as "W" (symbol font) or drops them: "mA" for µA, "mW" for mΩ, "mJ"/"J" for µJ, "A/ms" for A/µs, "kW" for kΩ. The unit of every entered row was read from the rendered pages 2 to 4.'
+- 'RECOMMENDED OPERATING RANGES (page 2): Module Operating Junction Temperature TJ min −40 °C, max 150 °C; a recommended range, not entered as a rating.'
+- 'Other table values without a quantity key, not entered: storage temperature Tstg −40 to 150 °C, creepage distance 12.7 mm, thermistor R100 493 Ω typ. (TNTC = 100°C), R150 159.5 Ω typ. (TNTC = 150°C), deviation of R100 −5 / 5 %, power dissipation recommended limit 0.1 mW typ. (0.15 mA, non-self-heating effect), power dissipation absolute maximum 34.2 mW typ. (5 mA), power dissipation constant 1.4 mW/K typ.'
+- The switching block at TJ = 150°C prints "VDS = 6 V" and both blocks print "RG = TBD Ω"; copied as printed, not structured and not corrected.
+- 'The thermistor B-values are printed twice: on page 3 with tolerance ±2% (3375 K, 3436 K) and on page 4 with tolerance ±3% (3375 K, 3455 K); all four rows are entered.'
+- The ordering table lists NXH040P120MNF1PG first; part_number follows the title and the manufacturer part list.

@@ -1,0 +1,485 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: ROHM
+part_number: RGW00TS65
+also_covers:
+- RGW00TS65GC11
+technology: IGBT
+integration: discrete
+package: TO-247N
+configuration: single switch (IGBT without diode)
+datasheet:
+  url: https://fscdn.rohm.com/en/products/databook/datasheet/discrete/igbt/rgw00ts65-e.pdf
+  revision: Rev.A
+  date: '2026.06'
+  pages: 11
+  sha256: fdd7af1af0ce5e154f818e72fec229097d95dcd8c3aff6c7f5e6bfe8a5c80ba3
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vces_max
+  symbol: VCES
+  max: 650
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 1
+    table: Absolute Maximum Ratings (at TC = 25°C unless otherwise specified)
+- quantity: vges_max
+  symbol: VGES
+  max: 30
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 1
+    table: Absolute Maximum Ratings (at TC = 25°C unless otherwise specified)
+  note: 'Printed as ±30; footnote *1: "Please be advised not to use IGBTs with VGE below 10V as doing so may cause thermal runaway."'
+- quantity: ic_max
+  symbol: IC
+  max: 96
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TC = 25°C
+  locator:
+    page: 1
+    table: Absolute Maximum Ratings (at TC = 25°C unless otherwise specified)
+- quantity: ic_max
+  symbol: IC
+  max: 50
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: TC = 100°C
+  locator:
+    page: 1
+    table: Absolute Maximum Ratings (at TC = 25°C unless otherwise specified)
+- quantity: ic_pulse_max
+  symbol: ICP
+  max: 200
+  unit: A
+  conditions: {}
+  conditions_printed: '*2 Pulse width limited by Tjmax.'
+  locator:
+    page: 1
+    table: Absolute Maximum Ratings (at TC = 25°C unless otherwise specified)
+- quantity: pd_max
+  symbol: PD
+  max: 254
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TC = 25°C
+  locator:
+    page: 1
+    table: Absolute Maximum Ratings (at TC = 25°C unless otherwise specified)
+- quantity: pd_max
+  symbol: PD
+  max: 127
+  unit: W
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: TC = 100°C
+  locator:
+    page: 1
+    table: Absolute Maximum Ratings (at TC = 25°C unless otherwise specified)
+- quantity: tj_max
+  symbol: Tj
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 1
+    table: Absolute Maximum Ratings (at TC = 25°C unless otherwise specified)
+  note: Row "Operating Junction Temperature", printed as "-40 to +175"
+- quantity: tj_min
+  symbol: Tj
+  min: -40
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 1
+    table: Absolute Maximum Ratings (at TC = 25°C unless otherwise specified)
+  note: Row "Operating Junction Temperature", printed as "-40 to +175"
+- quantity: rth_jc
+  symbol: Rθ(j-c)
+  max: 0.59
+  unit: °C/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 2
+    table: Thermal Resistance
+  note: Row "Thermal Resistance IGBT Junction - Case"
+- quantity: vbr_ces
+  symbol: BVCES
+  min: 650
+  unit: V
+  conditions:
+    collector_current:
+      value: 10
+      unit: µA
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature: &id001
+      value: 25
+      unit: °C
+  conditions_printed: IC = 10μA, VGE = 0V (at Tj = 25°C unless otherwise specified)
+  locator:
+    page: 2
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: ices
+  symbol: ICES
+  max: 10
+  unit: µA
+  conditions:
+    collector_emitter_voltage:
+      value: 650
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature: *id001
+  conditions_printed: VCE = 650V, VGE = 0V (at Tj = 25°C unless otherwise specified)
+  locator:
+    page: 2
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: iges
+  symbol: IGES
+  max: 200
+  unit: nA
+  conditions:
+    gate_voltage:
+      value: 30
+      unit: V
+    collector_emitter_voltage:
+      value: 0
+      unit: V
+    junction_temperature: *id001
+  conditions_printed: VGE = ±30V, VCE = 0V (at Tj = 25°C unless otherwise specified)
+  locator:
+    page: 2
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+  note: Limit printed as ±200
+- quantity: vge_th
+  symbol: VGE(th)
+  min: 5.0
+  typ: 6.0
+  max: 7.0
+  unit: V
+  conditions:
+    collector_emitter_voltage:
+      value: 5
+      unit: V
+    collector_current:
+      value: 33.0
+      unit: mA
+    junction_temperature: *id001
+  conditions_printed: VCE = 5V, IC = 33.0mA (at Tj = 25°C unless otherwise specified)
+  locator:
+    page: 2
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: vce_sat
+  symbol: VCE(sat)
+  typ: 1.5
+  max: 1.9
+  unit: V
+  conditions:
+    collector_current: &id002
+      value: 50
+      unit: A
+    gate_voltage_on: &id003
+      value: 15
+      unit: V
+    junction_temperature: *id001
+  conditions_printed: IC = 50A, VGE = 15V Tj = 25°C
+  locator:
+    page: 2
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+- quantity: vce_sat
+  symbol: VCE(sat)
+  typ: 1.85
+  unit: V
+  conditions:
+    collector_current: *id002
+    gate_voltage_on: *id003
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IC = 50A, VGE = 15V Tj = 175°C
+  locator:
+    page: 2
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+- quantity: cies
+  symbol: Cies
+  typ: 4200
+  unit: pF
+  conditions: &id004
+    collector_emitter_voltage:
+      value: 30
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature: *id001
+  conditions_printed: VCE = 30V VGE = 0V f = 1MHz (at Tj = 25°C unless otherwise specified)
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: coes
+  symbol: Coes
+  typ: 104
+  unit: pF
+  conditions: *id004
+  conditions_printed: VCE = 30V VGE = 0V f = 1MHz (at Tj = 25°C unless otherwise specified)
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: cres
+  symbol: Cres
+  typ: 79
+  unit: pF
+  conditions: *id004
+  conditions_printed: VCE = 30V VGE = 0V f = 1MHz (at Tj = 25°C unless otherwise specified)
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qg_total
+  symbol: Qg
+  typ: 141
+  unit: nC
+  conditions: &id005
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 50
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature: *id001
+  conditions_printed: VCE = 400V IC = 50A VGE = 15V (at Tj = 25°C unless otherwise specified)
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgs
+  symbol: Qge
+  typ: 30
+  unit: nC
+  conditions: *id005
+  conditions_printed: VCE = 400V IC = 50A VGE = 15V (at Tj = 25°C unless otherwise specified)
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgd
+  symbol: Qgc
+  typ: 52
+  unit: nC
+  conditions: *id005
+  conditions_printed: VCE = 400V IC = 50A VGE = 15V (at Tj = 25°C unless otherwise specified)
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_on
+  symbol: td(on)
+  typ: 52
+  unit: ns
+  conditions: &id006
+    collector_current:
+      value: 50
+      unit: A
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 10
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IC = 50A, VCC = 400V VGE = 15V, RG = 10Ω Tj = 25°C Inductive Load *Eon includes diode reverse recovery
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+- quantity: tr
+  symbol: tr
+  typ: 21
+  unit: ns
+  conditions: *id006
+  conditions_printed: IC = 50A, VCC = 400V VGE = 15V, RG = 10Ω Tj = 25°C Inductive Load *Eon includes diode reverse recovery
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+- quantity: td_off
+  symbol: td(off)
+  typ: 180
+  unit: ns
+  conditions: *id006
+  conditions_printed: IC = 50A, VCC = 400V VGE = 15V, RG = 10Ω Tj = 25°C Inductive Load *Eon includes diode reverse recovery
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+- quantity: tf
+  symbol: tf
+  typ: 33
+  unit: ns
+  conditions: *id006
+  conditions_printed: IC = 50A, VCC = 400V VGE = 15V, RG = 10Ω Tj = 25°C Inductive Load *Eon includes diode reverse recovery
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+- quantity: eon
+  symbol: Eon
+  typ: 1.18
+  unit: mJ
+  conditions: *id006
+  conditions_printed: IC = 50A, VCC = 400V VGE = 15V, RG = 10Ω Tj = 25°C Inductive Load *Eon includes diode reverse recovery
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.96
+  unit: mJ
+  conditions: *id006
+  conditions_printed: IC = 50A, VCC = 400V VGE = 15V, RG = 10Ω Tj = 25°C Inductive Load *Eon includes diode reverse recovery
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+- quantity: td_on
+  symbol: td(on)
+  typ: 49
+  unit: ns
+  conditions: &id007
+    collector_current:
+      value: 50
+      unit: A
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 10
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IC = 50A, VCC = 400V VGE = 15V, RG = 10Ω Tj = 175°C Inductive Load *Eon includes diode reverse recovery
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+- quantity: tr
+  symbol: tr
+  typ: 23
+  unit: ns
+  conditions: *id007
+  conditions_printed: IC = 50A, VCC = 400V VGE = 15V, RG = 10Ω Tj = 175°C Inductive Load *Eon includes diode reverse recovery
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+- quantity: td_off
+  symbol: td(off)
+  typ: 201
+  unit: ns
+  conditions: *id007
+  conditions_printed: IC = 50A, VCC = 400V VGE = 15V, RG = 10Ω Tj = 175°C Inductive Load *Eon includes diode reverse recovery
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+- quantity: tf
+  symbol: tf
+  typ: 72
+  unit: ns
+  conditions: *id007
+  conditions_printed: IC = 50A, VCC = 400V VGE = 15V, RG = 10Ω Tj = 175°C Inductive Load *Eon includes diode reverse recovery
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+- quantity: eon
+  symbol: Eon
+  typ: 1.18
+  unit: mJ
+  conditions: *id007
+  conditions_printed: IC = 50A, VCC = 400V VGE = 15V, RG = 10Ω Tj = 175°C Inductive Load *Eon includes diode reverse recovery
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+- quantity: eoff
+  symbol: Eoff
+  typ: 1.18
+  unit: mJ
+  conditions: *id007
+  conditions_printed: IC = 50A, VCC = 400V VGE = 15V, RG = 10Ω Tj = 175°C Inductive Load *Eon includes diode reverse recovery
+  locator:
+    page: 3
+    table: IGBT Electrical Characteristics (at Tj = 25°C unless otherwise specified)
+absent:
+- quantity: vf_diode
+  reason: not_stated_in_source
+  note: The inner circuit shows an IGBT without a built-in diode; the datasheet has no diode table.
+- quantity: qrr
+  reason: not_stated_in_source
+  note: The inner circuit shows an IGBT without a built-in diode; the datasheet has no diode table.
+- quantity: trr
+  reason: not_stated_in_source
+  note: The inner circuit shows an IGBT without a built-in diode; the datasheet has no diode table.
+- quantity: irrm
+  reason: not_stated_in_source
+  note: The inner circuit shows an IGBT without a built-in diode; the datasheet has no diode table.
+- quantity: err
+  reason: not_stated_in_source
+  note: The inner circuit shows an IGBT without a built-in diode; the datasheet has no diode table.
+- quantity: rth_jc_diode
+  reason: not_stated_in_source
+  note: The inner circuit shows an IGBT without a built-in diode; the datasheet has no diode table.
+notes:
+- 'The datasheet title prints the part name with its packing code: RGW00TS65GC11 (packing code C11); it is listed in also_covers.'
+- 'Summary table at the top of page 1 (VCES, IC (100°C), VCE(sat) (Typ.), PD): all four are also printed in the tables and are entered from there.'
+- 'No key: storage temperature Tstg -55 to +175 °C (page 1); RBSOA "FULL SQUARE" at IC = 200A, VCC = 520V, VP = 650V, VGE = 15V, RG = 100Ω, Tj = 175°C (page 3).'
+- Qge and Qgc are entered under qgs and qgd.
+- The switching energies carry the printed remark that Eon includes the diode reverse recovery.
+- 'Not printed in any table: internal gate resistance, short-circuit withstand time and current.'

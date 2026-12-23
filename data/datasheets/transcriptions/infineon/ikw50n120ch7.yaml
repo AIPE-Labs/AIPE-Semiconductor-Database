@@ -1,0 +1,1096 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: Infineon
+part_number: IKW50N120CH7
+technology: IGBT
+integration: discrete
+package: PG-TO247-3-STD-NN2.5
+configuration: single switch (IGBT with antiparallel diode)
+datasheet:
+  url: https://www.infineon.com/assets/row/public/documents/24/49/infineon-ikw50n120ch7-datasheet-en.pdf
+  revision: Revision 1.20
+  date: '2023-07-21'
+  pages: 17
+  sha256: c34f75e1fbc1caa13e51486e3f7da9eebf39b01d5dd3e4b14d64b0ef1e808ba7
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vces_max
+  symbol: VCE
+  max: 1200
+  unit: V
+  conditions: {}
+  conditions_printed: Tvj ≥ 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+- quantity: ic_max
+  symbol: IC
+  max: 86
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: limited by bondwire, Tc = 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "DC collector current, limited by Tvjmax"
+- quantity: ic_max
+  symbol: IC
+  max: 73
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: limited by bondwire, Tc = 100 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "DC collector current, limited by Tvjmax"
+- quantity: ic_pulse_max
+  symbol: ICpulse
+  max: 200
+  unit: A
+  conditions: {}
+  conditions_printed: tp limited by Tvjmax
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "Pulsed collector current, tp limited by Tvjmax"; the condition cell is empty
+- quantity: vges_max
+  symbol: VGE
+  max: 20
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Printed as ±20
+- quantity: vges_max
+  symbol: VGE
+  max: 25
+  unit: V
+  conditions: {}
+  conditions_printed: tp ≤ 0.5 µs, D < 0.001
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Transient gate-emitter voltage; printed as ±25; pulse width and duty cycle are printed as bounds and not structured
+  flags:
+  - transient_rating
+- quantity: pd_max
+  symbol: Ptot
+  max: 398
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tc = 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+- quantity: pd_max
+  symbol: Ptot
+  max: 199
+  unit: W
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Tc = 100 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+- quantity: vce_sat
+  symbol: VCEsat
+  typ: 1.7
+  max: 2.15
+  unit: V
+  conditions:
+    collector_current:
+      value: 50
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IC = 50 A, VGE = 15 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+- quantity: vce_sat
+  symbol: VCEsat
+  typ: 2
+  unit: V
+  conditions:
+    collector_current:
+      value: 50
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IC = 50 A, VGE = 15 V, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+- quantity: vge_th
+  symbol: VGEth
+  min: 4.7
+  typ: 5.5
+  max: 6.2
+  unit: V
+  conditions:
+    collector_current:
+      value: 0.8
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IC = 0.8 mA, VCE = VGE; Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: ices
+  symbol: ICES
+  max: 40
+  unit: µA
+  conditions:
+    collector_emitter_voltage:
+      value: 1200
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 1200 V, VGE = 0 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+- quantity: ices
+  symbol: ICES
+  typ: 3500
+  unit: µA
+  conditions:
+    collector_emitter_voltage:
+      value: 1200
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VCE = 1200 V, VGE = 0 V, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  note: Printed in the Typ. column (checked on the page image)
+- quantity: iges
+  symbol: IGES
+  max: 100
+  unit: nA
+  conditions:
+    collector_emitter_voltage:
+      value: 0
+      unit: V
+    gate_voltage:
+      value: 20
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 0 V, VGE = 20 V; Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: cies
+  symbol: Cies
+  typ: 6.6
+  unit: nF
+  conditions:
+    collector_emitter_voltage:
+      value: 25
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 25 V, VGE = 0 V, f = 100 kHz; Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: coes
+  symbol: Coes
+  typ: 133
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 25
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 25 V, VGE = 0 V, f = 100 kHz; Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: cres
+  symbol: Cres
+  typ: 37
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 25
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 25 V, VGE = 0 V, f = 100 kHz; Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: qg_total
+  symbol: QG
+  typ: 375
+  unit: nC
+  conditions:
+    collector_current:
+      value: 50
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    dc_bus_voltage:
+      value: 960
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCC = 960 V, IC = 50 A, VGE = 15 V; Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_on
+  symbol: td(on)
+  typ: 39
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    gate_resistance_off:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 8 Ω, RG(off) = 8 Ω, Tvj = 25 °C, IC = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_on
+  symbol: td(on)
+  typ: 37
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    gate_resistance_off:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    collector_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 8 Ω, RG(off) = 8 Ω, Tvj = 175 °C, IC = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: tr
+  symbol: tr
+  typ: 27
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    gate_resistance_off:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 8 Ω, RG(off) = 8 Ω, Tvj = 25 °C, IC = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: tr
+  symbol: tr
+  typ: 30
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    gate_resistance_off:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    collector_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 8 Ω, RG(off) = 8 Ω, Tvj = 175 °C, IC = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_off
+  symbol: td(off)
+  typ: 319
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    gate_resistance_off:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 8 Ω, RG(off) = 8 Ω, Tvj = 25 °C, IC = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_off
+  symbol: td(off)
+  typ: 387
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    gate_resistance_off:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    collector_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 8 Ω, RG(off) = 8 Ω, Tvj = 175 °C, IC = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: tf
+  symbol: tf
+  typ: 41
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    gate_resistance_off:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 8 Ω, RG(off) = 8 Ω, Tvj = 25 °C, IC = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: tf
+  symbol: tf
+  typ: 127
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    gate_resistance_off:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    collector_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 8 Ω, RG(off) = 8 Ω, Tvj = 175 °C, IC = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: eon
+  symbol: Eon
+  typ: 2.33
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    gate_resistance_off:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 8 Ω, RG(off) = 8 Ω, Tvj = 25 °C, IC = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: eon
+  symbol: Eon
+  typ: 3.49
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    gate_resistance_off:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    collector_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 8 Ω, RG(off) = 8 Ω, Tvj = 175 °C, IC = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 4
+    table: Table 3 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: eoff
+  symbol: Eoff
+  typ: 1.12
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    gate_resistance_off:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 8 Ω, RG(off) = 8 Ω, Tvj = 25 °C, IC = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: eoff
+  symbol: Eoff
+  typ: 2.74
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    gate_resistance_off:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    collector_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 8 Ω, RG(off) = 8 Ω, Tvj = 175 °C, IC = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: tj_min
+  symbol: Tvj
+  min: -40
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+  note: Row "Operating junction temperature" of the IGBT section
+- quantity: tj_max
+  symbol: Tvj
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+  note: Row "Operating junction temperature" of the IGBT section
+- quantity: rth_ja
+  symbol: Rth(j-a)
+  max: 40
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 1 Characteristic values
+- quantity: rth_jc
+  symbol: Rth(j-c)
+  typ: 0.29
+  max: 0.38
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 1 Characteristic values
+  note: Row "IGBT thermal resistance, junction-case"
+- quantity: rth_jc_diode
+  symbol: Rth(j-c)
+  typ: 0.5
+  max: 0.65
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 1 Characteristic values
+  note: Row "Diode thermal resistance, junction-case"
+- quantity: if_max
+  symbol: IF
+  max: 77
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: limited by bondwire, Tc = 25 °C
+  locator:
+    page: 5
+    table: Table 4 Maximum rated values
+  note: Co-packed diode; row "Diode forward current, limited by Tvjmax"
+- quantity: if_max
+  symbol: IF
+  max: 51
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: limited by bondwire, Tc = 100 °C
+  locator:
+    page: 5
+    table: Table 4 Maximum rated values
+  note: Co-packed diode; row "Diode forward current, limited by Tvjmax"
+- quantity: if_pulse_max
+  symbol: IFpulse
+  max: 200
+  unit: A
+  conditions: {}
+  conditions_printed: tp limited by Tvjmax
+  locator:
+    page: 5
+    table: Table 4 Maximum rated values
+  note: Co-packed diode; row "Diode pulsed current, tp limited by Tvjmax"; the condition cell is empty
+- quantity: pd_max_diode
+  symbol: Ptot
+  max: 231
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tc = 25 °C
+  locator:
+    page: 5
+    table: Table 4 Maximum rated values
+  note: Row "Power dissipation" of the diode section
+- quantity: pd_max_diode
+  symbol: Ptot
+  max: 115
+  unit: W
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Tc = 100 °C
+  locator:
+    page: 5
+    table: Table 4 Maximum rated values
+  note: Row "Power dissipation" of the diode section
+- quantity: vf_diode
+  symbol: VF
+  typ: 2.5
+  max: 3
+  unit: V
+  conditions:
+    forward_current:
+      value: 50
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IF = 50 A, Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+- quantity: vf_diode
+  symbol: VF
+  typ: 2.3
+  unit: V
+  conditions:
+    forward_current:
+      value: 50
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IF = 50 A, Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+- quantity: trr
+  symbol: trr
+  typ: 116
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    forward_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VR = 600 V, RG(on) = 8 Ω, Tvj = 25 °C, IF = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: trr
+  symbol: trr
+  typ: 194
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    forward_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VR = 600 V, RG(on) = 8 Ω, Tvj = 175 °C, IF = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: qrr
+  symbol: Qrr
+  typ: 1.48
+  unit: µC
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    forward_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VR = 600 V, RG(on) = 8 Ω, Tvj = 25 °C, IF = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: qrr
+  symbol: Qrr
+  typ: 3.71
+  unit: µC
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    forward_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VR = 600 V, RG(on) = 8 Ω, Tvj = 175 °C, IF = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: irrm
+  symbol: Irrm
+  typ: 28
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    forward_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VR = 600 V, RG(on) = 8 Ω, Tvj = 25 °C, IF = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 6
+    table: Table 5 (continued) Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: irrm
+  symbol: Irrm
+  typ: 41
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    forward_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VR = 600 V, RG(on) = 8 Ω, Tvj = 175 °C, IF = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 6
+    table: Table 5 (continued) Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: err
+  symbol: Erec
+  typ: 0.43
+  unit: mJ
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    forward_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VR = 600 V, RG(on) = 8 Ω, Tvj = 25 °C, IF = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 6
+    table: Table 5 (continued) Characteristic values
+  flags:
+  - conditions_inherited_from_header
+- quantity: err
+  symbol: Erec
+  typ: 1.22
+  unit: mJ
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 8
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    forward_current:
+      value: 50
+      unit: A
+    stray_inductance:
+      value: 30
+      unit: nH
+  conditions_printed: VR = 600 V, RG(on) = 8 Ω, Tvj = 175 °C, IF = 50 A; Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF
+  locator:
+    page: 6
+    table: Table 5 (continued) Characteristic values
+  flags:
+  - conditions_inherited_from_header
+absent: []
+notes:
+- 'IGBT co-packed with an antiparallel diode (emitter controlled 7 Rapid diode); both are transcribed (diode: if_max, if_pulse_max, pd_max_diode, vf_diode, trr, qrr, irrm, err, rth_jc_diode). The diode section prints no VRRM row.'
+- Where a characteristic row prints no temperature, the note below Table 3 "Electrical Characteristic, at Tvj = 25°C, unless otherwise specified" is appended to conditions_printed after a semicolon and structured with the flag conditions_inherited_from_header.
+- The parasitic inductance of the dynamic test circuit (Lσ = 30 nH, Cσ = 18 pF) is printed in a note below the diode table on page 6; it is appended to conditions_printed of the switching and recovery entries after a semicolon and Lσ is structured as stray_inductance with the flag conditions_inherited_from_header. Cσ has no condition name.
+- In the diode recovery rows the printed symbol is VR, entered as reverse_voltage; the printed RG(on) = 8 Ω is entered as gate_resistance_on.
+- The diode section prints its own operating junction temperature (-40 / 175 °C, page 6), the same as the IGBT section; it is entered once, from the IGBT section.
+- 'Printed in tables but not entered because there is no quantity key: turn-off safe operating area current (200 A; VCC ≤ 800 V, VCE,peak < 1200 V, VGE = 0/15 V, RGoff ≥ 8 Ω, Tvj ≤ 175 °C), internal emitter inductance LE (13 nH typ.), storage temperature, soldering temperature, mounting torque, transconductance gfs (siemens), total switching energy Ets, diode peak rate of fall of reverse recovery current dirr/dt (its second row is printed at Tvj = 150 °C).'
+- The description page prints VCE = 1200 V, IC = 50 A and "VCEsat = 1.7 V at Tvj = 25°C" under Features; the nominal 50 A has no row in the maximum ratings and is not entered as a rating.

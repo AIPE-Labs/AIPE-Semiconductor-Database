@@ -1,0 +1,1664 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: Infineon
+part_number: F4-6MR20W3M1H-B11
+technology: SiC_MOSFET
+integration: module
+package: EasyPACK™
+switch_count: 4
+datasheet:
+  url: https://www.infineon.com/assets/row/public/documents/24/49/infineon-f4-6mr20w3m1h-b11-datasheet-en.pdf
+  document_id: IFX-ABK139-002
+  revision: Revision 1.00
+  date: '2024-11-11'
+  pages: 18
+  sha256: 562be7071ffbeba703c0d54eb876c11fc44cdd98b37058fcaadc97d2b58679ac
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: v_isolation_rms
+  symbol: VISOL
+  value: 3.2
+  unit: kV
+  conditions:
+    test_duration:
+      value: 1
+      unit: min
+  conditions_printed: RMS, f = 50 Hz, t = 1 min
+  locator:
+    page: 3
+    table: Table 1 Insulation coordination
+  element: module
+  basis: per_module
+  flags:
+  - single_value_column
+  note: Row "Isolation test voltage"; single "Values" column, a test value, entered as bare value (rule 32); the test frequency 50 Hz is in conditions_printed only
+- quantity: v_isolation_rms
+  symbol: VISOL(NTC)
+  value: 3.2
+  unit: kV
+  conditions:
+    test_duration:
+      value: 1
+      unit: min
+  conditions_printed: RMS, f = 50 Hz, t = 1 min
+  locator:
+    page: 3
+    table: Table 1 Insulation coordination
+  element: ntc
+  basis: not_stated
+  flags:
+  - single_value_column
+  note: Row "Isolation test voltage NTC"; single "Values" column, entered as bare value; the test frequency 50 Hz is in conditions_printed only
+- quantity: lstray
+  symbol: LsCE
+  typ: 22
+  unit: nH
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 2 Characteristic values
+  element: module
+  basis: per_module
+  note: Row "Stray inductance module"
+- quantity: r_lead
+  symbol: RCC'+EE'
+  typ: 1.4
+  unit: mΩ
+  conditions:
+    heatsink_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TH = 25 °C, per switch
+  locator:
+    page: 3
+    table: Table 2 Characteristic values
+  element: module
+  basis: per_switch
+  note: Row "Module lead resistance, terminals - chip"
+- quantity: vds_max
+  symbol: VDSS
+  max: 2000
+  unit: V
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tvj = 25 °C
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: id_max
+  symbol: IDDC
+  max: 135
+  unit: A
+  conditions:
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_voltage_on:
+      value: 18
+      unit: V
+    heatsink_temperature:
+      value: 65
+      unit: °C
+  conditions_printed: Tvj = 175 °C, VGS = 18 V, TH = 65 °C
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; Row "Continuous DC drain current"
+- quantity: id_pulse_max
+  symbol: IDRM
+  max: 320
+  unit: A
+  conditions: {}
+  conditions_printed: verified by design, tp limited by Tvjmax
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; Row "Repetitive peak drain current"
+- quantity: vgs_max
+  symbol: VGS
+  max: 23
+  unit: V
+  conditions: {}
+  conditions_printed: D < 0.01
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  flags:
+  - transient_rating
+  note: Section "MOSFET, T1-T4"; Printed as "-10/23" in one Values cell, row "Gate-source voltage, max. transient voltage"
+- quantity: vgs_min
+  symbol: VGS
+  min: -10
+  unit: V
+  conditions: {}
+  conditions_printed: D < 0.01
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  flags:
+  - transient_rating
+  note: Section "MOSFET, T1-T4"; Printed as "-10/23" in one Values cell, row "Gate-source voltage, max. transient voltage"
+- quantity: vgs_max
+  symbol: VGS
+  max: 20
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; Printed as "-7/20" in one Values cell, row "Gate-source voltage, max. static voltage"
+- quantity: vgs_min
+  symbol: VGS
+  min: -7
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; Printed as "-7/20" in one Values cell, row "Gate-source voltage, max. static voltage"
+- quantity: vgs_on_recommended
+  symbol: VGS(on)
+  min: 15
+  max: 18
+  unit: V
+  conditions: {}
+  conditions_printed: 15...18
+  locator:
+    page: 4
+    table: Table 4 Recommended values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; Printed as the range "15...18" in one Values cell; entered as min and max
+- quantity: vgs_off_recommended
+  symbol: VGS(off)
+  min: -5
+  max: -2
+  unit: V
+  conditions: {}
+  conditions_printed: -5...-2
+  locator:
+    page: 4
+    table: Table 4 Recommended values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; Printed as the range "-5...-2" in one Values cell; entered as min and max
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 5.1
+  max: 8.1
+  unit: mΩ
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 160 A, VGS = 18 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 10.9
+  unit: mΩ
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 160 A, VGS = 18 V, Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 15.4
+  unit: mΩ
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 160 A, VGS = 18 V, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 5.6
+  unit: mΩ
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 160 A, VGS = 15 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: vgs_th
+  symbol: VGS(th)
+  min: 3.45
+  typ: 4.3
+  max: 5.15
+  unit: V
+  conditions:
+    drain_current:
+      value: 112
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 112 mA, VDS = VGS, (tested after 1ms pulse at VGS = +20 V), Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; VDS = VGS is in conditions_printed only
+- quantity: qg_total
+  symbol: QG
+  typ: 0.78
+  unit: µC
+  conditions:
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 1200 V, VGS = -3 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; The row prints a single gate voltage "VGS = -3 V" (not -3/18 V); it is structured as gate_voltage
+- quantity: rg_internal
+  symbol: RGint
+  typ: 1.8
+  unit: Ω
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: ciss
+  symbol: CISS
+  typ: 24.1
+  unit: nF
+  conditions:
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: f = 100 kHz, VDS = 1200 V, VGS = 0 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: coss
+  symbol: COSS
+  typ: 0.563
+  unit: nF
+  conditions:
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: f = 100 kHz, VDS = 1200 V, VGS = 0 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: crss
+  symbol: Crss
+  typ: 0.041
+  unit: nF
+  conditions:
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: f = 100 kHz, VDS = 1200 V, VGS = 0 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: eoss
+  symbol: EOSS
+  typ: 508
+  unit: µJ
+  conditions:
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS = 1200 V, VGS = -3/18 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; Row "COSS stored energy"; the printed "VGS = -3/18 V" is structured as off and on gate voltage
+- quantity: idss
+  symbol: IDSS
+  typ: 0.04
+  max: 378
+  unit: µA
+  conditions:
+    drain_source_voltage:
+      value: 2000
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS = 2000 V, VGS = -3 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: igss
+  symbol: IGSS
+  max: 400
+  unit: nA
+  conditions:
+    drain_source_voltage:
+      value: 0
+      unit: V
+    gate_voltage:
+      value: 20
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS = 0 V, Tvj = 25 °C, VGS = 20 V
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: td_on
+  symbol: td on
+  typ: 70
+  unit: ns
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_on:
+      value: 4.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 160 A, RGon = 4.3 Ω, VDD = 1200 V, VGS = -3/18 V, tdead = 1000 ns, 0.1 VGS to 0.1 ID, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: td_on
+  symbol: td on
+  typ: 69
+  unit: ns
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_on:
+      value: 4.3
+      unit: Ω
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 160 A, RGon = 4.3 Ω, VDD = 1200 V, VGS = -3/18 V, tdead = 1000 ns, 0.1 VGS to 0.1 ID, Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: td_on
+  symbol: td on
+  typ: 69
+  unit: ns
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_on:
+      value: 4.3
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 160 A, RGon = 4.3 Ω, VDD = 1200 V, VGS = -3/18 V, tdead = 1000 ns, 0.1 VGS to 0.1 ID, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: tr
+  symbol: tr
+  typ: 29
+  unit: ns
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_on:
+      value: 4.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 160 A, RGon = 4.3 Ω, VDD = 1200 V, VGS = -3/18 V, tdead = 1000 ns, 0.1 ID to 0.9 ID, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: tr
+  symbol: tr
+  typ: 29
+  unit: ns
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_on:
+      value: 4.3
+      unit: Ω
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 160 A, RGon = 4.3 Ω, VDD = 1200 V, VGS = -3/18 V, tdead = 1000 ns, 0.1 ID to 0.9 ID, Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: tr
+  symbol: tr
+  typ: 29
+  unit: ns
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_on:
+      value: 4.3
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 160 A, RGon = 4.3 Ω, VDD = 1200 V, VGS = -3/18 V, tdead = 1000 ns, 0.1 ID to 0.9 ID, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: td_off
+  symbol: td off
+  typ: 107
+  unit: ns
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 160 A, RGoff = 0.51 Ω, VDD = 1200 V, VGS = -3/18 V, 0.9 VGS to 0.9 ID, Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: td_off
+  symbol: td off
+  typ: 113
+  unit: ns
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 160 A, RGoff = 0.51 Ω, VDD = 1200 V, VGS = -3/18 V, 0.9 VGS to 0.9 ID, Tvj = 125 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: td_off
+  symbol: td off
+  typ: 119
+  unit: ns
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 160 A, RGoff = 0.51 Ω, VDD = 1200 V, VGS = -3/18 V, 0.9 VGS to 0.9 ID, Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: tf
+  symbol: tf
+  typ: 33
+  unit: ns
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 160 A, RGoff = 0.51 Ω, VDD = 1200 V, VGS = -3/18 V, 0.9 ID to 0.1 ID, Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: tf
+  symbol: tf
+  typ: 36
+  unit: ns
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 160 A, RGoff = 0.51 Ω, VDD = 1200 V, VGS = -3/18 V, 0.9 ID to 0.1 ID, Tvj = 125 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: tf
+  symbol: tf
+  typ: 38
+  unit: ns
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 160 A, RGoff = 0.51 Ω, VDD = 1200 V, VGS = -3/18 V, 0.9 ID to 0.1 ID, Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: eon
+  symbol: Eon
+  typ: 10.8
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    stray_inductance:
+      value: 15
+      unit: nH
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_on:
+      value: 4.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 160 A, VDD = 1200 V, Lσ = 15 nH, VGS = -3/18 V, RGon = 4.3 Ω, di/dt = 4.5 kA/µs (Tvj = 175 °C), tdead = 1000 ns, Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; The printed slope is stated for Tvj = 175 °C only and is not structured for this temperature
+- quantity: eon
+  symbol: Eon
+  typ: 12.5
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    stray_inductance:
+      value: 15
+      unit: nH
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_on:
+      value: 4.3
+      unit: Ω
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 160 A, VDD = 1200 V, Lσ = 15 nH, VGS = -3/18 V, RGon = 4.3 Ω, di/dt = 4.5 kA/µs (Tvj = 175 °C), tdead = 1000 ns, Tvj = 125 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; The printed slope is stated for Tvj = 175 °C only and is not structured for this temperature
+- quantity: eon
+  symbol: Eon
+  typ: 15.1
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    stray_inductance:
+      value: 15
+      unit: nH
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_on:
+      value: 4.3
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    di_dt:
+      value: 4.5
+      unit: kA/µs
+  conditions_printed: ID = 160 A, VDD = 1200 V, Lσ = 15 nH, VGS = -3/18 V, RGon = 4.3 Ω, di/dt = 4.5 kA/µs (Tvj = 175 °C), tdead = 1000 ns, Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: eon
+  symbol: Eon,o
+  typ: 7.6
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    stray_inductance:
+      value: 15
+      unit: nH
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_on:
+      value: 2.4
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 160 A, VDD = 1200 V, Lσ = 15 nH, VGS = -3/18 V, RGon,o = 2.4 Ω, di/dt = 6 kA/µs (Tvj = 175 °C), tdead = 100 ns, Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; Row "Turn-on energy loss per pulse, optimized" (Eon,o with RGon,o and tdead = 100 ns); The printed slope is stated for Tvj = 175 °C only and is not structured for this temperature
+- quantity: eon
+  symbol: Eon,o
+  typ: 7.9
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    stray_inductance:
+      value: 15
+      unit: nH
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_on:
+      value: 2.4
+      unit: Ω
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 160 A, VDD = 1200 V, Lσ = 15 nH, VGS = -3/18 V, RGon,o = 2.4 Ω, di/dt = 6 kA/µs (Tvj = 175 °C), tdead = 100 ns, Tvj = 125 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; Row "Turn-on energy loss per pulse, optimized" (Eon,o with RGon,o and tdead = 100 ns); The printed slope is stated for Tvj = 175 °C only and is not structured for this temperature
+- quantity: eon
+  symbol: Eon,o
+  typ: 8.7
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    stray_inductance:
+      value: 15
+      unit: nH
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_on:
+      value: 2.4
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    di_dt:
+      value: 6
+      unit: kA/µs
+  conditions_printed: ID = 160 A, VDD = 1200 V, Lσ = 15 nH, VGS = -3/18 V, RGon,o = 2.4 Ω, di/dt = 6 kA/µs (Tvj = 175 °C), tdead = 100 ns, Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; Row "Turn-on energy loss per pulse, optimized" (Eon,o with RGon,o and tdead = 100 ns)
+- quantity: eoff
+  symbol: Eoff
+  typ: 2.7
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    stray_inductance:
+      value: 15
+      unit: nH
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 160 A, VDD = 1200 V, Lσ = 15 nH, VGS = -3/18 V, RGoff = 0.51 Ω, dv/dt = 38.5 kV/µs (Tvj = 175 °C), Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; The printed slope is stated for Tvj = 175 °C only and is not structured for this temperature
+- quantity: eoff
+  symbol: Eoff
+  typ: 3
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    stray_inductance:
+      value: 15
+      unit: nH
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 160 A, VDD = 1200 V, Lσ = 15 nH, VGS = -3/18 V, RGoff = 0.51 Ω, dv/dt = 38.5 kV/µs (Tvj = 175 °C), Tvj = 125 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; The printed slope is stated for Tvj = 175 °C only and is not structured for this temperature
+- quantity: eoff
+  symbol: Eoff
+  typ: 3.1
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    stray_inductance:
+      value: 15
+      unit: nH
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    dv_dt:
+      value: 38.5
+      unit: kV/µs
+  conditions_printed: ID = 160 A, VDD = 1200 V, Lσ = 15 nH, VGS = -3/18 V, RGoff = 0.51 Ω, dv/dt = 38.5 kV/µs (Tvj = 175 °C), Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"
+- quantity: rth_jhs
+  symbol: RthJH
+  typ: 0.238
+  unit: K/W
+  conditions: {}
+  conditions_printed: per MOSFET, λgrease = 3.3 W/(m·K)
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: per_switch
+  note: Section "MOSFET, T1-T4"; Row "Thermal resistance, junction to heat sink"; printed "per MOSFET"
+- quantity: tj_min
+  symbol: Tvj op
+  min: -40
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; Row "Temperature under switching conditions" (Tvj op) of the MOSFET table
+- quantity: tj_max
+  symbol: Tvj op
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "MOSFET, T1-T4"; Row "Temperature under switching conditions" (Tvj op) of the MOSFET table; a note under the table allows Tvj op > 150 °C for operation at overload conditions only and refers to an application note
+- quantity: if_max
+  symbol: ISD
+  max: 100
+  unit: A
+  conditions:
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_voltage:
+      value: -3
+      unit: V
+    heatsink_temperature:
+      value: 65
+      unit: °C
+  conditions_printed: Tvj = 175 °C, VGS = -3 V, TH = 65 °C
+  locator:
+    page: 5
+    table: Table 6 Maximum rated values
+  element: diode
+  basis: not_stated
+  note: 'Section "Body diode (MOSFET, T1-T4)": row "DC body diode forward current"'
+- quantity: vsd
+  symbol: VSD
+  typ: 4.4
+  max: 5.95
+  unit: V
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ISD = 160 A, VGS = -3 V, Tvj = 25 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"
+- quantity: vsd
+  symbol: VSD
+  typ: 4
+  unit: V
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ISD = 160 A, VGS = -3 V, Tvj = 125 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"
+- quantity: vsd
+  symbol: VSD
+  typ: 3.85
+  unit: V
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ISD = 160 A, VGS = -3 V, Tvj = 175 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"
+- quantity: irrm
+  symbol: Irrm
+  typ: 88
+  unit: A
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+    di_dt:
+      value: 4.5
+      unit: kA/µs
+  conditions_printed: ISD = 160 A, dis/dt = 4.5 kA/µs, VDD = 1200 V, VGS = -3 V, tdead = 1000 ns, Tvj = 25 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"; the printed VGS = -3 V of the recovery test is structured as gate_voltage_off
+- quantity: irrm
+  symbol: Irrm
+  typ: 118
+  unit: A
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+    di_dt:
+      value: 4.5
+      unit: kA/µs
+  conditions_printed: ISD = 160 A, dis/dt = 4.5 kA/µs, VDD = 1200 V, VGS = -3 V, tdead = 1000 ns, Tvj = 125 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"; the printed VGS = -3 V of the recovery test is structured as gate_voltage_off
+- quantity: irrm
+  symbol: Irrm
+  typ: 162
+  unit: A
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+    di_dt:
+      value: 4.5
+      unit: kA/µs
+  conditions_printed: ISD = 160 A, dis/dt = 4.5 kA/µs, VDD = 1200 V, VGS = -3 V, tdead = 1000 ns, Tvj = 175 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"; the printed VGS = -3 V of the recovery test is structured as gate_voltage_off
+- quantity: qrr
+  symbol: Qrr
+  typ: 4.3
+  unit: µC
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+    di_dt:
+      value: 4.5
+      unit: kA/µs
+  conditions_printed: ISD = 160 A, dis/dt = 4.5 kA/µs, VDD = 1200 V, VGS = -3 V, tdead = 1000 ns, Tvj = 25 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"; the printed VGS = -3 V of the recovery test is structured as gate_voltage_off
+- quantity: qrr
+  symbol: Qrr
+  typ: 5.9
+  unit: µC
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+    di_dt:
+      value: 4.5
+      unit: kA/µs
+  conditions_printed: ISD = 160 A, dis/dt = 4.5 kA/µs, VDD = 1200 V, VGS = -3 V, tdead = 1000 ns, Tvj = 125 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"; the printed VGS = -3 V of the recovery test is structured as gate_voltage_off
+- quantity: qrr
+  symbol: Qrr
+  typ: 8.8
+  unit: µC
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+    di_dt:
+      value: 4.5
+      unit: kA/µs
+  conditions_printed: ISD = 160 A, dis/dt = 4.5 kA/µs, VDD = 1200 V, VGS = -3 V, tdead = 1000 ns, Tvj = 175 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"; the printed VGS = -3 V of the recovery test is structured as gate_voltage_off
+- quantity: err
+  symbol: Erec
+  typ: 3.5
+  unit: mJ
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ISD = 160 A, dis/dt = 4.5 kA/µs (Tvj = 175 °C), VDD = 1200 V, VGS = -3 V, tdead = 1000 ns, Tvj = 25 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"; The printed slope is stated for Tvj = 175 °C only and is not structured for this temperature
+- quantity: err
+  symbol: Erec
+  typ: 4.3
+  unit: mJ
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ISD = 160 A, dis/dt = 4.5 kA/µs (Tvj = 175 °C), VDD = 1200 V, VGS = -3 V, tdead = 1000 ns, Tvj = 125 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"; The printed slope is stated for Tvj = 175 °C only and is not structured for this temperature
+- quantity: err
+  symbol: Erec
+  typ: 5.4
+  unit: mJ
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+    di_dt:
+      value: 4.5
+      unit: kA/µs
+  conditions_printed: ISD = 160 A, dis/dt = 4.5 kA/µs (Tvj = 175 °C), VDD = 1200 V, VGS = -3 V, tdead = 1000 ns, Tvj = 175 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"
+- quantity: err
+  symbol: Erec,o
+  typ: 2.5
+  unit: mJ
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ISD = 160 A, dis/dt = 6 kA/µs (Tvj = 175 °C), VDD = 1200 V, VGS = -3 V, tdead = 100 ns, Tvj = 25 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"; row "Reverse recovery energy, optimized"; The printed slope is stated for Tvj = 175 °C only and is not structured for this temperature
+- quantity: err
+  symbol: Erec,o
+  typ: 2.8
+  unit: mJ
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ISD = 160 A, dis/dt = 6 kA/µs (Tvj = 175 °C), VDD = 1200 V, VGS = -3 V, tdead = 100 ns, Tvj = 125 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"; row "Reverse recovery energy, optimized"; The printed slope is stated for Tvj = 175 °C only and is not structured for this temperature
+- quantity: err
+  symbol: Erec,o
+  typ: 4.1
+  unit: mJ
+  conditions:
+    source_current:
+      value: 160
+      unit: A
+    dc_bus_voltage:
+      value: 1200
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+    di_dt:
+      value: 6
+      unit: kA/µs
+  conditions_printed: ISD = 160 A, dis/dt = 6 kA/µs (Tvj = 175 °C), VDD = 1200 V, VGS = -3 V, tdead = 100 ns, Tvj = 175 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Body diode (MOSFET, T1-T4)"; row "Reverse recovery energy, optimized"
+- quantity: ntc_r25
+  symbol: R25
+  typ: 5
+  unit: kΩ
+  conditions: {}
+  conditions_printed: TNTC = 25 °C
+  locator:
+    page: 6
+    table: Table 8 Characteristic values
+  element: ntc
+  basis: not_stated
+  note: Row "Rated resistance"; TNTC is the NTC temperature and has no structured name
+- quantity: ntc_b
+  symbol: B25/50
+  typ: 3375
+  unit: K
+  conditions: {}
+  conditions_printed: R2 = R25 exp[B25/50(1/T2-1/(298,15 K))]
+  locator:
+    page: 6
+    table: Table 8 Characteristic values
+  element: ntc
+  basis: not_stated
+- quantity: ntc_b
+  symbol: B25/80
+  typ: 3411
+  unit: K
+  conditions: {}
+  conditions_printed: R2 = R25 exp[B25/80(1/T2-1/(298,15 K))]
+  locator:
+    page: 6
+    table: Table 8 Characteristic values
+  element: ntc
+  basis: not_stated
+- quantity: ntc_b
+  symbol: B25/100
+  typ: 3433
+  unit: K
+  conditions: {}
+  conditions_printed: R2 = R25 exp[B25/100(1/T2-1/(298,15 K))]
+  locator:
+    page: 6
+    table: Table 8 Characteristic values
+  element: ntc
+  basis: not_stated
+absent:
+- quantity: pd_max
+  reason: not_stated_in_source
+  note: No power dissipation rating of the MOSFET in the document
+- quantity: qgs
+  reason: not_stated_in_source
+  note: Only the total gate charge QG is printed
+- quantity: qgd
+  reason: not_stated_in_source
+  note: Only the total gate charge QG is printed
+- quantity: trr
+  reason: not_stated_in_source
+  note: The body-diode table prints Irrm, Qrr and Erec only
+- quantity: rth_jc
+  reason: not_stated_in_source
+  note: Only junction to heat sink (RthJH) is printed; entered as rth_jhs
+- quantity: vbr_dss
+  reason: not_stated_in_source
+  note: No breakdown-voltage row; VDSS is the rating
+- quantity: if_pulse_max
+  reason: not_stated_in_source
+  note: No pulsed body-diode current rating
+- quantity: eas
+  reason: not_stated_in_source
+  note: No avalanche rating
+notes:
+- 'Sections transcribed: "Package", "MOSFET, T1-T4", "Body diode (MOSFET, T1-T4)", "NTC-Thermistor". The datasheet prints the part name as F4-6MR20W3M1H_B11.'
+- 'The datasheet prints no word for the circuit (title: EasyPACK™ module with CoolSiC™ Trench MOSFET and PressFIT / NTC); topology is therefore left out. switch_count 4 counts the MOSFETs with their own gate terminals (T1-T4, G1-G4) in the circuit diagram on page 14: two separate series pairs, T1/T2 between P1 and N1 (output X1) and T3/T4 between P2 and N2 (output X2); the diagram also shows two NTCs (X3/X4, X5/X6).'
+- basis is not_stated wherever the datasheet does not print what a value refers to; it is per_switch where the datasheet prints "per MOSFET" or "per switch".
+- 'Printed in Table 3 without a quantity key for a MOSFET, not entered: Implemented drain current IDN = 160 A (also in the feature list of page 1 with IDRM = 320 A). Not entered: the note under Table 2 limiting the continuous current to 25A rms per connector pin.'
+- 'Printed in tables but without a quantity key, not entered: storage temperature Tstg (-40 / 125 °C), mounting torque for module mounting M (M5 screw, 1.3 / 1.5 Nm), weight (78 g), CTI (> 400), RTI (140 °C, housing), internal isolation (Al2O3), NTC deviation of R100 (-5 / 5 %, TNTC = 100 °C, R100 = 493 Ω), NTC power dissipation P25 (max 20 mW).'
+- The rows "Turn-on energy loss per pulse, optimized" (Eon,o) and "Reverse recovery energy, optimized" (Erec,o) are entered as further eon and err entries with the printed symbol; they differ from Eon / Erec by gate resistor, slope and tdead (100 ns instead of 1000 ns). tdead and the measurement limits of the switching times (0.1 VGS to 0.1 ID, ...) have no structured name and stay in conditions_printed.
+- The isolation test voltages stand in a single "Values" column and are entered as bare values (rule 32).

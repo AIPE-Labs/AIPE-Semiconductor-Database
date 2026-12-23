@@ -1,0 +1,894 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: Mitsubishi Electric
+part_number: CM150DY-24T
+technology: IGBT
+integration: module
+package: insulated type, nickel-plating tab terminals
+topology: dual switch (half-bridge)
+switch_count: 2
+datasheet:
+  url: https://www.mitsubishielectric.com/semiconductors/powerdevices/datasheets/igbt/t_series/cm150dy-24t_e.pdf
+  date: December 2020
+  pages: 11
+  sha256: 16995274d308693b2ae9e755a417a37d33495834469591e7621e0485665b9147
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vces_max
+  symbol: VCES
+  max: 1200
+  unit: V
+  conditions_printed: 'G-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+- quantity: vges_max
+  symbol: VGES
+  max: 20
+  unit: V
+  conditions_printed: 'C-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  note: printed as ± 20
+- quantity: ic_max
+  symbol: IC
+  max: 150
+  unit: A
+  conditions:
+    case_temperature:
+      value: 145
+      unit: °C
+  conditions_printed: 'DC, TC=145 °C* (Note2, 4); header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  note: '*: The value of PC-TIM applied module is limited by the heat resistant temperature of PC-TIM.'
+- quantity: ic_pulse_max
+  symbol: ICRM
+  max: 300
+  unit: A
+  conditions_printed: 'Pulse, Repetitive (Note3); header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+- quantity: pd_max
+  symbol: Ptot
+  max: 1610
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'TC=25 °C (Note2, 4); header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+- quantity: if_max
+  symbol: IE
+  max: 150
+  unit: A
+  conditions_printed: 'DC (Note2); header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified)
+  element: diode
+  basis: not_stated
+  note: emitter current of the anti-parallel free-wheeling diode (Note1)
+- quantity: if_pulse_max
+  symbol: IERM
+  max: 300
+  unit: A
+  conditions_printed: 'Pulse, Repetitive (Note3); header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified)
+  element: diode
+  basis: not_stated
+  note: emitter current of the anti-parallel free-wheeling diode (Note1)
+- quantity: v_isolation_rms
+  symbol: Visol
+  value: 4000
+  unit: V
+  conditions:
+    test_duration:
+      value: 1
+      unit: min
+  conditions_printed: 'Terminals to base plate, RMS, f=60 Hz, AC 1 min; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified)
+  element: module
+  basis: per_module
+- quantity: tj_max
+  symbol: Tvjmax
+  max: 175
+  unit: °C
+  conditions_printed: 'Instantaneous event (overload) (Note8); header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified)
+  element: module
+  basis: not_stated
+- quantity: tj_min
+  symbol: Tvjop
+  min: -40
+  unit: °C
+  conditions_printed: 'Continuous operation (under switching) (Note8); printed -40 ~ +150; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified)
+  element: module
+  basis: not_stated
+  note: lower end of the operating junction temperature range Tvjop; its upper end (+150 °C) is not the Tvjmax rating
+- quantity: ices
+  symbol: ICES
+  max: 1.0
+  unit: mA
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE=VCES, G-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: iges
+  symbol: IGES
+  max: 0.5
+  unit: µA
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGE=VGES, C-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: vge_th
+  symbol: VGE(th)
+  min: 5.4
+  typ: 6.0
+  max: 6.6
+  unit: V
+  conditions:
+    collector_current:
+      value: 15
+      unit: mA
+    collector_emitter_voltage:
+      value: 10
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IC=15 mA, VCE=10 V; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: vce_sat
+  symbol: VCEsat (Terminal)
+  typ: 1.65
+  max: 1.95
+  unit: V
+  conditions:
+    collector_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IC=150 A, VGE=15 V, Refer to the figure of test circuit (Note5), Tvj=25 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - at_terminal
+- quantity: vce_sat
+  symbol: VCEsat (Terminal)
+  typ: 1.9
+  unit: V
+  conditions:
+    collector_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IC=150 A, VGE=15 V, Refer to the figure of test circuit (Note5), Tvj=125 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - at_terminal
+- quantity: vce_sat
+  symbol: VCEsat (Terminal)
+  typ: 1.95
+  unit: V
+  conditions:
+    collector_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: IC=150 A, VGE=15 V, Refer to the figure of test circuit (Note5), Tvj=150 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - at_terminal
+- quantity: vce_sat
+  symbol: VCEsat (Chip)
+  typ: 1.55
+  max: 1.8
+  unit: V
+  conditions:
+    collector_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IC=150 A, VGE=15 V, (Note5), Tvj=25 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - at_chip
+- quantity: vce_sat
+  symbol: VCEsat (Chip)
+  typ: 1.75
+  unit: V
+  conditions:
+    collector_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IC=150 A, VGE=15 V, (Note5), Tvj=125 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - at_chip
+- quantity: vce_sat
+  symbol: VCEsat (Chip)
+  typ: 1.8
+  unit: V
+  conditions:
+    collector_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: IC=150 A, VGE=15 V, (Note5), Tvj=150 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - at_chip
+- quantity: cies
+  symbol: Cies
+  max: 30.8
+  unit: nF
+  conditions:
+    collector_emitter_voltage:
+      value: 10
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE=10 V, G-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: coes
+  symbol: Coes
+  max: 0.9
+  unit: nF
+  conditions:
+    collector_emitter_voltage:
+      value: 10
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE=10 V, G-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: cres
+  symbol: Cres
+  max: 0.4
+  unit: nF
+  conditions:
+    collector_emitter_voltage:
+      value: 10
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE=10 V, G-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: qg_total
+  symbol: QG
+  typ: 1.0
+  unit: µC
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=150 A, VGE=15 V; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_on
+  symbol: td(on)
+  max: 500
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=150 A, VGE=±15 V, RG=0 Ω, Inductive load; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: tr
+  symbol: tr
+  max: 150
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=150 A, VGE=±15 V, RG=0 Ω, Inductive load; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_off
+  symbol: td(off)
+  max: 500
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=150 A, VGE=±15 V, RG=0 Ω, Inductive load; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: tf
+  symbol: tf
+  max: 300
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=150 A, VGE=±15 V, RG=0 Ω, Inductive load; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: vf_diode
+  symbol: VEC (Terminal)
+  typ: 1.75
+  max: 2.15
+  unit: V
+  conditions:
+    forward_current:
+      value: 150
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IE=150 A, G-E short-circuited, Refer to the figure of test circuit (Note5), Tvj=25 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: diode
+  basis: not_stated
+  flags:
+  - at_terminal
+  note: emitter-collector voltage of the free-wheeling diode (Note1)
+- quantity: vf_diode
+  symbol: VEC (Terminal)
+  typ: 1.9
+  unit: V
+  conditions:
+    forward_current:
+      value: 150
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IE=150 A, G-E short-circuited, Refer to the figure of test circuit (Note5), Tvj=125 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: diode
+  basis: not_stated
+  flags:
+  - at_terminal
+  note: emitter-collector voltage of the free-wheeling diode (Note1)
+- quantity: vf_diode
+  symbol: VEC (Terminal)
+  typ: 1.9
+  unit: V
+  conditions:
+    forward_current:
+      value: 150
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: IE=150 A, G-E short-circuited, Refer to the figure of test circuit (Note5), Tvj=150 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: diode
+  basis: not_stated
+  flags:
+  - at_terminal
+  note: emitter-collector voltage of the free-wheeling diode (Note1)
+- quantity: vf_diode
+  symbol: VEC (Chip)
+  typ: 1.65
+  max: 2.0
+  unit: V
+  conditions:
+    forward_current:
+      value: 150
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IE=150 A, G-E short-circuited, (Note5), Tvj=25 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: diode
+  basis: not_stated
+  flags:
+  - at_chip
+  note: emitter-collector voltage of the free-wheeling diode (Note1)
+- quantity: vf_diode
+  symbol: VEC (Chip)
+  typ: 1.65
+  unit: V
+  conditions:
+    forward_current:
+      value: 150
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IE=150 A, G-E short-circuited, (Note5), Tvj=125 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: diode
+  basis: not_stated
+  flags:
+  - at_chip
+  note: emitter-collector voltage of the free-wheeling diode (Note1)
+- quantity: vf_diode
+  symbol: VEC (Chip)
+  typ: 1.65
+  unit: V
+  conditions:
+    forward_current:
+      value: 150
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: IE=150 A, G-E short-circuited, (Note5), Tvj=150 °C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: diode
+  basis: not_stated
+  flags:
+  - at_chip
+  note: emitter-collector voltage of the free-wheeling diode (Note1)
+- quantity: trr
+  symbol: trr
+  max: 400
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IE=150 A, VGE=±15 V, RG=0 Ω, Inductive load; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: diode
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: qrr
+  symbol: Qrr
+  typ: 15
+  unit: µC
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IE=150 A, VGE=±15 V, RG=0 Ω, Inductive load; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: diode
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: eon
+  symbol: Eon
+  typ: 11.6
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: VCC=600 V, IC=IE=150 A, VGE=±15 V, RG=0 Ω, Tvj=150 °C, Inductive load
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  note: turn-on switching energy per pulse
+- quantity: eoff
+  symbol: Eoff
+  typ: 15.7
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: VCC=600 V, IC=IE=150 A, VGE=±15 V, RG=0 Ω, Tvj=150 °C, Inductive load
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: not_stated
+  note: turn-off switching energy per pulse
+- quantity: err
+  symbol: Err
+  typ: 6.8
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 0
+      unit: Ω
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: VCC=600 V, IC=IE=150 A, VGE=±15 V, RG=0 Ω, Tvj=150 °C, Inductive load
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: diode
+  basis: not_stated
+  note: reverse recovery energy per pulse
+- quantity: r_lead
+  symbol: RCC'+EE'
+  typ: 0.2
+  unit: mΩ
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Main terminals-chip, per switch, TC=25 °C (Note4)
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: module
+  basis: per_switch
+- quantity: rg_internal
+  symbol: rg
+  typ: 3.0
+  unit: Ω
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Per switch; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified)
+  element: transistor
+  basis: per_switch
+  flags:
+  - conditions_inherited_from_header
+- quantity: rth_jc
+  symbol: Rth(j-c)Q
+  max: 93
+  unit: K/kW
+  conditions_printed: Junction to case, per Inverter IGBT (Note4)
+  locator:
+    page: 3
+    table: THERMAL RESISTANCE CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: rth_jc_diode
+  symbol: Rth(j-c)D
+  max: 161
+  unit: K/kW
+  conditions_printed: Junction to case, per Inverter FWD (Note4)
+  locator:
+    page: 3
+    table: THERMAL RESISTANCE CHARACTERISTICS
+  element: diode
+  basis: per_device
+  note: per FWD
+- quantity: rth_ch
+  symbol: Rth(c-s)
+  typ: 36.6
+  unit: K/kW
+  conditions_printed: Case to heat sink, per 1 module, Thermal grease applied (Note4,6,8)
+  locator:
+    page: 3
+    table: THERMAL RESISTANCE CHARACTERISTICS
+  element: module
+  basis: per_module
+  note: 'contact thermal resistance; Note6: Typical value is measured by using thermally conductive grease of λ=3.0 W/(m·K)/D(C-S)=50 μm.'
+- quantity: vgs_on_recommended
+  symbol: VGEon
+  min: 13.5
+  typ: 15.0
+  max: 16.5
+  unit: V
+  conditions_printed: Gate (-emitter drive) voltage; Applied across G1-Es1/G2-Es2 terminals
+  locator:
+    page: 4
+    table: RECOMMENDED OPERATING CONDITIONS
+  element: transistor
+  basis: not_stated
+absent:
+- quantity: irrm
+  reason: stated_only_as_figure
+  note: page 8, FREE WHEELING DIODE REVERSE RECOVERY CHARACTERISTICS (TYPICAL)
+- quantity: lstray
+  reason: not_stated_in_source
+  note: no stray inductance is printed; the tables give only the internal lead resistance RCC'+EE'
+notes:
+- Diode quantities are printed with the symbols IE / VEC (emitter current, emitter-collector voltage of the free-wheeling diode, Note1); IE is entered as forward_current.
+- The maximum-ratings and electrical-characteristics tables do not say per switch; basis is not_stated there except on the rows that print 'per switch'.
+- 'Printed in tables without a quantity key, not entered: TCmax 150 °C*, Tvjop -40 ~ +150 °C (only its lower end is entered, as tj_min), Tstg -40 ~ +150 °C*, recommended VCC (typ 600 V, max 850 V, applied across C1-E2 terminals), recommended external RG (min 0 Ω, max 39 Ω, per switch), mechanical characteristics.'
+- Short-circuit safe operating area is printed only as a figure (page 9); no short-circuit time or current in the tables.
+- 'Option printed on page 1: PC-TIM (Phase Change Thermal Interface Material) pre-apply; the values marked * are limited by the heat resistant temperature of PC-TIM.'
+- The document carries no document number or revision; only the publication date is printed.

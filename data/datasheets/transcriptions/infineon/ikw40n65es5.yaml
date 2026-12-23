@@ -1,0 +1,1176 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: Infineon
+part_number: IKW40N65ES5
+technology: IGBT
+integration: discrete
+package: PG-TO247-3
+configuration: single switch with antiparallel diode
+datasheet:
+  url: https://www.infineon.com/assets/row/public/documents/24/49/infineon-ikw40n65es5-datasheet-en.pdf
+  revision: Rev. 2.2
+  date: '2015-10-16'
+  pages: 16
+  sha256: 8373dab5268d42cf34ac41e60d0a3a0ec0289fcda60f60f78c682f4a78b3759d
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vces_max
+  symbol: VCE
+  max: 650
+  unit: V
+  conditions: {}
+  conditions_printed: Tvj ≥ 25°C
+  note: Row "Collector-emitter voltage, Tvj ≥ 25°C"; the bound stays in conditions_printed
+  locator:
+    page: 4
+    table: Maximum Ratings
+- quantity: ic_max
+  symbol: IC
+  max: 79.0
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TC = 25°C
+  note: Row "DC collector current, limited by Tvjmax"
+  locator:
+    page: 4
+    table: Maximum Ratings
+- quantity: ic_max
+  symbol: IC
+  max: 50.0
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: TC = 100°C
+  note: Row "DC collector current, limited by Tvjmax"
+  locator:
+    page: 4
+    table: Maximum Ratings
+- quantity: ic_pulse_max
+  symbol: ICpuls
+  max: 160.0
+  unit: A
+  conditions: {}
+  conditions_printed: tp limited by Tvjmax
+  note: Row "Pulsed collector current, tp limited by Tvjmax"
+  locator:
+    page: 4
+    table: Maximum Ratings
+- quantity: if_max
+  symbol: IF
+  max: 79.0
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TC = 25°C
+  note: Antiparallel diode; row "Diode forward current, limited by Tvjmax"
+  locator:
+    page: 4
+    table: Maximum Ratings
+- quantity: if_max
+  symbol: IF
+  max: 50.0
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: TC = 100°C
+  note: Antiparallel diode; row "Diode forward current, limited by Tvjmax"
+  locator:
+    page: 4
+    table: Maximum Ratings
+- quantity: if_pulse_max
+  symbol: IFpuls
+  max: 160.0
+  unit: A
+  conditions: {}
+  conditions_printed: tp limited by Tvjmax
+  note: Antiparallel diode; row "Diode pulsed current, tp limited by Tvjmax"
+  locator:
+    page: 4
+    table: Maximum Ratings
+- quantity: vges_max
+  symbol: VGE
+  max: 20
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  note: Row "Gate-emitter voltage"; printed as ±20
+  locator:
+    page: 4
+    table: Maximum Ratings
+- quantity: vges_max
+  symbol: VGE
+  max: 30
+  unit: V
+  conditions: {}
+  conditions_printed: tp ≤ 10µs, D < 0.010
+  note: Row "Transient Gate-emitter voltage"; printed as ±30; pulse width and duty cycle printed as bounds, not structured
+  flags:
+  - transient_rating
+  locator:
+    page: 4
+    table: Maximum Ratings
+- quantity: pd_max
+  symbol: Ptot
+  max: 230.0
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TC = 25°C
+  locator:
+    page: 4
+    table: Maximum Ratings
+- quantity: pd_max
+  symbol: Ptot
+  max: 115.0
+  unit: W
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: TC = 100°C
+  locator:
+    page: 4
+    table: Maximum Ratings
+- quantity: tj_min
+  symbol: Tvj
+  min: -40
+  unit: °C
+  conditions: {}
+  conditions_printed: -40...+175
+  note: Row "Operating junction temperature"
+  locator:
+    page: 4
+    table: Maximum Ratings
+- quantity: tj_max
+  symbol: Tvj
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: -40...+175
+  note: Row "Operating junction temperature"
+  locator:
+    page: 4
+    table: Maximum Ratings
+- quantity: rth_jc
+  symbol: Rth(j-c)
+  max: 0.65
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  note: Row "IGBT thermal resistance, junction - case"; column "Max. Value"
+  locator:
+    page: 4
+    table: Thermal Resistance
+- quantity: rth_jc_diode
+  symbol: Rth(j-c)
+  max: 0.75
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  note: Row "Diode thermal resistance, junction - case"; column "Max. Value"
+  locator:
+    page: 4
+    table: Thermal Resistance
+- quantity: rth_ja
+  symbol: Rth(j-a)
+  max: 40
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  note: Row "Thermal resistance junction - ambient"; column "Max. Value"
+  locator:
+    page: 4
+    table: Thermal Resistance
+- quantity: vbr_ces
+  symbol: V(BR)CES
+  min: 650
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    collector_current:
+      value: 0.2
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 0V, IC = 0.20mA; Tvj = 25°C, unless otherwise specified
+  flags: &id001
+  - conditions_inherited_from_header
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: vce_sat
+  symbol: VCEsat
+  typ: 1.35
+  max: 1.7
+  unit: V
+  conditions:
+    gate_voltage_on:
+      value: 15.0
+      unit: V
+    collector_current:
+      value: 40.0
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 15.0V, IC = 40.0A, Tvj = 25°C
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: vce_sat
+  symbol: VCEsat
+  typ: 1.5
+  unit: V
+  conditions:
+    gate_voltage_on:
+      value: 15.0
+      unit: V
+    collector_current:
+      value: 40.0
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: VGE = 15.0V, IC = 40.0A, Tvj = 125°C
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: vce_sat
+  symbol: VCEsat
+  typ: 1.6
+  unit: V
+  conditions:
+    gate_voltage_on:
+      value: 15.0
+      unit: V
+    collector_current:
+      value: 40.0
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 15.0V, IC = 40.0A, Tvj = 175°C
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: vf_diode
+  symbol: VF
+  typ: 1.45
+  max: 1.7
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    forward_current:
+      value: 40.0
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 0V, IF = 40.0A, Tvj = 25°C
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: vf_diode
+  symbol: VF
+  typ: 1.42
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    forward_current:
+      value: 40.0
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: VGE = 0V, IF = 40.0A, Tvj = 125°C
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: vf_diode
+  symbol: VF
+  typ: 1.39
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    forward_current:
+      value: 40.0
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 0V, IF = 40.0A, Tvj = 175°C
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: vge_th
+  symbol: VGE(th)
+  min: 3.2
+  typ: 4.0
+  max: 4.8
+  unit: V
+  conditions:
+    collector_current:
+      value: 0.4
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IC = 0.40mA, VCE = VGE; Tvj = 25°C, unless otherwise specified
+  flags: *id001
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: ices
+  symbol: ICES
+  max: 50
+  unit: µA
+  conditions:
+    collector_emitter_voltage:
+      value: 650
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 650V, VGE = 0V, Tvj = 25°C
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: ices
+  symbol: ICES
+  typ: 1700
+  unit: µA
+  conditions:
+    collector_emitter_voltage:
+      value: 650
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VCE = 650V, VGE = 0V, Tvj = 175°C
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: iges
+  symbol: IGES
+  max: 100
+  unit: nA
+  conditions:
+    collector_emitter_voltage:
+      value: 0
+      unit: V
+    gate_voltage:
+      value: 20
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 0V, VGE = 20V; Tvj = 25°C, unless otherwise specified
+  flags: *id001
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: cies
+  symbol: Cies
+  typ: 2500
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 25
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 25V, VGE = 0V, f = 1MHz; Tvj = 25°C, unless otherwise specified
+  flags: *id001
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: coes
+  symbol: Coes
+  typ: 71
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 25
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 25V, VGE = 0V, f = 1MHz; Tvj = 25°C, unless otherwise specified
+  flags: *id001
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: cres
+  symbol: Cres
+  typ: 9
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 25
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 25V, VGE = 0V, f = 1MHz; Tvj = 25°C, unless otherwise specified
+  flags: *id001
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: qg_total
+  symbol: QG
+  typ: 95.0
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 520
+      unit: V
+    collector_current:
+      value: 40.0
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCC = 520V, IC = 40.0A, VGE = 15V; Tvj = 25°C, unless otherwise specified
+  flags: *id001
+  locator:
+    page: 5
+    table: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified
+- quantity: td_on
+  symbol: td(on)
+  typ: 19
+  unit: ns
+  conditions:
+    junction_temperature: &id002
+      value: 25
+      unit: °C
+    dc_bus_voltage: &id003
+      value: 400
+      unit: V
+    collector_current: &id004
+      value: 40.0
+      unit: A
+    gate_voltage_off: &id005
+      value: 0.0
+      unit: V
+    gate_voltage_on: &id006
+      value: 15.0
+      unit: V
+    gate_resistance_on: &id007
+      value: 10.0
+      unit: Ω
+    gate_resistance_off: &id008
+      value: 10.0
+      unit: Ω
+    stray_inductance: &id009
+      value: 30
+      unit: nH
+  conditions_printed: Tvj = 25°C, VCC = 400V, IC = 40.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  locator:
+    page: 5
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 25°C
+- quantity: tr
+  symbol: tr
+  typ: 18
+  unit: ns
+  conditions:
+    junction_temperature: *id002
+    dc_bus_voltage: *id003
+    collector_current: *id004
+    gate_voltage_off: *id005
+    gate_voltage_on: *id006
+    gate_resistance_on: *id007
+    gate_resistance_off: *id008
+    stray_inductance: *id009
+  conditions_printed: Tvj = 25°C, VCC = 400V, IC = 40.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  locator:
+    page: 5
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 25°C
+- quantity: td_off
+  symbol: td(off)
+  typ: 130
+  unit: ns
+  conditions:
+    junction_temperature: *id002
+    dc_bus_voltage: *id003
+    collector_current: *id004
+    gate_voltage_off: *id005
+    gate_voltage_on: *id006
+    gate_resistance_on: *id007
+    gate_resistance_off: *id008
+    stray_inductance: *id009
+  conditions_printed: Tvj = 25°C, VCC = 400V, IC = 40.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  locator:
+    page: 5
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 25°C
+- quantity: tf
+  symbol: tf
+  typ: 23
+  unit: ns
+  conditions:
+    junction_temperature: *id002
+    dc_bus_voltage: *id003
+    collector_current: *id004
+    gate_voltage_off: *id005
+    gate_voltage_on: *id006
+    gate_resistance_on: *id007
+    gate_resistance_off: *id008
+    stray_inductance: *id009
+  conditions_printed: Tvj = 25°C, VCC = 400V, IC = 40.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  locator:
+    page: 5
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 25°C
+- quantity: eon
+  symbol: Eon
+  typ: 0.86
+  unit: mJ
+  conditions:
+    junction_temperature: *id002
+    dc_bus_voltage: *id003
+    collector_current: *id004
+    gate_voltage_off: *id005
+    gate_voltage_on: *id006
+    gate_resistance_on: *id007
+    gate_resistance_off: *id008
+    stray_inductance: *id009
+  conditions_printed: Tvj = 25°C, VCC = 400V, IC = 40.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  locator:
+    page: 5
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 25°C
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.4
+  unit: mJ
+  conditions:
+    junction_temperature: *id002
+    dc_bus_voltage: *id003
+    collector_current: *id004
+    gate_voltage_off: *id005
+    gate_voltage_on: *id006
+    gate_resistance_on: *id007
+    gate_resistance_off: *id008
+    stray_inductance: *id009
+  conditions_printed: Tvj = 25°C, VCC = 400V, IC = 40.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  locator:
+    page: 5
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 25°C
+- quantity: td_on
+  symbol: td(on)
+  typ: 18
+  unit: ns
+  conditions:
+    junction_temperature: &id010
+      value: 25
+      unit: °C
+    dc_bus_voltage: &id011
+      value: 400
+      unit: V
+    collector_current: &id012
+      value: 20.0
+      unit: A
+    gate_voltage_off: &id013
+      value: 0.0
+      unit: V
+    gate_voltage_on: &id014
+      value: 15.0
+      unit: V
+    gate_resistance_on: &id015
+      value: 10.0
+      unit: Ω
+    gate_resistance_off: &id016
+      value: 10.0
+      unit: Ω
+    stray_inductance: &id017
+      value: 30
+      unit: nH
+  conditions_printed: Tvj = 25°C, VCC = 400V, IC = 20.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  note: Second block under the same table title (no title of its own); printed at the top of page 6
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 25°C
+- quantity: tr
+  symbol: tr
+  typ: 7
+  unit: ns
+  conditions:
+    junction_temperature: *id010
+    dc_bus_voltage: *id011
+    collector_current: *id012
+    gate_voltage_off: *id013
+    gate_voltage_on: *id014
+    gate_resistance_on: *id015
+    gate_resistance_off: *id016
+    stray_inductance: *id017
+  conditions_printed: Tvj = 25°C, VCC = 400V, IC = 20.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  note: Second block under the same table title (no title of its own); printed at the top of page 6
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 25°C
+- quantity: td_off
+  symbol: td(off)
+  typ: 143
+  unit: ns
+  conditions:
+    junction_temperature: *id010
+    dc_bus_voltage: *id011
+    collector_current: *id012
+    gate_voltage_off: *id013
+    gate_voltage_on: *id014
+    gate_resistance_on: *id015
+    gate_resistance_off: *id016
+    stray_inductance: *id017
+  conditions_printed: Tvj = 25°C, VCC = 400V, IC = 20.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  note: Second block under the same table title (no title of its own); printed at the top of page 6
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 25°C
+- quantity: tf
+  symbol: tf
+  typ: 24
+  unit: ns
+  conditions:
+    junction_temperature: *id010
+    dc_bus_voltage: *id011
+    collector_current: *id012
+    gate_voltage_off: *id013
+    gate_voltage_on: *id014
+    gate_resistance_on: *id015
+    gate_resistance_off: *id016
+    stray_inductance: *id017
+  conditions_printed: Tvj = 25°C, VCC = 400V, IC = 20.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  note: Second block under the same table title (no title of its own); printed at the top of page 6
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 25°C
+- quantity: eon
+  symbol: Eon
+  typ: 0.39
+  unit: mJ
+  conditions:
+    junction_temperature: *id010
+    dc_bus_voltage: *id011
+    collector_current: *id012
+    gate_voltage_off: *id013
+    gate_voltage_on: *id014
+    gate_resistance_on: *id015
+    gate_resistance_off: *id016
+    stray_inductance: *id017
+  conditions_printed: Tvj = 25°C, VCC = 400V, IC = 20.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  note: Second block under the same table title (no title of its own); printed at the top of page 6
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 25°C
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.21
+  unit: mJ
+  conditions:
+    junction_temperature: *id010
+    dc_bus_voltage: *id011
+    collector_current: *id012
+    gate_voltage_off: *id013
+    gate_voltage_on: *id014
+    gate_resistance_on: *id015
+    gate_resistance_off: *id016
+    stray_inductance: *id017
+  conditions_printed: Tvj = 25°C, VCC = 400V, IC = 20.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  note: Second block under the same table title (no title of its own); printed at the top of page 6
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 25°C
+- quantity: td_on
+  symbol: td(on)
+  typ: 20
+  unit: ns
+  conditions:
+    junction_temperature: &id018
+      value: 150
+      unit: °C
+    dc_bus_voltage: &id019
+      value: 400
+      unit: V
+    collector_current: &id020
+      value: 40.0
+      unit: A
+    gate_voltage_off: &id021
+      value: 0.0
+      unit: V
+    gate_voltage_on: &id022
+      value: 15.0
+      unit: V
+    gate_resistance_on: &id023
+      value: 10.0
+      unit: Ω
+    gate_resistance_off: &id024
+      value: 10.0
+      unit: Ω
+    stray_inductance: &id025
+      value: 30
+      unit: nH
+  conditions_printed: Tvj = 150°C, VCC = 400V, IC = 40.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 150°C
+- quantity: tr
+  symbol: tr
+  typ: 16
+  unit: ns
+  conditions:
+    junction_temperature: *id018
+    dc_bus_voltage: *id019
+    collector_current: *id020
+    gate_voltage_off: *id021
+    gate_voltage_on: *id022
+    gate_resistance_on: *id023
+    gate_resistance_off: *id024
+    stray_inductance: *id025
+  conditions_printed: Tvj = 150°C, VCC = 400V, IC = 40.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 150°C
+- quantity: td_off
+  symbol: td(off)
+  typ: 156
+  unit: ns
+  conditions:
+    junction_temperature: *id018
+    dc_bus_voltage: *id019
+    collector_current: *id020
+    gate_voltage_off: *id021
+    gate_voltage_on: *id022
+    gate_resistance_on: *id023
+    gate_resistance_off: *id024
+    stray_inductance: *id025
+  conditions_printed: Tvj = 150°C, VCC = 400V, IC = 40.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 150°C
+- quantity: tf
+  symbol: tf
+  typ: 48
+  unit: ns
+  conditions:
+    junction_temperature: *id018
+    dc_bus_voltage: *id019
+    collector_current: *id020
+    gate_voltage_off: *id021
+    gate_voltage_on: *id022
+    gate_resistance_on: *id023
+    gate_resistance_off: *id024
+    stray_inductance: *id025
+  conditions_printed: Tvj = 150°C, VCC = 400V, IC = 40.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 150°C
+- quantity: eon
+  symbol: Eon
+  typ: 1.2
+  unit: mJ
+  conditions:
+    junction_temperature: *id018
+    dc_bus_voltage: *id019
+    collector_current: *id020
+    gate_voltage_off: *id021
+    gate_voltage_on: *id022
+    gate_resistance_on: *id023
+    gate_resistance_off: *id024
+    stray_inductance: *id025
+  conditions_printed: Tvj = 150°C, VCC = 400V, IC = 40.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 150°C
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.69
+  unit: mJ
+  conditions:
+    junction_temperature: *id018
+    dc_bus_voltage: *id019
+    collector_current: *id020
+    gate_voltage_off: *id021
+    gate_voltage_on: *id022
+    gate_resistance_on: *id023
+    gate_resistance_off: *id024
+    stray_inductance: *id025
+  conditions_printed: Tvj = 150°C, VCC = 400V, IC = 40.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 150°C
+- quantity: td_on
+  symbol: td(on)
+  typ: 18
+  unit: ns
+  conditions:
+    junction_temperature: &id026
+      value: 150
+      unit: °C
+    dc_bus_voltage: &id027
+      value: 400
+      unit: V
+    collector_current: &id028
+      value: 20.0
+      unit: A
+    gate_voltage_off: &id029
+      value: 0.0
+      unit: V
+    gate_voltage_on: &id030
+      value: 15.0
+      unit: V
+    gate_resistance_on: &id031
+      value: 10.0
+      unit: Ω
+    gate_resistance_off: &id032
+      value: 10.0
+      unit: Ω
+    stray_inductance: &id033
+      value: 30
+      unit: nH
+  conditions_printed: Tvj = 150°C, VCC = 400V, IC = 20.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  note: Second block under the same table title (no title of its own)
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 150°C
+- quantity: tr
+  symbol: tr
+  typ: 8
+  unit: ns
+  conditions:
+    junction_temperature: *id026
+    dc_bus_voltage: *id027
+    collector_current: *id028
+    gate_voltage_off: *id029
+    gate_voltage_on: *id030
+    gate_resistance_on: *id031
+    gate_resistance_off: *id032
+    stray_inductance: *id033
+  conditions_printed: Tvj = 150°C, VCC = 400V, IC = 20.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  note: Second block under the same table title (no title of its own)
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 150°C
+- quantity: td_off
+  symbol: td(off)
+  typ: 184
+  unit: ns
+  conditions:
+    junction_temperature: *id026
+    dc_bus_voltage: *id027
+    collector_current: *id028
+    gate_voltage_off: *id029
+    gate_voltage_on: *id030
+    gate_resistance_on: *id031
+    gate_resistance_off: *id032
+    stray_inductance: *id033
+  conditions_printed: Tvj = 150°C, VCC = 400V, IC = 20.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  note: Second block under the same table title (no title of its own)
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 150°C
+- quantity: tf
+  symbol: tf
+  typ: 48
+  unit: ns
+  conditions:
+    junction_temperature: *id026
+    dc_bus_voltage: *id027
+    collector_current: *id028
+    gate_voltage_off: *id029
+    gate_voltage_on: *id030
+    gate_resistance_on: *id031
+    gate_resistance_off: *id032
+    stray_inductance: *id033
+  conditions_printed: Tvj = 150°C, VCC = 400V, IC = 20.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  note: Second block under the same table title (no title of its own)
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 150°C
+- quantity: eon
+  symbol: Eon
+  typ: 0.6
+  unit: mJ
+  conditions:
+    junction_temperature: *id026
+    dc_bus_voltage: *id027
+    collector_current: *id028
+    gate_voltage_off: *id029
+    gate_voltage_on: *id030
+    gate_resistance_on: *id031
+    gate_resistance_off: *id032
+    stray_inductance: *id033
+  conditions_printed: Tvj = 150°C, VCC = 400V, IC = 20.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  note: Second block under the same table title (no title of its own)
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 150°C
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.39
+  unit: mJ
+  conditions:
+    junction_temperature: *id026
+    dc_bus_voltage: *id027
+    collector_current: *id028
+    gate_voltage_off: *id029
+    gate_voltage_on: *id030
+    gate_resistance_on: *id031
+    gate_resistance_off: *id032
+    stray_inductance: *id033
+  conditions_printed: Tvj = 150°C, VCC = 400V, IC = 20.0A, VGE = 0.0/15.0V, RG(on) = 10.0Ω, RG(off) = 10.0Ω, Lσ = 30nH, Cσ = 30pF, Lσ, Cσ from Fig. E. Energy losses include “tail” and diode reverse recovery.
+  note: Second block under the same table title (no title of its own)
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; IGBT Characteristic, at Tvj = 150°C
+- quantity: trr
+  symbol: trr
+  typ: 73
+  unit: ns
+  conditions:
+    junction_temperature: &id034
+      value: 25
+      unit: °C
+    reverse_voltage: &id035
+      value: 400
+      unit: V
+    forward_current: &id036
+      value: 40.0
+      unit: A
+    di_dt: &id037
+      value: 820
+      unit: A/µs
+  conditions_printed: Tvj = 25°C, VR = 400V, IF = 40.0A, diF/dt = 820A/µs
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; Diode Characteristic, at Tvj = 25°C
+- quantity: qrr
+  symbol: Qrr
+  typ: 1.1
+  unit: µC
+  conditions:
+    junction_temperature: *id034
+    reverse_voltage: *id035
+    forward_current: *id036
+    di_dt: *id037
+  conditions_printed: Tvj = 25°C, VR = 400V, IF = 40.0A, diF/dt = 820A/µs
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; Diode Characteristic, at Tvj = 25°C
+- quantity: irrm
+  symbol: Irrm
+  typ: 23.0
+  unit: A
+  conditions:
+    junction_temperature: *id034
+    reverse_voltage: *id035
+    forward_current: *id036
+    di_dt: *id037
+  conditions_printed: Tvj = 25°C, VR = 400V, IF = 40.0A, diF/dt = 820A/µs
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; Diode Characteristic, at Tvj = 25°C
+- quantity: trr
+  symbol: trr
+  typ: 58
+  unit: ns
+  conditions:
+    junction_temperature: &id038
+      value: 25
+      unit: °C
+    reverse_voltage: &id039
+      value: 400
+      unit: V
+    forward_current: &id040
+      value: 20.0
+      unit: A
+    di_dt: &id041
+      value: 750
+      unit: A/µs
+  conditions_printed: Tvj = 25°C, VR = 400V, IF = 20.0A, diF/dt = 750A/µs
+  note: Second block under the same table title (no title of its own)
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; Diode Characteristic, at Tvj = 25°C
+- quantity: qrr
+  symbol: Qrr
+  typ: 0.8
+  unit: µC
+  conditions:
+    junction_temperature: *id038
+    reverse_voltage: *id039
+    forward_current: *id040
+    di_dt: *id041
+  conditions_printed: Tvj = 25°C, VR = 400V, IF = 20.0A, diF/dt = 750A/µs
+  note: Second block under the same table title (no title of its own)
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; Diode Characteristic, at Tvj = 25°C
+- quantity: irrm
+  symbol: Irrm
+  typ: 22.0
+  unit: A
+  conditions:
+    junction_temperature: *id038
+    reverse_voltage: *id039
+    forward_current: *id040
+    di_dt: *id041
+  conditions_printed: Tvj = 25°C, VR = 400V, IF = 20.0A, diF/dt = 750A/µs
+  note: Second block under the same table title (no title of its own)
+  locator:
+    page: 6
+    table: Switching Characteristic, Inductive Load; Diode Characteristic, at Tvj = 25°C
+- quantity: trr
+  symbol: trr
+  typ: 120
+  unit: ns
+  conditions:
+    junction_temperature: &id042
+      value: 150
+      unit: °C
+    reverse_voltage: &id043
+      value: 400
+      unit: V
+    forward_current: &id044
+      value: 40.0
+      unit: A
+    di_dt: &id045
+      value: 820
+      unit: A/µs
+  conditions_printed: Tvj = 150°C, VR = 400V, IF = 40.0A, diF/dt = 820A/µs
+  locator:
+    page: 7
+    table: Switching Characteristic, Inductive Load; Diode Characteristic, at Tvj = 150°C
+- quantity: qrr
+  symbol: Qrr
+  typ: 2.6
+  unit: µC
+  conditions:
+    junction_temperature: *id042
+    reverse_voltage: *id043
+    forward_current: *id044
+    di_dt: *id045
+  conditions_printed: Tvj = 150°C, VR = 400V, IF = 40.0A, diF/dt = 820A/µs
+  locator:
+    page: 7
+    table: Switching Characteristic, Inductive Load; Diode Characteristic, at Tvj = 150°C
+- quantity: irrm
+  symbol: Irrm
+  typ: 36.0
+  unit: A
+  conditions:
+    junction_temperature: *id042
+    reverse_voltage: *id043
+    forward_current: *id044
+    di_dt: *id045
+  conditions_printed: Tvj = 150°C, VR = 400V, IF = 40.0A, diF/dt = 820A/µs
+  locator:
+    page: 7
+    table: Switching Characteristic, Inductive Load; Diode Characteristic, at Tvj = 150°C
+- quantity: trr
+  symbol: trr
+  typ: 91
+  unit: ns
+  conditions:
+    junction_temperature: &id046
+      value: 150
+      unit: °C
+    reverse_voltage: &id047
+      value: 400
+      unit: V
+    forward_current: &id048
+      value: 20.0
+      unit: A
+    di_dt: &id049
+      value: 750
+      unit: A/µs
+  conditions_printed: Tvj = 150°C, VR = 400V, IF = 20.0A, diF/dt = 750A/µs
+  note: Second block under the same table title (no title of its own)
+  locator:
+    page: 7
+    table: Switching Characteristic, Inductive Load; Diode Characteristic, at Tvj = 150°C
+- quantity: qrr
+  symbol: Qrr
+  typ: 1.8
+  unit: µC
+  conditions:
+    junction_temperature: *id046
+    reverse_voltage: *id047
+    forward_current: *id048
+    di_dt: *id049
+  conditions_printed: Tvj = 150°C, VR = 400V, IF = 20.0A, diF/dt = 750A/µs
+  note: Second block under the same table title (no title of its own)
+  locator:
+    page: 7
+    table: Switching Characteristic, Inductive Load; Diode Characteristic, at Tvj = 150°C
+- quantity: irrm
+  symbol: Irrm
+  typ: 32.0
+  unit: A
+  conditions:
+    junction_temperature: *id046
+    reverse_voltage: *id047
+    forward_current: *id048
+    di_dt: *id049
+  conditions_printed: Tvj = 150°C, VR = 400V, IF = 20.0A, diF/dt = 750A/µs
+  note: Second block under the same table title (no title of its own)
+  locator:
+    page: 7
+    table: Switching Characteristic, Inductive Load; Diode Characteristic, at Tvj = 150°C
+absent:
+- quantity: err
+  reason: not_stated_in_source
+  note: No Erec row in any table; the document does not print the symbol
+notes:
+- IGBT co-packed with an antiparallel diode; both are transcribed.
+- The key-parameter table on page 2 prints VCE 650V, IC 40A, VCEsat (Tvj = 25°C) 1.35V, Tvjmax 175°C; all but the 40A type current are also in the proper tables and are entered from there.
+- Switching and recovery values are printed for two currents (40.0 A and 20.0 A) at 25°C and at 150°C; each is a separate entry.
+- Cσ = 30pF has no condition name and stays in conditions_printed.
+- 'Printed in tables but without a quantity key, not entered: turn-off safe operating area 160.0 A (VCE ≤ 650V, Tvj ≤ 175°C, tp = 1µs), transconductance gfs typ 45.0 S (VCE = 20V, IC = 40.0A), internal emitter inductance LE typ 13.0 nH, total switching energy Ets (typ 1.26 / 0.60 mJ at 25°C and 1.89 / 0.99 mJ at 150°C for IC = 40.0 / 20.0 A), diode dirr/dt during tb (typ -1500 / -1740 A/µs at 25°C and -1250 / -1350 A/µs at 150°C for IF = 40.0 / 20.0 A), storage temperature -55...+150 °C, soldering temperature 260 °C, mounting torque 0.6 Nm.'

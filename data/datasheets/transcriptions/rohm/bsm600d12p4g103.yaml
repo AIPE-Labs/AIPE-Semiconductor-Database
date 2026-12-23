@@ -1,0 +1,838 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: ROHM
+part_number: BSM600D12P4G103
+technology: SiC_MOSFET
+integration: module
+topology: half bridge
+switch_count: 2
+datasheet:
+  url: https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/power_module/bsm600d12p4g103-e.pdf
+  revision: Rev.001
+  date: 22.Aug.2022
+  pages: 12
+  sha256: 79831e83f754dfa0fd5391fc226988599502baa868db1412f207ad270261cce4
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vds_max
+  symbol: VDSS
+  max: 1200
+  unit: V
+  conditions_printed: 'G-S short; table header: Tj = 25°C'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: transistor
+  basis: not_stated
+- quantity: vgs_max
+  symbol: VGSS
+  max: 21
+  unit: V
+  conditions_printed: 'D-S short; table header: Tj = 25°C'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: transistor
+  basis: not_stated
+  note: Row "Gate - Source Voltage (+)"
+- quantity: vgs_min
+  symbol: VGSS
+  min: -4
+  unit: V
+  conditions_printed: 'D-S short; table header: Tj = 25°C'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: transistor
+  basis: not_stated
+  note: Row "Gate - Source Voltage (-)"
+- quantity: vgs_max
+  symbol: VGSSsurge
+  max: 23
+  unit: V
+  conditions_printed: 'tsurge<300nsec, D-S short Note 1); cell: -4 to 23; table header: Tj = 25°C'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: transistor
+  basis: not_stated
+  note: 'Row "G - S Voltage (tsurge<300nsec)", printed as "-4 to 23". Note 1): Please note especially when using driver source that VGSSsurge must be in the range of absolute maximum rating.'
+  flags:
+  - transient_rating
+- quantity: vgs_min
+  symbol: VGSSsurge
+  min: -4
+  unit: V
+  conditions_printed: 'tsurge<300nsec, D-S short Note 1); cell: -4 to 23; table header: Tj = 25°C'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: transistor
+  basis: not_stated
+  note: 'Row "G - S Voltage (tsurge<300nsec)", printed as "-4 to 23". Note 1): Please note especially when using driver source that VGSSsurge must be in the range of absolute maximum rating.'
+  flags:
+  - transient_rating
+- quantity: id_max
+  symbol: ID
+  max: 567
+  unit: A
+  conditions:
+    case_temperature:
+      value: 60
+      unit: °C
+    gate_voltage_on:
+      value: 18
+      unit: V
+  conditions_printed: 'DC(Tc=60°C) VGS=18V; table header: Tj = 25°C'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: transistor
+  basis: not_stated
+  note: 'Note 2): Case temperature (Tc) is defined on the surface of base plate just under the chips.'
+- quantity: id_pulse_max
+  symbol: IDRM
+  max: 1200
+  unit: A
+  conditions:
+    case_temperature:
+      value: 60
+      unit: °C
+    gate_voltage_on:
+      value: 18
+      unit: V
+    pulse_width:
+      value: 1
+      unit: ms
+  conditions_printed: 'Pulse (Tc = 60°C) 1ms VGS=18V Note 3); table header: Tj = 25°C'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: transistor
+  basis: not_stated
+  note: 'Note 2): Case temperature (Tc) is defined on the surface of base plate just under the chips. Note 3): Repetition rate should be kept within the range where temperature rise if die should not exceed Tjmax.'
+- quantity: if_max
+  symbol: IS
+  max: 567
+  unit: A
+  conditions:
+    case_temperature:
+      value: 60
+      unit: °C
+    gate_voltage_on:
+      value: 18
+      unit: V
+  conditions_printed: 'DC(Tc=60°C) VGS=18V; table header: Tj = 25°C'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: diode
+  basis: not_stated
+  note: 'Row "Source Current" (IS) of the SiC MOSFET, gate on. Note 2): Case temperature (Tc) is defined on the surface of base plate just under the chips.'
+- quantity: if_pulse_max
+  symbol: ISRM
+  max: 1200
+  unit: A
+  conditions:
+    case_temperature:
+      value: 60
+      unit: °C
+    gate_voltage_on:
+      value: 18
+      unit: V
+    pulse_width:
+      value: 1
+      unit: ms
+  conditions_printed: 'Pulse (Tc = 60°C) 1ms VGS=18V Note 3); table header: Tj = 25°C'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: diode
+  basis: not_stated
+  note: 'Row "Source Current" (ISRM), gate on. Note 2): Case temperature (Tc) is defined on the surface of base plate just under the chips. Note 3): Repetition rate should be kept within the range where temperature rise if die should not exceed Tjmax.'
+- quantity: if_pulse_max
+  symbol: ISRM
+  max: 1200
+  unit: A
+  conditions:
+    case_temperature:
+      value: 60
+      unit: °C
+    gate_voltage:
+      value: 0
+      unit: V
+    pulse_width:
+      value: 1.5
+      unit: µs
+  conditions_printed: 'Pulse (Tc = 60°C) 1.5µs VGS=0V Note 3) 4); table header: Tj = 25°C'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: diode
+  basis: not_stated
+  note: 'Row "Source Current" (ISRM), gate off (body diode); unit µs confirmed on the rendered page. Note 2): Case temperature (Tc) is defined on the surface of base plate just under the chips. Note 3): Repetition rate should be kept within the range where temperature rise if die should not exceed Tjmax. Note 4): Repititive pulse, PW≦1.5μs, PW≦5%'
+- quantity: pd_max
+  symbol: Ptot
+  max: 1780
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Tc = 25°C; table header: Tj = 25°C'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: transistor
+  basis: not_stated
+  note: 'Row "Total Power Dissipation Note 5)". Note 5): Tj is less than 175°C.'
+- quantity: tj_max
+  symbol: Tjmax
+  max: 175
+  unit: °C
+  conditions_printed: Max Junction Temperature; no conditions printed
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: module
+  basis: not_stated
+  note: Row "Max Junction Temperature"
+- quantity: tj_min
+  symbol: Tjop
+  min: -40
+  unit: °C
+  conditions_printed: 'cell: -40 to 150'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: module
+  basis: not_stated
+  note: Row "Junction Temperature" (Tjop), printed as "-40 to 150"
+- quantity: tj_max
+  symbol: Tjop
+  max: 150
+  unit: °C
+  conditions_printed: 'cell: -40 to 150'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: module
+  basis: not_stated
+  note: Row "Junction Temperature" (Tjop), printed as "-40 to 150"; the row "Max Junction Temperature" (Tjmax) prints 175
+- quantity: v_isolation_rms
+  symbol: Visol
+  value: 2500
+  unit: Vrms
+  conditions:
+    test_duration:
+      value: 1
+      unit: min
+  conditions_printed: 'Terminals to baseplate f = 60Hz AC 1 min.; table header: Tj = 25°C'
+  locator:
+    page: 2
+    table: Absolute maximum ratings (Tj = 25°C)
+  element: module
+  basis: per_module
+  note: Row "Isolation Voltage"; single "Ratings" column without Min./Typ./Max., entered as a bare value; the test frequency 60 Hz is in conditions_printed only
+- quantity: vds_on
+  symbol: VDS(on)
+  typ: 1.6
+  max: 2.0
+  unit: V
+  conditions:
+    drain_current:
+      value: 600
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'ID=600A, VGS=18V, Tj=25°C; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: not_stated
+  note: Row "On-state static Drain-Source Voltage"
+- quantity: vds_on
+  symbol: VDS(on)
+  typ: 2.4
+  unit: V
+  conditions:
+    drain_current:
+      value: 600
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: 'ID=600A, VGS=18V, Tj=125°C; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: not_stated
+  note: Row "On-state static Drain-Source Voltage"
+- quantity: vds_on
+  symbol: VDS(on)
+  typ: 2.7
+  max: 3.3
+  unit: V
+  conditions:
+    drain_current:
+      value: 600
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: 'ID=600A, VGS=18V, Tj=150°C; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: not_stated
+  note: Row "On-state static Drain-Source Voltage"
+- quantity: idss
+  symbol: IDSS
+  max: 1
+  unit: mA
+  conditions:
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS=1200V, VGS=0V; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: not_stated
+  note: Unit "mA" confirmed on the rendered page
+  flags:
+  - conditions_inherited_from_header
+- quantity: vsd
+  symbol: VSD
+  typ: 4.3
+  unit: V
+  conditions:
+    source_current:
+      value: 600
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_voltage:
+      value: 0
+      unit: V
+  conditions_printed: 'VGS=0V, IS=600A, Tj=25°C; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: diode
+  basis: not_stated
+  note: Row "Souce-Drain Voltage"
+- quantity: vsd
+  symbol: VSD
+  typ: 4.7
+  unit: V
+  conditions:
+    source_current:
+      value: 600
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+    gate_voltage:
+      value: 0
+      unit: V
+  conditions_printed: 'VGS=0V, IS=600A, Tj=125°C; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: diode
+  basis: not_stated
+  note: Row "Souce-Drain Voltage"
+- quantity: vsd
+  symbol: VSD
+  typ: 4.7
+  unit: V
+  conditions:
+    source_current:
+      value: 600
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+    gate_voltage:
+      value: 0
+      unit: V
+  conditions_printed: 'VGS=0V, IS=600A, Tj=150°C; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: diode
+  basis: not_stated
+  note: Row "Souce-Drain Voltage"
+- quantity: vsd
+  symbol: VSD
+  typ: 1.5
+  unit: V
+  conditions:
+    source_current:
+      value: 600
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_voltage_on:
+      value: 18
+      unit: V
+  conditions_printed: 'VGS=18V, IS=600A, Tj=25°C; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: diode
+  basis: not_stated
+  note: Row "Souce-Drain Voltage"; gate on (reverse conduction through the channel)
+- quantity: vsd
+  symbol: VSD
+  typ: 2.4
+  unit: V
+  conditions:
+    source_current:
+      value: 600
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+    gate_voltage_on:
+      value: 18
+      unit: V
+  conditions_printed: 'VGS=18V, IS=600A, Tj=125°C; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: diode
+  basis: not_stated
+  note: Row "Souce-Drain Voltage"; gate on (reverse conduction through the channel)
+- quantity: vsd
+  symbol: VSD
+  typ: 2.7
+  unit: V
+  conditions:
+    source_current:
+      value: 600
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+    gate_voltage_on:
+      value: 18
+      unit: V
+  conditions_printed: 'VGS=18V, IS=600A, Tj=150°C; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: diode
+  basis: not_stated
+  note: Row "Souce-Drain Voltage"; gate on (reverse conduction through the channel)
+- quantity: vgs_th
+  symbol: VGS(th)
+  min: 2.8
+  max: 4.8
+  unit: V
+  conditions:
+    drain_source_voltage:
+      value: 10
+      unit: V
+    drain_current:
+      value: 291.2
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS=10V, ID=291.2mA Note 6); table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: not_stated
+  note: 'Note 6): Tested after applying VGS = 21V for 100ms.'
+  flags:
+  - conditions_inherited_from_header
+- quantity: igss
+  symbol: IGSS
+  max: 0.5
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: 21
+      unit: V
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS=21V, VDS=0V; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: not_stated
+  note: unit µA confirmed on the rendered page
+  flags:
+  - conditions_inherited_from_header
+- quantity: igss
+  symbol: IGSS
+  min: -0.5
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS=-4V, VDS=0V; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: not_stated
+  note: Printed in the Min. column as -0.5; unit µA confirmed on the rendered page
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_on
+  symbol: td(on)
+  typ: 135
+  unit: ns
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 600
+      unit: A
+    gate_resistance_on:
+      value: 4.7
+      unit: Ω
+    gate_resistance_off:
+      value: 2.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS(on)=18V, VGS(off)=0V, VDS=600V, ID=600A, RG(on)=4.7 ohm, RG(off)=2.7 ohm, Inductive load; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: not_stated
+  note: Row group "Switching Characteristics"
+  flags:
+  - conditions_inherited_from_header
+- quantity: tr
+  symbol: tr
+  typ: 110
+  unit: ns
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 600
+      unit: A
+    gate_resistance_on:
+      value: 4.7
+      unit: Ω
+    gate_resistance_off:
+      value: 2.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS(on)=18V, VGS(off)=0V, VDS=600V, ID=600A, RG(on)=4.7 ohm, RG(off)=2.7 ohm, Inductive load; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: not_stated
+  note: Row group "Switching Characteristics"
+  flags:
+  - conditions_inherited_from_header
+- quantity: trr
+  symbol: trr
+  typ: 35
+  unit: ns
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 600
+      unit: A
+    gate_resistance_on:
+      value: 4.7
+      unit: Ω
+    gate_resistance_off:
+      value: 2.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS(on)=18V, VGS(off)=0V, VDS=600V, ID=600A, RG(on)=4.7 ohm, RG(off)=2.7 ohm, Inductive load; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: diode
+  basis: not_stated
+  note: Row group "Switching Characteristics"
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_off
+  symbol: td (off)
+  typ: 435
+  unit: ns
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 600
+      unit: A
+    gate_resistance_on:
+      value: 4.7
+      unit: Ω
+    gate_resistance_off:
+      value: 2.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS(on)=18V, VGS(off)=0V, VDS=600V, ID=600A, RG(on)=4.7 ohm, RG(off)=2.7 ohm, Inductive load; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: not_stated
+  note: Row group "Switching Characteristics"
+  flags:
+  - conditions_inherited_from_header
+- quantity: tf
+  symbol: tf
+  typ: 90
+  unit: ns
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 600
+      unit: A
+    gate_resistance_on:
+      value: 4.7
+      unit: Ω
+    gate_resistance_off:
+      value: 2.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS(on)=18V, VGS(off)=0V, VDS=600V, ID=600A, RG(on)=4.7 ohm, RG(off)=2.7 ohm, Inductive load; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: not_stated
+  note: Row group "Switching Characteristics"
+  flags:
+  - conditions_inherited_from_header
+- quantity: ciss
+  symbol: Ciss
+  typ: 59
+  unit: nF
+  conditions:
+    drain_source_voltage:
+      value: 10
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 200
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS=10V, VGS=0V, 200kHz; table header: Tj=25°C'
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: rg_internal
+  symbol: RGint
+  typ: 0.13
+  unit: Ω
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tj=25°C
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: not_stated
+  note: Row "Gate Registance"; unit Ω confirmed on the rendered page
+- quantity: ntc_r25
+  symbol: R25
+  typ: 5.0
+  unit: kΩ
+  conditions_printed: NTC Rated Resistance; no conditions printed
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: ntc
+  basis: per_module
+  note: Row "NTC Rated Resistance"; unit kΩ confirmed on the rendered page
+- quantity: ntc_b
+  symbol: B25/50
+  typ: 3370
+  unit: K
+  conditions_printed: B25/50
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: ntc
+  basis: per_module
+  note: Row "NTC B Value"; the temperature pair is printed in the symbol only
+- quantity: lstray
+  symbol: Ls
+  typ: 14.1
+  unit: nH
+  conditions_printed: Stray Inductance; no conditions printed
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: module
+  basis: per_module
+  note: Row "Stray Inductance"
+- quantity: rth_jc
+  symbol: Rth(j-c)
+  max: 84.1
+  unit: °C/kW
+  conditions_printed: UMOSFET（1/2 module） Note 7)
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: transistor
+  basis: per_arm
+  note: 'Row "Junction-to -Case Thermal Resistance"; printed "1/2 module", entered as per_arm. Note 7): Measurement of Tc is to be done at the point just under the chip. Unit °C/kW confirmed on the rendered page.'
+- quantity: rth_ch
+  symbol: Rth(c-f)
+  typ: 15
+  unit: °C/kW
+  conditions_printed: Case to heat sink, per 1 module. Thermal grease applied. Note 8）
+  locator:
+    page: 3
+    table: Electrical characteristics (Tj=25°C)
+  element: module
+  basis: per_module
+  note: 'Row "Case-to -heat sink Thermal Resistance". Note 8): Typical value is measured by using thermally conductive grease of λ=0.9W/(m・K). Unit °C/kW confirmed on the rendered page.'
+absent:
+- quantity: rds_on
+  reason: stated_only_as_figure
+  note: Fig.4 "Ron vs Tj characteristic". The table prints the on-state drain-source voltage VDS(on) instead (entered as vds_on).
+- quantity: coss
+  reason: stated_only_as_figure
+  note: Fig.24 Capacitance vs Drain source voltage
+- quantity: crss
+  reason: stated_only_as_figure
+  note: Fig.24 Capacitance vs Drain source voltage
+- quantity: eoss
+  reason: not_stated_in_source
+- quantity: qg_total
+  reason: stated_only_as_figure
+  note: Fig.25 Gate charge characteristic
+- quantity: qgs
+  reason: not_stated_in_source
+  note: Only the gate charge curve of Fig.25 is printed
+- quantity: qgd
+  reason: not_stated_in_source
+  note: Only the gate charge curve of Fig.25 is printed
+- quantity: eon
+  reason: stated_only_as_figure
+  note: Fig.12 to Fig.14 and Fig.21 to Fig.23 (switching loss vs drain current / gate resistance)
+- quantity: eoff
+  reason: stated_only_as_figure
+  note: Fig.12 to Fig.14 and Fig.21 to Fig.23
+- quantity: qrr
+  reason: not_stated_in_source
+  note: No table prints a recovery charge; recovery is shown as curves in Fig.15 to Fig.17
+- quantity: irrm
+  reason: stated_only_as_figure
+  note: Fig.15 to Fig.17 Recovery characteristic vs drain current
+- quantity: vbr_dss
+  reason: not_stated_in_source
+- quantity: eas
+  reason: not_stated_in_source
+notes:
+- 'Half bridge module (page 1: ''This product is a half bridge module consisting of SiC-UMOSFET from ROHM.''); the tables do not say whether a value is per switch or per module except for the thermal resistances.'
+- The on-state static drain-source voltage VDS(on) (page 3) is entered as vds_on; no resistance is computed from it.
+- The absolute-maximum-ratings table is one table for the whole part without sections; Tjmax and Tjop carry element module.
+- Switching-loss and recovery curves (Fig.12 to Fig.17, Fig.21 to Fig.23) are not digitised.
+- Storage temperature Tstg -40 to 125 °C, mounting torque (main terminals M6 4.5 N·m, heat sink M5 3.5 N·m), creepage distance (16.7 mm / 16.7 mm) and clearance distance (12.0 mm / 11.0 mm) have no quantity key.
+- 'Note 9): SiC devices have lower short circuit withstand capability due to high current density; no short-circuit time or current is printed.'
+- The file has 12 pages; the printed page numbers run to 10 (the last two pages are notices). Locator pages are counted in the file.

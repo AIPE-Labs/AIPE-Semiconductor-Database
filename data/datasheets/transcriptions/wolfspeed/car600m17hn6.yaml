@@ -1,0 +1,417 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: Wolfspeed
+part_number: CAR600M17HN6
+technology: SiC_MOSFET
+integration: module
+also_covers:
+- CAR600M17HN6T
+topology: Half-Bridge Rectifier
+datasheet:
+  url: https://assets.wolfspeed.com/uploads/2024/01/Wolfspeed_CAR600M17HN6_data_sheet.pdf
+  revision: Rev. 4
+  date: September 2025
+  pages: 7
+  sha256: faf00c6b82759de30675255fef01f37f0cc5ee50c6b02f320396f65376357989
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vrrm
+  symbol: VR-Max
+  max: 1700
+  unit: V
+  element: diode
+  basis: not_stated
+  conditions: {}
+  locator:
+    page: 1
+    table: Key Parameters (Verified by Design)
+  note: Row "Maximum Reverse Voltage"; no conditions printed. The datasheet does not call it repetitive peak; vrrm is the reverse-voltage rating key of a diode.
+- quantity: if_max
+  symbol: IF
+  typ: 986
+  unit: A
+  element: diode
+  basis: not_stated
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TC = 25 °C, TVJ ≤ 175 °C
+  locator:
+    page: 1
+    table: Key Parameters (Verified by Design)
+  note: Row "Continuous Forward Current"; printed in the Typ. column (checked on the rendered page)
+- quantity: if_max
+  symbol: IF
+  typ: 702
+  unit: A
+  element: diode
+  basis: not_stated
+  conditions:
+    case_temperature:
+      value: 90
+      unit: °C
+  conditions_printed: TC = 90 °C, TVJ ≤ 175 °C
+  locator:
+    page: 1
+    table: Key Parameters (Verified by Design)
+  note: Row "Continuous Forward Current"; printed in the Typ. column (checked on the rendered page)
+- quantity: if_pulse_max
+  symbol: IF (Pulsed)
+  max: 1200
+  unit: A
+  element: diode
+  basis: not_stated
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: tPmax Limited by TVJmvax, TC = 25 °C
+  locator:
+    page: 1
+    table: Key Parameters (Verified by Design)
+  note: Row "Maximum Pulsed Forward Current"; "TVJmvax" as printed
+- quantity: tj_max
+  symbol: TVJ
+  max: 175
+  unit: °C
+  element: module
+  basis: not_stated
+  conditions: {}
+  locator:
+    page: 1
+    table: Key Parameters (Verified by Design)
+  note: Row "Maximum Virtual Junction Temperature"; no conditions printed
+- quantity: tj_min
+  symbol: TVJ
+  min: -40
+  unit: °C
+  element: module
+  basis: not_stated
+  conditions: {}
+  locator:
+    page: 1
+    table: Key Parameters (Verified by Design)
+  note: Row "Maximum Virtual Junction Temperature"; no conditions printed
+- quantity: vf
+  symbol: VF
+  typ: 1.6
+  unit: V
+  element: diode
+  basis: per_switch
+  conditions:
+    forward_current:
+      value: 600
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IF = 600 A; table header: TVJ = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Diode Characteristics (Per Position) (TVJ = 25°C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+  note: Row "Diode Forward Voltage"
+- quantity: vf
+  symbol: VF
+  typ: 2.2
+  unit: V
+  element: diode
+  basis: per_switch
+  conditions:
+    forward_current:
+      value: 600
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'IF = 600 A, TVJ = 175 °C; table header: TVJ = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Diode Characteristics (Per Position) (TVJ = 25°C Unless Otherwise Specified)
+  note: Row "Diode Forward Voltage"
+- quantity: ir
+  symbol: IR
+  typ: 0.06
+  unit: mA
+  element: diode
+  basis: per_switch
+  conditions:
+    reverse_voltage:
+      value: 1700
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VR = 1700 V, TVJ = 25 °C; table header: TVJ = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Diode Characteristics (Per Position) (TVJ = 25°C Unless Otherwise Specified)
+  note: Row "Reverse Current"; the unit is printed "mA" (checked on the rendered page at 250 dpi; the axis of Figure 2 also prints mA)
+- quantity: ir
+  symbol: IR
+  typ: 0.29
+  unit: mA
+  element: diode
+  basis: per_switch
+  conditions:
+    reverse_voltage:
+      value: 1700
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VR = 1700 V, TVJ = 175 °C; table header: TVJ = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Diode Characteristics (Per Position) (TVJ = 25°C Unless Otherwise Specified)
+  note: Row "Reverse Current"; the unit is printed "mA" (checked on the rendered page at 250 dpi; the axis of Figure 2 also prints mA)
+- quantity: cj
+  symbol: C
+  typ: 55.7
+  unit: nF
+  element: diode
+  basis: per_switch
+  conditions:
+    reverse_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VR = 0 V, f = 100 kHz; table header: TVJ = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Diode Characteristics (Per Position) (TVJ = 25°C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+  note: Row "Total Capacitance"
+- quantity: cj
+  symbol: C
+  typ: 2.9
+  unit: nF
+  element: diode
+  basis: per_switch
+  conditions:
+    reverse_voltage:
+      value: 550
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VR = 550 V, f = 100 kHz; table header: TVJ = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Diode Characteristics (Per Position) (TVJ = 25°C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+  note: Row "Total Capacitance"
+- quantity: cj
+  symbol: C
+  typ: 2.7
+  unit: nF
+  element: diode
+  basis: per_switch
+  conditions:
+    reverse_voltage:
+      value: 1100
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VR = 1100 V, f = 100 kHz; table header: TVJ = 25°C unless otherwise specified'
+  locator:
+    page: 2
+    table: Diode Characteristics (Per Position) (TVJ = 25°C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+  note: Row "Total Capacitance"
+- quantity: lstray
+  symbol: LStray
+  typ: 4.9
+  unit: nH
+  element: module
+  basis: per_module
+  conditions:
+    measurement_frequency:
+      value: 10
+      unit: MHz
+  conditions_printed: Between DC- and DC+, f = 10 MHz
+  locator:
+    page: 3
+    table: Module Physical Characteristics
+- quantity: v_isolation_rms
+  symbol: Visol
+  min: 4
+  unit: kV
+  element: module
+  basis: per_module
+  conditions:
+    measurement_frequency:
+      value: 50
+      unit: Hz
+    test_duration:
+      value: 1
+      unit: min
+  conditions_printed: AC, 50 Hz, 1 minute
+  locator:
+    page: 3
+    table: Module Physical Characteristics
+  note: Row "Case Isolation Voltage", printed in the Min. column; the datasheet says "AC" and does not print "RMS"
+- quantity: ntc_r25
+  symbol: R25
+  typ: 4700
+  unit: Ω
+  element: ntc
+  basis: per_module
+  conditions: {}
+  conditions_printed: 'table header: TNTC = 25 °C unless otherwise specified'
+  locator:
+    page: 3
+    table: NTC Characteristics (TNTC = 25 °C Unless Otherwise Specified)
+  note: Row "Resistance at 25 °C"; tolerance of R25 printed as ±1 %
+- quantity: ntc_b
+  symbol: B25/85
+  typ: 3435
+  unit: K
+  element: ntc
+  basis: per_module
+  conditions: {}
+  conditions_printed: Beta Value for 25 °C to 85 °C
+  locator:
+    page: 3
+    table: NTC Characteristics (TNTC = 25 °C Unless Otherwise Specified)
+  note: Tolerance of B25/85 printed as ±1 %
+- quantity: ntc_b
+  symbol: B0/100
+  typ: 3399
+  unit: K
+  element: ntc
+  basis: per_module
+  conditions: {}
+  conditions_printed: Beta Value for 0 °C to 100 °C
+  locator:
+    page: 3
+    table: NTC Characteristics (TNTC = 25 °C Unless Otherwise Specified)
+absent:
+- quantity: vds_max
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: id_max
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: id_pulse_max
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: vgs_max
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: vgs_min
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: rds_on
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: vgs_th
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: idss
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: igss
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: ciss
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: coss
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: crss
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: eoss
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: qg_total
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: qgs
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: qgd
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: rg_internal
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: eon
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: eoff
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: td_on
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: tr
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: td_off
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: tf
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: vsd
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: vbr_dss
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: eas
+  reason: not_applicable_to_technology
+  note: The module holds two SiC Schottky diodes and no MOSFET (title "Half-Bridge Rectifier", circuit diagram on page 1)
+- quantity: pd_max
+  reason: not_stated_in_source
+  note: No power dissipation row for the diodes; only the NTC maximum power dissipation (50 mW) is printed
+- quantity: qrr
+  reason: not_stated_in_source
+  note: 'Note (1): SiC Schottky diodes are majority carrier devices, so there is no reverse recovery charge. The total capacitive charge QC is a separate row (see qc).'
+- quantity: trr
+  reason: not_stated_in_source
+  note: No reverse recovery row; see Note (1)
+- quantity: irrm
+  reason: not_stated_in_source
+  note: No reverse recovery row; the feature list says "Zero Reverse Recovery Current"
+- quantity: qc
+  reason: not_yet_transcribed
+  note: 'Row "Total Capacitive Charge", symbol QC: typ 4.9 with the unit printed "mC", VR =1100 V, Note 1 (page 2). The unit cell prints "mC" in the PDF itself (rendered page at 250 dpi and text layer agree; the axis of Figure 4 also prints "QC (mC)"). mC is not in the unit registry, so the value is not entered; a reviewer should check whether the manufacturer means µC.'
+- quantity: rth_jc
+  reason: not_yet_transcribed
+  note: 'Row "Thermal Resistance, Junction to Case", symbol RTH-JC: typ 0.048, condition "Per position"; the Unit cell of the row is empty on the rendered page, so no unit is printed and the value is not entered.'
+- quantity: r_lead
+  reason: not_yet_transcribed
+  note: 'Page 3, Module Physical Characteristics: "Package Resistance, M1 (High-Side)" R1-2 typ 106.5 µΩ and "Package Resistance, M2 (Low-Side)" R2-3 typ 126.3 µΩ, both at TC = 125 °C, Note 2 (Note (2): Total Effective Resistance (Per Switch Position) = Diode forward/reverse resistance + Switch Position Package Resistance). The printed unit µΩ (confirmed on the rendered page) is not in the unit registry, so the values are not entered.'
+notes:
+- 'The file carries technology SiC_MOSFET as assigned in the part list, but the datasheet describes a diode module: "1700 V, 600 A, Silicon Carbide, Half-Bridge Rectifier" with two SiC Schottky diodes (V+, Mid, V-) and an NTC. The values are entered under the diode-product keys (vrrm, if_max, if_pulse_max, vf, ir, cj; qc is listed under absent because its printed unit is refused) with element diode; the MOSFET quantities are absent as not applicable.'
+- 'switch_count is left out: the circuit diagram shows no controllable switch.'
+- The datasheet covers CAR600M17HN6 (without pre-applied phase change thermal interface material) and CAR600M17HN6T (with it), page 6 Product Ordering Code; the only table rows printed separately for the two are the baseplate mounting torques.
+- In the Key Parameters table the continuous forward currents stand in the Typ. column; the columns are kept as printed.
+- The diode characteristics are printed per position; the Key Parameters table does not state a basis.
+- The junction-to-case thermal resistance (typ 0.048, per position) is printed without a unit and is therefore listed under absent.
+- 'Page 3: case temperature TC -40 to 125 °C, weight, mounting torque, comparative tracking index, clearance and creepage distances, NTC tolerances, NTC maximum power dissipation and the Steinhart & Hart coefficients have no quantity key.'
+- The summary box on page 1 prints VR 1700 V and IF 600 A.

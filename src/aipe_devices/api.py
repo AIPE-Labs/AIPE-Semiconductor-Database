@@ -647,7 +647,7 @@ class Database:
                         "note": "Listed from the index; the values are in the release data asset.",
                     }
                 )
-        return out[: max(1, min(limit, 1000))]
+        return out[: max(1, min(limit, 10000))]
 
     def get_device(self, device: str) -> dict:
         collection, data = self._get(device)

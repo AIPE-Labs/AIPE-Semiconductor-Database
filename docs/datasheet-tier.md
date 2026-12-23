@@ -1,7 +1,8 @@
 # The datasheet tier: design and what the pilot showed
 
-Status: batch 1 (2026-12-19). 501 records from 8 manufacturers: the pilot's 27 and the discrete
-SiC MOSFETs of five makers. The later batches are not started.
+Status: batch 2 (2026-12-23). 998 records from 8 manufacturers: the pilot's 27, the discrete
+SiC MOSFETs of five makers (batch 1), and SiC MOSFET modules, discrete IGBTs and IGBT modules
+of five makers (batch 2). IGBT is covered in part, by a written selection rule; the rest is not started.
 
 ## Why a tier of its own
 
@@ -20,7 +21,7 @@ parts need something in between: generated, uniform, and honest about who checke
 ## The parts
 
 - **One source per datasheet**: `data/datasheets/transcriptions/<maker>/<part>.yaml`
-  (`aipe-datasheet-transcription/0.2`, JSON Schema in `docs/schemas/`). Rules:
+  (`aipe-datasheet-transcription/0.3`, which reads 0.2 files unchanged; JSON Schema in `docs/schemas/`). Rules:
   [datasheet-transcription.md](datasheet-transcription.md).
 - **Generated records** in domain schema 3.0.0, unchanged: `python scripts/generate_datasheet_records.py`.
   Minimum, typical and maximum are separate scalar records; the printed value and unit, the
@@ -100,6 +101,53 @@ parts need something in between: generated, uniform, and honest about who checke
   records (38 MB) are git-ignored, regenerated in CI and shipped in the release data asset
   (6.5 MB compressed); the wheel carries the index. Compact records with one provenance per
   datasheet would need a change of domain schema 3.0.0 and were not made.
+
+
+## Batch 2: SiC modules and IGBT (2026-12-23)
+
+- **Part lists.** Eleven lists from the makers' own sites (`data/datasheets/partlists/<maker>-<scope>.json`):
+  2 016 names listed by Infineon, onsemi, ROHM, Wolfspeed and Mitsubishi Electric for SiC MOSFET
+  modules, discrete IGBTs and IGBT modules. 562 names were selected; they are printed in 493
+  datasheets, which were all retrieved (8 of them were already held from the pilot), and 12 names
+  whose datasheet could not be retrieved are identity-only records. The batch adds 497 records.
+- **Selection.** SiC MOSFET modules: every listed part that is not an automotive variant.
+  IGBT, within the budget: discretes of the 650 V and 1200 V classes, newest generation first,
+  spread over Infineon, onsemi and ROHM in proportion to what they list; modules of 1200 V, then
+  650 V, half-bridge and six-pack first, newest generation first, with Infineon, Mitsubishi
+  Electric and onsemi each represented. Where a rule left more parts than the budget, the draw
+  was random with seed 20261223. Each list file states its rule, and every part left out has
+  its reason (automotive variant, other voltage class, other topology, not drawn, product
+  status). Bare dies are not discretes and are not listed.
+- **One record per datasheet.** A datasheet that covers several part names (variants of one
+  module, for example with and without pre-applied thermal material) is one record with the
+  names in `also_covers`; the coverage report counts datasheets and part names apart.
+- **Format 0.3.** A module's values carry the element they belong to and the basis they are
+  printed on (rules 27 to 37 of the [transcription guide](datasheet-transcription.md)). The
+  topology is the word the datasheet prints; 165 of the 307 module datasheets print none in
+  their tables and carry none. Domain schema 3.0.0 is unchanged: element and basis are record
+  flags (`element:`, `value_basis:`). I²t and transconductance have no place in the record
+  format and are named in notes only.
+- **No conversion, no screening.** No code converts a value between per switch and per module,
+  and no evaluation code reads the tier; a test holds both
+  (`test_no_evaluation_code_reads_the_datasheet_tier_or_its_basis`).
+- **Second reading.** 110 datasheets re-read from the rendered pages: the 11 of the module
+  pilot and 99 drawn at random (20 % per maker and scope, seed 20261223). 6 952 values
+  compared, 129 (1.9 %) present in one reading only, in another column or under another
+  quantity of the field list; no number read differently from the same cell. The element agreed
+  for 4 519 of 4 589 values both readings hold. 59 datasheets without a difference are
+  `sample_checked`; the 51 others stay `machine_transcribed` and their differences are listed,
+  unresolved, in `data/datasheets/second-reading-2026-12-23.json`. Both readers are automated
+  and of the same kind; no person has checked a value.
+- **Part number against rating.** `scripts/check_part_number_encoding.py` compares the voltage
+  class and the current a part name encodes with the transcribed ratings. Voltage: 481 of 481
+  agree. Current: 174 of 292 agree; the 118 others are 114 discrete Infineon IGBTs, whose
+  datasheets rate the continuous current at 25 and 100 degC case temperature and do not print the
+  number of the name as a rating, and 4 ROHM modules that print a slightly lower drain current
+  than the name's number (for example 291 A for "300"). The transcriptions were not changed.
+- **Makers not reached.** Unchanged: Fuji Electric, Microchip, Toshiba, Nexperia, Littelfuse,
+  STMicroelectronics and Semikron Danfoss are place-holders in the register with the reason;
+  Vishay's IGBT list was not found on its site. ROHM's module list is incomplete.
+- **Cost.** About 25 million tokens for 485 transcriptions and 110 second readings.
 
 ## Still open
 

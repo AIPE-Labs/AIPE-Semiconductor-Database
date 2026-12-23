@@ -6,7 +6,7 @@ Makers of power semiconductors and what this repository knows about reaching the
 
 Access was tested on 2026-12-19 from an automated session with an honest user agent, a pause between requests, no login and no way round bot protection. A different result from a person's browser is expected for the makers marked source_not_retrievable_automatically.
 
-43 makers, checked on 2026-12-19. Rights in the makers' datasheet values are in no case established. `source_terms_restrict_reuse_no_consent` means the maker's published terms were read, they restrict reuse of its site content, and no consent was obtained; `not_established` means its terms were not read. A rights holder can ask for correction or removal through an issue on this repository.
+43 makers, checked on 2026-12-23. Rights in the makers' datasheet values are in no case established. `source_terms_restrict_reuse_no_consent` means the maker's published terms were read, they restrict reuse of its site content, and no consent was obtained; `not_established` means its terms were not read. A rights holder can ask for correction or removal through an issue on this repository.
 
 | Status | Meaning | Makers |
 | --- | --- | --- |
@@ -16,8 +16,8 @@ Access was tested on 2026-12-19 from an automated session with an honest user ag
 | `robots_not_readable` | Datasheets were returned, but the site's robots.txt could not be read, so collection is stopped until its rules are known. | 1 |
 | `source_not_retrievable_automatically` | The site refuses automated reading (robots.txt or bot protection), or hands out its datasheets only after the reader agrees to terms. Datasheets would have to be downloaded by a person. | 5 |
 | `source_reachable` | A datasheet was retrieved from the official site; none transcribed yet. | 0 |
-| `pilot` | A few datasheets were transcribed in the pilot of 2026-12-19. | 3 |
-| `in_progress` | Batches are being transcribed; the part list under data/datasheets/partlists/ says what the maker lists and what is held. | 5 |
+| `pilot` | A few datasheets were transcribed in the pilot of 2026-12-19. | 2 |
+| `in_progress` | Batches are being transcribed; the part list under data/datasheets/partlists/ says what the maker lists and what is held. | 6 |
 
 ## Overview
 
@@ -25,15 +25,15 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 
 | Maker | Country | Technologies | Status | Records | Terms read |
 | --- | --- | --- | --- | --- | --- |
-| [Infineon Technologies AG](#infineon) | Germany? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, thyristor/diode, modules? | `in_progress` | 0 / 4 / 227 | yes |
+| [Infineon Technologies AG](#infineon) | Germany? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, thyristor/diode, modules? | `in_progress` | 0 / 4 / 520 | yes |
 | [Fuji Electric Co., Ltd.](#fuji-electric) | Japan? | IGBT, SiC MOSFET, SiC diode, superjunction MOSFET, Si MOSFET, thyristor/diode, modules | `source_not_retrievable_automatically` | 0 / 0 / 0 | yes |
 | [Microchip Technology Inc.](#microchip)? | United States? | SiC MOSFET, SiC diode, IGBT, Si MOSFET, thyristor/diode, modules? | `source_not_retrievable_automatically` | 0 / 2 / 0 | not_read |
-| [onsemi](#onsemi) | United States? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, thyristor/diode, modules? | `in_progress` | 0 / 3 / 74 | yes |
+| [onsemi](#onsemi) | United States? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, thyristor/diode, modules? | `in_progress` | 0 / 3 / 149 | yes |
 | [STMicroelectronics](#stmicroelectronics)? | Switzerland? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, thyristor/diode, modules? | `robots_not_readable` | 0 / 2 / 0 | not_read |
-| [Mitsubishi Electric Corporation](#mitsubishi-electric) | Japan? | IGBT, SiC MOSFET, SiC diode, Si MOSFET, thyristor/diode, modules? | `pilot` | 0 / 0 / 2 | yes |
+| [Mitsubishi Electric Corporation](#mitsubishi-electric) | Japan? | IGBT, SiC MOSFET, SiC diode, Si MOSFET, thyristor/diode, modules? | `in_progress` | 0 / 0 / 48 | yes |
 | [Toshiba Electronic Devices & Storage Corporation](#toshiba)? | Japan? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, modules? | `source_not_retrievable_automatically` | 0 / 0 / 0 | not_read |
-| [ROHM Co., Ltd.](#rohm) | Japan? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, modules? | `in_progress` | 0 / 2 / 74 | yes |
-| [Wolfspeed, Inc.](#wolfspeed) | United States? | SiC MOSFET, SiC diode, modules? | `in_progress` | 163 / 6 / 110 | yes |
+| [ROHM Co., Ltd.](#rohm) | Japan? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, modules? | `in_progress` | 0 / 2 / 102 | yes |
+| [Wolfspeed, Inc.](#wolfspeed) | United States? | SiC MOSFET, SiC diode, modules? | `in_progress` | 163 / 6 / 165 | yes |
 | [Renesas Electronics Corporation](#renesas) | Japan? | Si MOSFET, IGBT, GaN, SiC MOSFET, thyristor/diode? | `pilot` | 0 / 0 / 1 | yes |
 | [Vishay Intertechnology, Inc.](#vishay) | United States? | Si MOSFET, superjunction MOSFET, IGBT, SiC MOSFET, SiC diode, thyristor/diode, modules? | `in_progress` | 0 / 0 / 12 | yes |
 | [Nexperia B.V.](#nexperia)? | Netherlands? | Si MOSFET, IGBT, SiC MOSFET, SiC diode, GaN, thyristor/diode? | `source_not_retrievable_automatically` | 0 / 0 / 0 | not_read |
@@ -83,7 +83,7 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 - The maker's terms, read on 2026-12-19 at https://www.infineon.com/legal/usage-terms: "Except as stated herein, these Materials may not be reproduced, modified, displayed or distributed in any form or by any means without Infineon’s prior written consent." An excerpt, quoted as written. The page says more; read it at the URL. Not an interpretation and not a permission.
 - Rights status: `source_terms_restrict_reuse_no_consent`
 - Not verified on an official page: country, technologies, includes
-- Note: The inclusion of International Rectifier and GaN Systems is from memory, not checked on an official page.
+- Note: The inclusion of International Rectifier and GaN Systems is from memory, not checked on an official page. The part lists come from the sitemap and carry no product status; modules, discretes and bare dies are told apart by the maker's naming.
 
 <a id="fuji-electric"></a>
 
@@ -128,7 +128,7 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 - Includes: Fairchild Semiconductor, the SiC JFET line formerly of Qorvo / UnitedSiC (not verified)
 - Official site: https://www.onsemi.com/
 - Datasheets: https://www.onsemi.com/download/data-sheet/pdf/<part>-d.pdf
-- Parametric tables: https://www.onsemi.com/products/discrete-power-modules/silicon-carbide-sic/silicon-carbide-sic-mosfets (product list with status and parameters embedded in the page)
+- Parametric tables: Product lists with status and parameters embedded in the category pages (SiC MOSFETs, SiC modules, IGBTs, IGBT modules) under https://www.onsemi.com/products/
 - Access (2026-12-19): robots.txt read: Crawl-delay 10, /pub_link/ and search disallowed, /download/ allowed. 6 of 6 datasheet requests returned the PDF.
 - The maker's terms, read on 2026-12-19 at https://www.onsemi.com/terms-of-use: "No information from this Site may be reproduced or transmitted in any form, in whole or in part, by any means, except for purpose of (1) printing or storing one copy of the Content for non-commercial personal use which does not involve any use opposing the interests of onsemi, or (2) onsemi's customers ordering products or services directly from this Site." An excerpt, quoted as written. The page says more; read it at the URL. Not an interpretation and not a permission.
 - Rights status: `source_terms_restrict_reuse_no_consent`
@@ -157,11 +157,12 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 
 - Official site: https://www.mitsubishielectric.com/semiconductors/powerdevices/
 - Datasheets: https://www.mitsubishielectric.com/semiconductors/powerdevices/datasheets/<family>/<series>/<part>_e.pdf, linked from the product listing pages under /semiconductors/powerdevices/products/
-- Parametric tables: Product listing pages under https://www.mitsubishielectric.com/semiconductors/powerdevices/products/
+- Parametric tables: Product pages per family under https://www.mitsubishielectric.com/semiconductors/powerdevices/products/power-module/ (each lists its parts with datasheet links; no status column)
 - Access (2026-12-19): robots.txt read; the product listings and datasheets are allowed. 2 of 2 datasheet requests returned the PDF.
 - The maker's terms, read on 2026-12-19 at https://www.mitsubishielectric.com/en/terms/: "Use of the MATERIALS for any purposes, including reposting, republishing or retransmission, not expressly permitted in these Terms of Use is prohibited. There is no implied consent for any repost, republication or retransmission of the MATERIALS." An excerpt, quoted as written. The page says more; read it at the URL. Not an interpretation and not a permission.
 - Rights status: `source_terms_restrict_reuse_no_consent`
 - Not verified on an official page: country, technologies
+- Note: Batch 2 (2026-12-23): full-SiC modules and a selection of IGBT modules (standard, NX, hybrid SiC) from the family pages. High-voltage, automotive (J1, J3) and intelligent power modules were not listed.
 
 <a id="toshiba"></a>
 
@@ -189,6 +190,7 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 - The maker's terms, read on 2026-12-19 at https://www.rohm.com/terms-and-conditions: "Customers may only use the Content for personal use and other purposes within the scope permitted by laws, treaties, and the like. Use exceeding those described above (including duplication, alteration, transmission, distribution, and transfer) is strictly prohibited without the express written consent of ROHM." An excerpt, quoted as written. The page says more; read it at the URL. Not an interpretation and not a permission.
 - Rights status: `source_terms_restrict_reuse_no_consent`
 - Not verified on an official page: country, technologies
+- Note: SiC power modules: the maker's module page is not a product table; four module names could be read from it and were transcribed, so the list of ROHM SiC modules is incomplete. IGBT datasheets: https://fscdn.rohm.com/en/products/databook/datasheet/discrete/igbt/<part>-e.pdf.
 
 <a id="wolfspeed"></a>
 
@@ -228,6 +230,7 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 - The maker's terms, read on 2026-12-19 at https://www.vishay.com/docs/47140/vishay%20website%20terms%20of%20use.pdf: "The Content may not be copied, distributed, modified, reproduced, published or used, in whole or in part, except for purposes authorized or approved in writing by us." An excerpt, quoted as written. The page says more; read it at the URL. Not an interpretation and not a permission.
 - Rights status: `source_terms_restrict_reuse_no_consent`
 - Not verified on an official page: country, technologies
+- Note: IGBT: no list page for IGBT modules was found with one request on 2026-12-23 (the address tried answered 404); not pursued, no IGBT part of this maker is listed.
 
 <a id="nexperia"></a>
 
@@ -251,7 +254,7 @@ Records: canonical (maker's model files) / candidate (hand-curated datasheet tra
 - Official site: https://www.semikron-danfoss.com/
 - Datasheets: not known
 - Parametric tables: not known
-- Access (2026-12-19): robots.txt read; the product class pages were read, but they are built in the browser and the static pages carry no datasheet links ('Download product datasheet' appears as a label only). No datasheet was requested.
+- Access (2026-12-19): robots.txt read; the product class pages were read, but they are built in the browser and the static pages carry no datasheet links ('Download product datasheet' appears as a label only). No datasheet was requested. Unchanged on 2026-12-23: the product search of the site runs on another host, so no part list and no datasheet link can be read by plain requests.
 - The maker's terms, read on 2026-12-19 at https://www.semikron-danfoss.com/terms: "You may not however copy, reproduce, republish, upload, transmit or distribute in any way the contents of this Site, including the text, images, audio and video for public or commercial purposes, without written permission from Danfoss." An excerpt, quoted as written. The page says more; read it at the URL. Not an interpretation and not a permission.
 - Rights status: `source_terms_restrict_reuse_no_consent`
 - Not verified on an official page: country, technologies

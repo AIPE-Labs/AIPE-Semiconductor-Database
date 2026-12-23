@@ -1,0 +1,1445 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: Infineon
+part_number: FS100R12N2T7-B15
+technology: IGBT
+integration: module
+package: EconoPACK™2
+switch_count: 6
+datasheet:
+  url: https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs100r12n2t7-b15-datasheet-en.pdf
+  document_id: IFX-AAY144-003
+  revision: Revision 1.00
+  date: '2021-11-19'
+  pages: 15
+  sha256: 93215e2e6f5f6d31da164c529015969a26141d78a49b2e7663b825a171ff1f8b
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: v_isolation_rms
+  symbol: VISOL
+  value: 2.5
+  unit: kV
+  conditions:
+    test_duration:
+      value: 1
+      unit: min
+  conditions_printed: RMS, f = 50 Hz, t = 1 min
+  locator:
+    page: 3
+    table: Table 1 Insulation coordination
+  element: module
+  basis: per_module
+  flags:
+  - single_value_column
+  note: Section "Package"; single "Values" column without Min./Typ./Max., entered as a bare value; the test frequency 50 Hz is in conditions_printed only
+- quantity: lstray
+  symbol: LsCE
+  typ: 26
+  unit: nH
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 2 Characteristic values
+  element: module
+  basis: per_module
+  note: Section "Package"
+- quantity: r_lead
+  symbol: RCC'+EE'
+  typ: 2.7
+  unit: mΩ
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TC=25°C, per switch
+  locator:
+    page: 3
+    table: Table 2 Characteristic values
+  element: module
+  basis: per_switch
+  note: Section "Package"; row "Module lead resistance, terminals - chip", terminals CC'+EE'
+- quantity: vces_max
+  symbol: VCES
+  max: 1200
+  unit: V
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tvj = 25 °C
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"
+- quantity: ic_max
+  symbol: ICDC
+  max: 100
+  unit: A
+  conditions:
+    case_temperature:
+      value: 95
+      unit: °C
+  conditions_printed: Tvj max = 175 °C, TC = 95 °C
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; row "Continuous DC collector current"; Tvj max = 175 °C is in conditions_printed only
+- quantity: ic_pulse_max
+  symbol: ICRM
+  max: 200
+  unit: A
+  conditions:
+    pulse_width:
+      value: 1
+      unit: ms
+  conditions_printed: tP = 1 ms
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"
+- quantity: vges_max
+  symbol: VGES
+  max: 20
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; printed as ±20
+- quantity: vce_sat
+  symbol: VCE sat
+  typ: 1.5
+  max: 1.8
+  unit: V
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IC = 100 A, VGE = 15 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"
+- quantity: vce_sat
+  symbol: VCE sat
+  typ: 1.64
+  unit: V
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IC = 100 A, VGE = 15 V, Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"
+- quantity: vce_sat
+  symbol: VCE sat
+  typ: 1.72
+  unit: V
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IC = 100 A, VGE = 15 V, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"
+- quantity: vge_th
+  symbol: VGEth
+  min: 5.15
+  typ: 5.8
+  max: 6.45
+  unit: V
+  conditions:
+    collector_current:
+      value: 2.5
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IC = 2.5 mA, VCE = VGE, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; VCE = VGE is in conditions_printed only
+- quantity: qg_total
+  symbol: QG
+  typ: 1.8
+  unit: µC
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    dc_bus_voltage:
+      value: 600
+      unit: V
+  conditions_printed: VGE = ±15 V, VCE = 600 V
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the gate-charge test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: rg_internal
+  symbol: RGint
+  typ: 1.5
+  unit: Ω
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"
+- quantity: cies
+  symbol: Cies
+  typ: 21.7
+  unit: nF
+  conditions:
+    measurement_frequency: &id001
+      value: 100
+      unit: kHz
+    junction_temperature: &id002
+      value: 25
+      unit: °C
+    collector_emitter_voltage: &id003
+      value: 25
+      unit: V
+    gate_voltage: &id004
+      value: 0
+      unit: V
+  conditions_printed: f = 100 kHz, Tvj = 25 °C, VCE = 25 V, VGE = 0 V
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"
+- quantity: cres
+  symbol: Cres
+  typ: 0.076
+  unit: nF
+  conditions:
+    measurement_frequency: *id001
+    junction_temperature: *id002
+    collector_emitter_voltage: *id003
+    gate_voltage: *id004
+  conditions_printed: f = 100 kHz, Tvj = 25 °C, VCE = 25 V, VGE = 0 V
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"
+- quantity: ices
+  symbol: ICES
+  max: 0.01
+  unit: mA
+  conditions:
+    collector_emitter_voltage:
+      value: 1200
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 1200 V, VGE = 0 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"
+- quantity: iges
+  symbol: IGES
+  max: 100
+  unit: nA
+  conditions:
+    collector_emitter_voltage:
+      value: 0
+      unit: V
+    gate_voltage:
+      value: 20
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 0 V, VGE = 20 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"
+- quantity: td_on
+  symbol: tdon
+  typ: 0.175
+  unit: µs
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_resistance_on:
+      value: 3.9
+      unit: Ω
+  conditions_printed: IC = 100 A, VCE = 600 V, VGE = ±15 V, RGon = 3.9 Ω, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: td_on
+  symbol: tdon
+  typ: 0.192
+  unit: µs
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+    gate_resistance_on:
+      value: 3.9
+      unit: Ω
+  conditions_printed: IC = 100 A, VCE = 600 V, VGE = ±15 V, RGon = 3.9 Ω, Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: td_on
+  symbol: tdon
+  typ: 0.205
+  unit: µs
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_resistance_on:
+      value: 3.9
+      unit: Ω
+  conditions_printed: IC = 100 A, VCE = 600 V, VGE = ±15 V, RGon = 3.9 Ω, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: tr
+  symbol: tr
+  typ: 0.046
+  unit: µs
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_resistance_on:
+      value: 3.9
+      unit: Ω
+  conditions_printed: IC = 100 A, VCE = 600 V, VGE = ±15 V, RGon = 3.9 Ω, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: tr
+  symbol: tr
+  typ: 0.051
+  unit: µs
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+    gate_resistance_on:
+      value: 3.9
+      unit: Ω
+  conditions_printed: IC = 100 A, VCE = 600 V, VGE = ±15 V, RGon = 3.9 Ω, Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: tr
+  symbol: tr
+  typ: 0.053
+  unit: µs
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_resistance_on:
+      value: 3.9
+      unit: Ω
+  conditions_printed: IC = 100 A, VCE = 600 V, VGE = ±15 V, RGon = 3.9 Ω, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: td_off
+  symbol: tdoff
+  typ: 0.309
+  unit: µs
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_resistance_off:
+      value: 3.9
+      unit: Ω
+  conditions_printed: IC = 100 A, VCE = 600 V, VGE = ±15 V, RGoff = 3.9 Ω, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: td_off
+  symbol: tdoff
+  typ: 0.389
+  unit: µs
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+    gate_resistance_off:
+      value: 3.9
+      unit: Ω
+  conditions_printed: IC = 100 A, VCE = 600 V, VGE = ±15 V, RGoff = 3.9 Ω, Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: td_off
+  symbol: tdoff
+  typ: 0.442
+  unit: µs
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_resistance_off:
+      value: 3.9
+      unit: Ω
+  conditions_printed: IC = 100 A, VCE = 600 V, VGE = ±15 V, RGoff = 3.9 Ω, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: tf
+  symbol: tf
+  typ: 0.104
+  unit: µs
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_resistance_off:
+      value: 3.9
+      unit: Ω
+  conditions_printed: IC = 100 A, VCE = 600 V, VGE = ±15 V, RGoff = 3.9 Ω, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: tf
+  symbol: tf
+  typ: 0.198
+  unit: µs
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+    gate_resistance_off:
+      value: 3.9
+      unit: Ω
+  conditions_printed: IC = 100 A, VCE = 600 V, VGE = ±15 V, RGoff = 3.9 Ω, Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: tf
+  symbol: tf
+  typ: 0.248
+  unit: µs
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_resistance_off:
+      value: 3.9
+      unit: Ω
+  conditions_printed: IC = 100 A, VCE = 600 V, VGE = ±15 V, RGoff = 3.9 Ω, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: eon
+  symbol: Eon
+  typ: 10.5
+  unit: mJ
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_resistance_on:
+      value: 3.9
+      unit: Ω
+    stray_inductance:
+      value: 35
+      unit: nH
+  conditions_printed: IC = 100 A, VCE = 600 V, Lσ = 35 nH, VGE = ±15 V, RGon = 3.9 Ω, di/dt = 1650 A/µs (Tvj = 175 °C), Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage; the printed di/dt holds for Tvj = 175 °C and is not structured on this row
+- quantity: eon
+  symbol: Eon
+  typ: 14.7
+  unit: mJ
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+    gate_resistance_on:
+      value: 3.9
+      unit: Ω
+    stray_inductance:
+      value: 35
+      unit: nH
+  conditions_printed: IC = 100 A, VCE = 600 V, Lσ = 35 nH, VGE = ±15 V, RGon = 3.9 Ω, di/dt = 1650 A/µs (Tvj = 175 °C), Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage; the printed di/dt holds for Tvj = 175 °C and is not structured on this row
+- quantity: eon
+  symbol: Eon
+  typ: 16.8
+  unit: mJ
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_resistance_on:
+      value: 3.9
+      unit: Ω
+    stray_inductance:
+      value: 35
+      unit: nH
+    di_dt:
+      value: 1650
+      unit: A/µs
+  conditions_printed: IC = 100 A, VCE = 600 V, Lσ = 35 nH, VGE = ±15 V, RGon = 3.9 Ω, di/dt = 1650 A/µs (Tvj = 175 °C), Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: eoff
+  symbol: Eoff
+  typ: 6.68
+  unit: mJ
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_resistance_off:
+      value: 3.9
+      unit: Ω
+    stray_inductance:
+      value: 35
+      unit: nH
+  conditions_printed: IC = 100 A, VCE = 600 V, Lσ = 35 nH, VGE = ±15 V, RGoff = 3.9 Ω, dv/dt = 3030 V/µs (Tvj = 175 °C), Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage; the printed dv/dt holds for Tvj = 175 °C and is not structured on this row
+- quantity: eoff
+  symbol: Eoff
+  typ: 10.8
+  unit: mJ
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+    gate_resistance_off:
+      value: 3.9
+      unit: Ω
+    stray_inductance:
+      value: 35
+      unit: nH
+  conditions_printed: IC = 100 A, VCE = 600 V, Lσ = 35 nH, VGE = ±15 V, RGoff = 3.9 Ω, dv/dt = 3030 V/µs (Tvj = 175 °C), Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage; the printed dv/dt holds for Tvj = 175 °C and is not structured on this row
+- quantity: eoff
+  symbol: Eoff
+  typ: 12.8
+  unit: mJ
+  conditions:
+    collector_current:
+      value: 100
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_resistance_off:
+      value: 3.9
+      unit: Ω
+    stray_inductance:
+      value: 35
+      unit: nH
+    dv_dt:
+      value: 3030
+      unit: V/µs
+  conditions_printed: IC = 100 A, VCE = 600 V, Lσ = 35 nH, VGE = ±15 V, RGoff = 3.9 Ω, dv/dt = 3030 V/µs (Tvj = 175 °C), Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; the supply voltage of the switching test is printed as VCE = 600 V and entered as dc_bus_voltage
+- quantity: isc
+  symbol: ISC
+  typ: 370
+  unit: A
+  conditions:
+    dc_bus_voltage: &id005
+      value: 800
+      unit: V
+    junction_temperature: &id006
+      value: 150
+      unit: °C
+  conditions_printed: VGE ≤ 15 V, VCC = 800 V, VCEmax=VCES-LsCE*di/dt, tP ≤ 8 µs, Tvj=150 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; row "SC data"; the bounds VGE ≤ 15 V and tP ≤ 8 µs are in conditions_printed only
+- quantity: tsc
+  symbol: tP
+  max: 8
+  unit: µs
+  conditions:
+    dc_bus_voltage: *id005
+    junction_temperature: *id006
+  conditions_printed: VGE ≤ 15 V, VCC = 800 V, VCEmax=VCES-LsCE*di/dt, tP ≤ 8 µs, Tvj=150 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; row "SC data"; the withstand time is the bound tP ≤ 8 µs printed in the condition cell of the ISC row
+- quantity: isc
+  symbol: ISC
+  typ: 350
+  unit: A
+  conditions:
+    dc_bus_voltage: &id007
+      value: 800
+      unit: V
+    junction_temperature: &id008
+      value: 175
+      unit: °C
+  conditions_printed: VGE ≤ 15 V, VCC = 800 V, VCEmax=VCES-LsCE*di/dt, tP ≤ 7 µs, Tvj=175 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; row "SC data"; the bounds VGE ≤ 15 V and tP ≤ 7 µs are in conditions_printed only
+- quantity: tsc
+  symbol: tP
+  max: 7
+  unit: µs
+  conditions:
+    dc_bus_voltage: *id007
+    junction_temperature: *id008
+  conditions_printed: VGE ≤ 15 V, VCC = 800 V, VCEmax=VCES-LsCE*di/dt, tP ≤ 7 µs, Tvj=175 °C
+  locator:
+    page: 4
+    table: Table 4 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; row "SC data"; the withstand time is the bound tP ≤ 7 µs printed in the condition cell of the ISC row
+- quantity: rth_jc
+  symbol: RthJC
+  max: 0.371
+  unit: K/W
+  conditions: {}
+  conditions_printed: per IGBT
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+  element: transistor
+  basis: per_switch
+  note: Section "IGBT, Inverter"
+- quantity: rth_ch
+  symbol: RthCH
+  typ: 0.135
+  unit: K/W
+  conditions: {}
+  conditions_printed: per IGBT, λgrease= 1 W/(m*K)
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+  element: transistor
+  basis: per_switch
+  note: Section "IGBT, Inverter"
+- quantity: tj_min
+  symbol: Tvj op
+  min: -40
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; row "Temperature under switching conditions"; a note under the table says Tvj op > 150°C is allowed for operation at overload conditions
+- quantity: tj_max
+  symbol: Tvj op
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 4 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Section "IGBT, Inverter"; row "Temperature under switching conditions"; a note under the table says Tvj op > 150°C is allowed for operation at overload conditions
+- quantity: vrrm
+  symbol: VRRM
+  max: 1200
+  unit: V
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 5 Maximum rated values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"
+- quantity: if_max
+  symbol: IF
+  max: 100
+  unit: A
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 5 Maximum rated values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"; antiparallel diode; row "Continuous DC forward current"
+- quantity: if_pulse_max
+  symbol: IFRM
+  max: 200
+  unit: A
+  conditions:
+    pulse_width:
+      value: 1
+      unit: ms
+  conditions_printed: tP = 1 ms
+  locator:
+    page: 5
+    table: Table 5 Maximum rated values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"; antiparallel diode; row "Repetitive peak forward current"
+- quantity: vf_diode
+  symbol: VF
+  typ: 1.72
+  max: 2.1
+  unit: V
+  conditions:
+    forward_current:
+      value: 100
+      unit: A
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IF = 100 A, VGE = 0 V, Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 6 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"
+- quantity: vf_diode
+  symbol: VF
+  typ: 1.59
+  unit: V
+  conditions:
+    forward_current:
+      value: 100
+      unit: A
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IF = 100 A, VGE = 0 V, Tvj = 125 °C
+  locator:
+    page: 5
+    table: Table 6 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"
+- quantity: vf_diode
+  symbol: VF
+  typ: 1.52
+  unit: V
+  conditions:
+    forward_current:
+      value: 100
+      unit: A
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IF = 100 A, VGE = 0 V, Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 6 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"
+- quantity: irrm
+  symbol: IRM
+  typ: 57.7
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 100
+      unit: A
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 100 A, VGE = -15 V, -diF/dt = 1650 A/µs (Tvj = 175 °C), Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 6 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"; the printed -diF/dt holds for Tvj = 175 °C and is not structured on this row
+- quantity: irrm
+  symbol: IRM
+  typ: 77.4
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 100
+      unit: A
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 100 A, VGE = -15 V, -diF/dt = 1650 A/µs (Tvj = 175 °C), Tvj = 125 °C
+  locator:
+    page: 5
+    table: Table 6 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"; the printed -diF/dt holds for Tvj = 175 °C and is not structured on this row
+- quantity: irrm
+  symbol: IRM
+  typ: 88.3
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 100
+      unit: A
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+    di_dt:
+      value: 1650
+      unit: A/µs
+  conditions_printed: VR = 600 V, IF = 100 A, VGE = -15 V, -diF/dt = 1650 A/µs (Tvj = 175 °C), Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 6 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"
+- quantity: qrr
+  symbol: Qr
+  typ: 6.9
+  unit: µC
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 100
+      unit: A
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 100 A, VGE = -15 V, -diF/dt = 1650 A/µs (Tvj = 175 °C), Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 6 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"; the printed -diF/dt holds for Tvj = 175 °C and is not structured on this row
+- quantity: qrr
+  symbol: Qr
+  typ: 15.4
+  unit: µC
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 100
+      unit: A
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 100 A, VGE = -15 V, -diF/dt = 1650 A/µs (Tvj = 175 °C), Tvj = 125 °C
+  locator:
+    page: 5
+    table: Table 6 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"; the printed -diF/dt holds for Tvj = 175 °C and is not structured on this row
+- quantity: qrr
+  symbol: Qr
+  typ: 19.4
+  unit: µC
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 100
+      unit: A
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+    di_dt:
+      value: 1650
+      unit: A/µs
+  conditions_printed: VR = 600 V, IF = 100 A, VGE = -15 V, -diF/dt = 1650 A/µs (Tvj = 175 °C), Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 6 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"
+- quantity: err
+  symbol: Erec
+  typ: 2.04
+  unit: mJ
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 100
+      unit: A
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 100 A, VGE = -15 V, -diF/dt = 1650 A/µs (Tvj = 175 °C), Tvj = 25 °C
+  locator:
+    page: 6
+    table: Table 6 (continued) Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"; the printed -diF/dt holds for Tvj = 175 °C and is not structured on this row
+- quantity: err
+  symbol: Erec
+  typ: 4.61
+  unit: mJ
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 100
+      unit: A
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: VR = 600 V, IF = 100 A, VGE = -15 V, -diF/dt = 1650 A/µs (Tvj = 175 °C), Tvj = 125 °C
+  locator:
+    page: 6
+    table: Table 6 (continued) Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"; the printed -diF/dt holds for Tvj = 175 °C and is not structured on this row
+- quantity: err
+  symbol: Erec
+  typ: 6.66
+  unit: mJ
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 100
+      unit: A
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+    di_dt:
+      value: 1650
+      unit: A/µs
+  conditions_printed: VR = 600 V, IF = 100 A, VGE = -15 V, -diF/dt = 1650 A/µs (Tvj = 175 °C), Tvj = 175 °C
+  locator:
+    page: 6
+    table: Table 6 (continued) Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"
+- quantity: rth_jc_diode
+  symbol: RthJC
+  max: 0.592
+  unit: K/W
+  conditions: {}
+  conditions_printed: per diode
+  locator:
+    page: 6
+    table: Table 6 (continued) Characteristic values
+  element: diode
+  basis: per_switch
+  note: Section "Diode, Inverter"
+- quantity: rth_ch_diode
+  symbol: RthCH
+  typ: 0.148
+  unit: K/W
+  conditions: {}
+  conditions_printed: per diode, λgrease= 1 W/(m*K)
+  locator:
+    page: 6
+    table: Table 6 (continued) Characteristic values
+  element: diode
+  basis: per_switch
+  note: Section "Diode, Inverter"
+- quantity: tj_min
+  symbol: Tvj op
+  min: -40
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 6
+    table: Table 6 (continued) Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"; row "Temperature under switching conditions"; a note under the table says Tvj op > 150°C is allowed for operation at overload conditions
+- quantity: tj_max
+  symbol: Tvj op
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 6
+    table: Table 6 (continued) Characteristic values
+  element: diode
+  basis: not_stated
+  note: Section "Diode, Inverter"; row "Temperature under switching conditions"; a note under the table says Tvj op > 150°C is allowed for operation at overload conditions
+- quantity: ntc_r25
+  symbol: R25
+  typ: 5
+  unit: kΩ
+  conditions: {}
+  conditions_printed: TNTC = 25 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: ntc
+  basis: not_stated
+  note: Section "NTC-Thermistor"; TNTC = 25 °C is in conditions_printed only
+- quantity: ntc_b
+  symbol: B25/50
+  typ: 3375
+  unit: K
+  conditions: {}
+  conditions_printed: R2 = R25 exp[B25/50(1/T2-1/(298,15 K))]
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: ntc
+  basis: not_stated
+  note: Section "NTC-Thermistor"
+- quantity: ntc_b
+  symbol: B25/80
+  typ: 3411
+  unit: K
+  conditions: {}
+  conditions_printed: R2 = R25 exp[B25/80(1/T2-1/(298,15 K))]
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: ntc
+  basis: not_stated
+  note: Section "NTC-Thermistor"
+- quantity: ntc_b
+  symbol: B25/100
+  typ: 3433
+  unit: K
+  conditions: {}
+  conditions_printed: R2 = R25 exp[B25/100(1/T2-1/(298,15 K))]
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: ntc
+  basis: not_stated
+  note: Section "NTC-Thermistor"
+absent:
+- quantity: pd_max
+  reason: not_stated_in_source
+  note: No Ptot in the document
+- quantity: coes
+  reason: not_stated_in_source
+  note: Only Cies and Cres are printed
+- quantity: trr
+  reason: not_stated_in_source
+  note: The diode tables print IRM, Qr and Erec only
+notes:
+- 'Sections transcribed: "Package", "IGBT, Inverter", "Diode, Inverter", "NTC-Thermistor".'
+- The datasheet prints the part name as FS100R12N2T7_B15.
+- 'The datasheet prints no word for the circuit (title: EconoPACK™2 module with TRENCHSTOP™IGBT7 and emitter controlled 7 diode and NTC); topology is therefore left out. switch_count 6 is the number of IGBTs with their own gate terminals (three legs of two IGBTs in series, each with a diode, between the terminals 25,26 / 15,16 and 27,28 / 13,14) in the circuit diagram on page 12.'
+- basis is not_stated wherever the datasheet does not print what a value refers to; it is per_switch where the datasheet prints "per IGBT", "per diode" or "per switch".
+- ic_max is the row "Continuous DC collector current" ICDC = 100 A at TC = 95 °C; the feature list of page 1 additionally prints IC nom = 100 A / ICRM = 200 A outside a table, so no ic_nom is entered.
+- The two ISC sub-rows are tP ≤ 8 µs at Tvj=150 °C (370 A) and tP ≤ 7 µs at Tvj=175 °C (350 A); each gives one isc and one tsc entry.
+- 'A note under Table 2 says: the current under continuous operation is limited to 50 A rms per connector pin.'
+- 'No quantity key or no unit in the record format, not entered: diode I2t value (tP = 10 ms, VR = 0 V: 1260 A²s at Tvj = 125 °C, 1060 A²s at Tvj = 175 °C), storage temperature Tstg (-40 / 125 °C), mounting torque (M5: 3 / 6 Nm), weight (180 g), creepage (10.0 mm) and clearance (7.5 mm) distances terminal to heatsink, CTI (>200), RTI (140 °C), baseplate material (Cu), internal isolation (Al2O3), NTC deviation of R100 (-5 / 5 %, TNTC = 100 °C, R100 = 493 Ω), NTC power dissipation P25 (max 20 mW).'
