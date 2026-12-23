@@ -1,0 +1,812 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: onsemi
+part_number: NXH007F120M3F2PTHG
+technology: SiC_MOSFET
+integration: module
+package: PIM34 56.7x42.5 (PRESS FIT), CASE 180HU; F2 package
+topology: Full Bridge
+switch_count: 4
+datasheet:
+  url: https://www.onsemi.com/download/data-sheet/pdf/nxh007f120m3f2-d.pdf
+  document_id: NXH007F120M3F2/D
+  revision: Rev. P5
+  date: July, 2024
+  pages: 13
+  sha256: 2a5e7cf6fe3e0b5080959143ea228fb90640ad26c1a431656e0fbcb19fc54aad
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vds_max
+  symbol: VDSS
+  max: 1200
+  unit: V
+  conditions_printed: Drain-Source Voltage
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: section SiC MOSFET
+- quantity: vgs_max
+  symbol: VGS
+  max: 22
+  unit: V
+  conditions_printed: Gate-Source Voltage; printed +22/−10
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+- quantity: vgs_min
+  symbol: VGS
+  min: -10
+  unit: V
+  conditions_printed: Gate-Source Voltage; printed +22/−10
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+- quantity: id_max
+  symbol: ID
+  max: 149
+  unit: A
+  conditions:
+    case_temperature:
+      value: 80
+      unit: °C
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: Continuous Drain Current @ Tc = 80 °C (TJ = 175 °C)
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+- quantity: id_pulse_max
+  symbol: IDpulse
+  max: 447
+  unit: A
+  conditions:
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: Pulsed Drain Current (TJ = 175 °C) (Note 2)
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: 'the row refers to Note 2, which reads: Height difference between horizontal plane and substrate copper bottom.'
+- quantity: pd_max
+  symbol: Ptot
+  max: 353
+  unit: W
+  conditions:
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: Maximum Power Dissipation (TJ = 175 °C)
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+- quantity: tj_min
+  symbol: TJMIN
+  min: -40
+  unit: °C
+  conditions_printed: Minimum Operating Junction Temperature
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+- quantity: tj_max
+  symbol: TJMAX
+  max: 175
+  unit: °C
+  conditions_printed: Maximum Operating Junction Temperature
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+- quantity: v_isolation_rms
+  symbol: Vis
+  value: 4800
+  unit: V
+  conditions:
+    test_duration:
+      value: 1
+      unit: s
+  conditions_printed: Isolation Test Voltage, t = 1 s, 60 Hz; unit printed VRMS
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: module
+  basis: per_module
+  note: section INSULATION PROPERTIES
+  flags:
+  - single_value_column
+- quantity: idss
+  symbol: IDSS
+  max: 300
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 0 V, VDS = 1200 V, TJ = 25 °C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted)
+  element: transistor
+  basis: not_stated
+  note: unit µA confirmed on the rendered page
+- quantity: rds_on
+  symbol: RDS(ON)
+  typ: 7.5
+  max: 10
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 120
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 18 V, ID = 120 A, TJ = 25 °C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted)
+  element: transistor
+  basis: not_stated
+- quantity: rds_on
+  symbol: RDS(ON)
+  typ: 12.1
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 120
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: VGS = 18 V, ID = 120 A, TJ = 125 °C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted)
+  element: transistor
+  basis: not_stated
+- quantity: rds_on
+  symbol: RDS(ON)
+  typ: 13.6
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 120
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: VGS = 18 V, ID = 120 A, TJ = 150 °C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted)
+  element: transistor
+  basis: not_stated
+- quantity: rds_on
+  symbol: RDS(ON)
+  typ: 15.9
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 120
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGS = 18 V, ID = 120 A, TJ = 175 °C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted)
+  element: transistor
+  basis: not_stated
+- quantity: vgs_th
+  symbol: VGS(TH)
+  min: 2.04
+  typ: 2.72
+  max: 4.4
+  unit: V
+  conditions:
+    drain_current:
+      value: 60
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = VDS, ID = 60 mA; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted)
+  element: transistor
+  basis: not_stated
+  flags: &id001
+  - conditions_inherited_from_header
+- quantity: vgs_off_recommended
+  symbol: VGOP
+  min: -3
+  unit: V
+  conditions_printed: 'Recommended Gate Voltage; printed Min −3, Max +18; no test condition; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted)
+  element: transistor
+  basis: not_stated
+  note: the lower limit of the recommended gate voltage row, printed in the Min column
+- quantity: vgs_on_recommended
+  symbol: VGOP
+  max: 18
+  unit: V
+  conditions_printed: 'Recommended Gate Voltage; printed Min −3, Max +18; no test condition; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted)
+  element: transistor
+  basis: not_stated
+  note: the upper limit of the recommended gate voltage row, printed in the Max column
+- quantity: igss
+  symbol: IGSS
+  max: 3
+  unit: µA
+  conditions:
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = −10 V / 22 V, VDS = 0 V; printed ±3 in the Max column; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted)
+  element: transistor
+  basis: not_stated
+  note: printed as ±3 in the Max column, Min column empty; unit µA confirmed on the rendered page
+  flags: *id001
+- quantity: ciss
+  symbol: CISS
+  typ: 9090
+  unit: pF
+  conditions:
+    drain_source_voltage: &id002
+      value: 800
+      unit: V
+    gate_voltage: &id003
+      value: 0
+      unit: V
+    measurement_frequency: &id004
+      value: 1
+      unit: MHz
+    junction_temperature: &id005
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, f = 1 MHz, VDS = 800 V; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted)
+  element: transistor
+  basis: not_stated
+  flags: *id001
+- quantity: crss
+  symbol: CRSS
+  typ: 37
+  unit: pF
+  conditions:
+    drain_source_voltage: *id002
+    gate_voltage: *id003
+    measurement_frequency: *id004
+    junction_temperature: *id005
+  conditions_printed: 'VGS = 0 V, f = 1 MHz, VDS = 800 V; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted)
+  element: transistor
+  basis: not_stated
+  flags: *id001
+- quantity: coss
+  symbol: COSS
+  typ: 484
+  unit: pF
+  conditions:
+    drain_source_voltage: *id002
+    gate_voltage: *id003
+    measurement_frequency: *id004
+    junction_temperature: *id005
+  conditions_printed: 'VGS = 0 V, f = 1 MHz, VDS = 800 V; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted)
+  element: transistor
+  basis: not_stated
+  flags: *id001
+- quantity: qg_total
+  symbol: QG(TOTAL)
+  typ: 407
+  unit: nC
+  conditions:
+    dc_bus_voltage: &id006
+      value: 800
+      unit: V
+    gate_voltage_on: &id007
+      value: 18
+      unit: V
+    gate_voltage_off: &id008
+      value: -3
+      unit: V
+    drain_current: &id009
+      value: 40
+      unit: A
+    junction_temperature: &id010
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = −3/18 V, VDS = 800 V, ID = 40 A; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+  flags: *id001
+- quantity: qgs
+  symbol: QGS
+  typ: 42
+  unit: nC
+  conditions:
+    dc_bus_voltage: *id006
+    gate_voltage_on: *id007
+    gate_voltage_off: *id008
+    drain_current: *id009
+    junction_temperature: *id010
+  conditions_printed: 'VGS = −3/18 V, VDS = 800 V, ID = 40 A; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+  flags: *id001
+- quantity: qgd
+  symbol: QGD
+  typ: 93
+  unit: nC
+  conditions:
+    dc_bus_voltage: *id006
+    gate_voltage_on: *id007
+    gate_voltage_off: *id008
+    drain_current: *id009
+    junction_temperature: *id010
+  conditions_printed: 'VGS = −3/18 V, VDS = 800 V, ID = 40 A; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+  flags: *id001
+- quantity: rg_internal
+  symbol: RGINT
+  typ: 0.5
+  unit: Ω
+  conditions:
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'f = 1 MHz; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+  note: row "Internal Gate Resistance"
+  flags: *id001
+- quantity: td_on
+  symbol: td(on)
+  typ: 37.2
+  unit: ns
+  conditions:
+    dc_bus_voltage: &id011
+      value: 800
+      unit: V
+    drain_current: &id012
+      value: 120
+      unit: A
+    gate_voltage_on: &id013
+      value: 18
+      unit: V
+    gate_voltage_off: &id014
+      value: -3
+      unit: V
+    gate_resistance: &id015
+      value: 2
+      unit: Ω
+    junction_temperature: &id016
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25 °C, VDS = 800 V, ID = 120 A, VGS = −3/18 V, RG = 2 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+- quantity: tr
+  symbol: tr
+  typ: 12
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id011
+    drain_current: *id012
+    gate_voltage_on: *id013
+    gate_voltage_off: *id014
+    gate_resistance: *id015
+    junction_temperature: *id016
+  conditions_printed: TJ = 25 °C, VDS = 800 V, ID = 120 A, VGS = −3/18 V, RG = 2 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+- quantity: td_off
+  symbol: td(off)
+  typ: 121.6
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id011
+    drain_current: *id012
+    gate_voltage_on: *id013
+    gate_voltage_off: *id014
+    gate_resistance: *id015
+    junction_temperature: *id016
+  conditions_printed: TJ = 25 °C, VDS = 800 V, ID = 120 A, VGS = −3/18 V, RG = 2 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+- quantity: tf
+  symbol: tf
+  typ: 13.2
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id011
+    drain_current: *id012
+    gate_voltage_on: *id013
+    gate_voltage_off: *id014
+    gate_resistance: *id015
+    junction_temperature: *id016
+  conditions_printed: TJ = 25 °C, VDS = 800 V, ID = 120 A, VGS = −3/18 V, RG = 2 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+- quantity: eon
+  symbol: EON
+  typ: 1.69
+  unit: mJ
+  conditions:
+    dc_bus_voltage: *id011
+    drain_current: *id012
+    gate_voltage_on: *id013
+    gate_voltage_off: *id014
+    gate_resistance: *id015
+    junction_temperature: *id016
+  conditions_printed: TJ = 25 °C, VDS = 800 V, ID = 120 A, VGS = −3/18 V, RG = 2 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+  note: switching loss per pulse
+- quantity: eoff
+  symbol: EOFF
+  typ: 0.5
+  unit: mJ
+  conditions:
+    dc_bus_voltage: *id011
+    drain_current: *id012
+    gate_voltage_on: *id013
+    gate_voltage_off: *id014
+    gate_resistance: *id015
+    junction_temperature: *id016
+  conditions_printed: TJ = 25 °C, VDS = 800 V, ID = 120 A, VGS = −3/18 V, RG = 2 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+  note: switching loss per pulse
+- quantity: td_on
+  symbol: td(on)
+  typ: 34.8
+  unit: ns
+  conditions:
+    dc_bus_voltage: &id017
+      value: 800
+      unit: V
+    drain_current: &id018
+      value: 120
+      unit: A
+    gate_voltage_on: &id019
+      value: 18
+      unit: V
+    gate_voltage_off: &id020
+      value: -3
+      unit: V
+    gate_resistance: &id021
+      value: 2
+      unit: Ω
+    junction_temperature: &id022
+      value: 150
+      unit: °C
+  conditions_printed: TJ = 150 °C, VDS = 800 V, ID = 120 A, VGS = −3/18 V, RG = 2 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+- quantity: tr
+  symbol: tr
+  typ: 14
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id017
+    drain_current: *id018
+    gate_voltage_on: *id019
+    gate_voltage_off: *id020
+    gate_resistance: *id021
+    junction_temperature: *id022
+  conditions_printed: TJ = 150 °C, VDS = 800 V, ID = 120 A, VGS = −3/18 V, RG = 2 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+- quantity: td_off
+  symbol: td(off)
+  typ: 131.6
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id017
+    drain_current: *id018
+    gate_voltage_on: *id019
+    gate_voltage_off: *id020
+    gate_resistance: *id021
+    junction_temperature: *id022
+  conditions_printed: TJ = 150 °C, VDS = 800 V, ID = 120 A, VGS = −3/18 V, RG = 2 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+- quantity: tf
+  symbol: tf
+  typ: 14
+  unit: ns
+  conditions:
+    dc_bus_voltage: *id017
+    drain_current: *id018
+    gate_voltage_on: *id019
+    gate_voltage_off: *id020
+    gate_resistance: *id021
+    junction_temperature: *id022
+  conditions_printed: TJ = 150 °C, VDS = 800 V, ID = 120 A, VGS = −3/18 V, RG = 2 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+- quantity: eon
+  symbol: EON
+  typ: 2.23
+  unit: mJ
+  conditions:
+    dc_bus_voltage: *id017
+    drain_current: *id018
+    gate_voltage_on: *id019
+    gate_voltage_off: *id020
+    gate_resistance: *id021
+    junction_temperature: *id022
+  conditions_printed: TJ = 150 °C, VDS = 800 V, ID = 120 A, VGS = −3/18 V, RG = 2 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+  note: switching loss per pulse
+- quantity: eoff
+  symbol: EOFF
+  typ: 0.6
+  unit: mJ
+  conditions:
+    dc_bus_voltage: *id017
+    drain_current: *id018
+    gate_voltage_on: *id019
+    gate_voltage_off: *id020
+    gate_resistance: *id021
+    junction_temperature: *id022
+  conditions_printed: TJ = 150 °C, VDS = 800 V, ID = 120 A, VGS = −3/18 V, RG = 2 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+  note: switching loss per pulse
+- quantity: vsd
+  symbol: VSD
+  typ: 5.03
+  max: 6
+  unit: V
+  conditions:
+    source_current:
+      value: 120
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_voltage:
+      value: -3
+      unit: V
+  conditions_printed: ISD = 120 A, TJ = 25 °C, VGS = −3 V
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: diode
+  basis: not_stated
+  note: Diode Forward Voltage (body diode)
+- quantity: vsd
+  symbol: VSD
+  typ: 4.81
+  unit: V
+  conditions:
+    source_current:
+      value: 120
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+    gate_voltage:
+      value: -3
+      unit: V
+  conditions_printed: ISD = 120 A, TJ = 125 °C, VGS = −3 V
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: diode
+  basis: not_stated
+  note: Diode Forward Voltage (body diode)
+- quantity: vsd
+  symbol: VSD
+  typ: 4.73
+  unit: V
+  conditions:
+    source_current:
+      value: 120
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+    gate_voltage:
+      value: -3
+      unit: V
+  conditions_printed: ISD = 120 A, TJ = 150 °C, VGS = −3 V
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: diode
+  basis: not_stated
+  note: Diode Forward Voltage (body diode)
+- quantity: rth_jc
+  symbol: RthJC
+  typ: 0.269
+  unit: °C/W
+  conditions_printed: M1, M2, M3, M4; Thermal Resistance − Chip-to-Case
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+  note: the row names the switches M1, M2, M3, M4 and does not say per switch or per module
+- quantity: rth_jhs
+  symbol: RthJH
+  typ: 0.462
+  unit: °C/W
+  conditions_printed: Thermal grease, Thickness = 2 Mil ±2%, A = 2.8 W/mK; Thermal Resistance − Chip-to-Heatsink
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: transistor
+  basis: not_stated
+  note: the conductivity symbol is printed 'A' (λ)
+- quantity: ntc_r25
+  symbol: R25
+  typ: 5
+  unit: kΩ
+  conditions_printed: T = 25 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: ntc
+  basis: per_module
+  note: section THERMISTOR CHARACTERISTICS, row "Nominal Resistance"; unit kΩ confirmed on the rendered page
+- quantity: ntc_b
+  symbol: B(25/50)
+  typ: 3375
+  unit: K
+  conditions_printed: B(25/50), tolerance ±2%
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: ntc
+  basis: per_module
+  note: section THERMISTOR CHARACTERISTICS
+- quantity: ntc_b
+  symbol: B(25/100)
+  typ: 3436
+  unit: K
+  conditions_printed: B(25/100), tolerance ±2%
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25 °C unless otherwise noted) (continued)
+  element: ntc
+  basis: per_module
+  note: section THERMISTOR CHARACTERISTICS
+absent:
+- quantity: eoss
+  reason: not_stated_in_source
+- quantity: qrr
+  reason: not_stated_in_source
+- quantity: trr
+  reason: not_stated_in_source
+- quantity: irrm
+  reason: not_stated_in_source
+- quantity: vbr_dss
+  reason: not_stated_in_source
+  note: only the rating VDSS is printed
+- quantity: if_max
+  reason: not_stated_in_source
+  note: no body-diode current rating is printed
+- quantity: if_pulse_max
+  reason: not_stated_in_source
+- quantity: eas
+  reason: not_stated_in_source
+- quantity: lstray
+  reason: not_stated_in_source
+notes:
+- The tables do not say whether the values are per switch; basis is not_stated. The title names a full bridge; the pin description and the thermal row name four switches M1 to M4.
+- 'The datasheet is a Product Preview (Rev. P5): ''This document contains information on a product under development.'' The features list options with and without pre-applied TIM, but the ordering table names only NXH007F120M3F2PTHG.'
+- Reverse recovery energy Err is printed only as curves (Figure 15, Figure 16); it is not an expected quantity of this technology and is not entered. Capacitances versus voltage and gate charge are also shown as curves (Figures 8, 9).
+- 'Printed in tables without a quantity key, not entered: Tstg −40 to 150 °C, creepage distance 12.7 mm, CTI 600, substrate ceramic material HPS 0.38 mm, recommended module operating junction temperature TJ −40 to 150 °C, NTC R100 493 Ω, R150 159.5 Ω, deviation of R100 ±5 %, NTC power dissipation (recommended limit 0.1 mW at 0.15 mA, absolute maximum 34.2 mW at 5 mA, constant 1.4 mW/K).'

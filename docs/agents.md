@@ -12,7 +12,7 @@ set `AIPE_DEVICES_DATA` to its `data/` directory. Without it, the tools list the
 `data_not_installed` for its values.
 
 ```sh
-python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.1"
+python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.6.0"
 aipe-devices self-test            # records present, a known device found, one loss point reproduced
 aipe-devices-mcp --self-test      # lists the tools and exits
 ```

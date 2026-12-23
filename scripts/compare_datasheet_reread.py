@@ -4,8 +4,8 @@ The second reading is a JSON file ``{"part": ..., "rows": [{"quantity", "min", "
 "max", "unit", "temperature_C", "conditions_printed", "page"}]}`` made by a reader who saw
 the datasheet and the field list, not the transcription. Values are compared in SI units
 per quantity and statistic; the temperature of the row is compared for the values that
-match. The script decides nothing: every difference has to be resolved against the
-datasheet by whoever runs the check.
+match. The script decides nothing: a datasheet with a difference stays machine_transcribed
+unless the difference is resolved against the datasheet by whoever runs the check.
 
     python scripts/compare_datasheet_reread.py TRANSCRIPTION.yaml REREAD.json [--json OUT]
 """
@@ -79,6 +79,14 @@ def _second(rows):
                     _si(row[stat], row["unit"]),
                     None if temperature is None else round(float(temperature), 2),
                 )
+        if row.get("value") is not None and all(row.get(s) is None for s in STATS):
+            # A second reading may carry a value printed without a column under "value".
+            yield (
+                row["quantity"],
+                "typ",
+                _si(row["value"], row["unit"]),
+                None if temperature is None else round(float(temperature), 2),
+            )
 
 
 def compare(transcription, reread: dict) -> dict:

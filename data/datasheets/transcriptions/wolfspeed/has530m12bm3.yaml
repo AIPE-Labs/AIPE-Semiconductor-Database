@@ -1,0 +1,1181 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: Wolfspeed
+part_number: HAS530M12BM3
+technology: SiC_MOSFET
+integration: module
+also_covers:
+- HAS530M12BM3T
+topology: Half-Bridge
+switch_count: 2
+datasheet:
+  url: https://assets.wolfspeed.com/uploads/2024/05/Wolfspeed_HAS530M12BM3_data_sheet.pdf
+  revision: Rev. 4
+  date: August 2026
+  pages: 12
+  sha256: 7895e9042309a8a7809d11c6d10eddbeae7ebcfdde979552dd5f43279668a7ea
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vds_max
+  symbol: VDS
+  max: 1200
+  unit: V
+  element: transistor
+  basis: not_stated
+  conditions: {}
+  locator:
+    page: 1
+    table: Key Parameters
+  note: No conditions printed
+- quantity: vgs_max
+  symbol: VGS(max)
+  max: 23
+  unit: V
+  element: transistor
+  basis: not_stated
+  conditions: {}
+  conditions_printed: Transient
+  locator:
+    page: 1
+    table: Key Parameters
+  flags:
+  - transient_rating
+  note: Row "Gate-Source Voltage, Maximum Value"; Note 1, Fig. 33 (VGS Transient Definitions); printed "+23"
+- quantity: vgs_min
+  symbol: VGS(max)
+  min: -10
+  unit: V
+  element: transistor
+  basis: not_stated
+  conditions: {}
+  conditions_printed: Transient
+  locator:
+    page: 1
+    table: Key Parameters
+  flags:
+  - transient_rating
+  note: Row "Gate-Source Voltage, Maximum Value"; Note 1, Fig. 33 (VGS Transient Definitions)
+- quantity: vgs_on_recommended
+  symbol: VGS(op)
+  min: 15
+  max: 18
+  unit: V
+  element: transistor
+  basis: not_stated
+  conditions: {}
+  conditions_printed: 'Static; cell: -4/+15..18'
+  locator:
+    page: 1
+    table: Key Parameters
+  note: 'Row "Gate-Source Voltage, Recommended": the cell "-4/+15..18" stands in the Typ. column; "15..18" is split into min and max (rule 21). Note (1): Recommended turn-on gate voltage is 15 V with ±5 % regulation tolerance. Not for use in linear region.'
+- quantity: vgs_off_recommended
+  symbol: VGS(op)
+  typ: -4
+  unit: V
+  element: transistor
+  basis: not_stated
+  conditions: {}
+  conditions_printed: 'Static; cell: -4/+15..18'
+  locator:
+    page: 1
+    table: Key Parameters
+  note: 'Row "Gate-Source Voltage, Recommended": the cell "-4/+15..18" stands in the Typ. column; "15..18" is split into min and max (rule 21). Note (1): Recommended turn-on gate voltage is 15 V with ±5 % regulation tolerance. Not for use in linear region.'
+- quantity: id_max
+  symbol: ID
+  typ: 645
+  unit: A
+  element: transistor
+  basis: not_stated
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 15 V, TC = 25 °C, TVJ ≤ 175 °C
+  locator:
+    page: 1
+    table: Key Parameters
+  note: 'Printed in the Typ. column (checked on the rendered page). Note (2): Current limit calculated by ID(max) = √(PD/RDS(typ)(TVJ(max),ID(max))); Note (3): Verified by design'
+- quantity: id_max
+  symbol: ID
+  typ: 486
+  unit: A
+  element: transistor
+  basis: not_stated
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    case_temperature:
+      value: 90
+      unit: °C
+  conditions_printed: VGS = 15 V, TC = 90 °C, TVJ ≤ 175 °C
+  locator:
+    page: 1
+    table: Key Parameters
+  note: 'Printed in the Typ. column (checked on the rendered page). Note (2): Current limit calculated by ID(max) = √(PD/RDS(typ)(TVJ(max),ID(max))); Note (3): Verified by design'
+- quantity: if_max
+  symbol: ISD(SD)
+  typ: 632
+  unit: A
+  element: diode
+  basis: not_stated
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = -4 V, TC = 25 °C, TVJ ≤ 175 °C
+  locator:
+    page: 1
+    table: Key Parameters
+  note: 'Co-packaged Schottky diode: row "DC Source-Drain Current (Schottky Diode)". Printed in the Typ. column (checked on the rendered page). Notes 2, 3 apply to the row group.'
+- quantity: id_pulse_max
+  symbol: IDM
+  typ: 1060
+  unit: A
+  element: transistor
+  basis: not_stated
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: tPmax limited by TVJmax; VGS = 15 V, TC = 25 °C
+  locator:
+    page: 1
+    table: Key Parameters
+  note: Row "Pulsed Drain-Source Current". Printed in the Typ. column (checked on the rendered page).
+- quantity: pd_max
+  symbol: PD
+  typ: 2000
+  unit: W
+  element: transistor
+  basis: not_stated
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TC = 25 °C, TVJ ≤ 175 °C
+  locator:
+    page: 1
+    table: Key Parameters
+  note: 'Printed in the Typ. column (checked on the rendered page). Note (4): PD = (TVJ - TC)/RTH(JC,typ)'
+- quantity: tj_min
+  symbol: TVJ(op)
+  min: -40
+  unit: °C
+  element: module
+  basis: not_stated
+  conditions: {}
+  locator:
+    page: 1
+    table: Key Parameters
+  note: Row "Virtual Junction Temperature"; one Min. cell spans the rows "Operation" and "Intermittent with Reduced Life"
+- quantity: tj_max
+  symbol: TVJ(op)
+  max: 150
+  unit: °C
+  element: module
+  basis: not_stated
+  conditions: {}
+  conditions_printed: Operation
+  locator:
+    page: 1
+    table: Key Parameters
+  note: Row "Virtual Junction Temperature"
+- quantity: tj_max
+  symbol: TVJ(op)
+  max: 175
+  unit: °C
+  element: module
+  basis: not_stated
+  conditions: {}
+  conditions_printed: Intermittent with Reduced Life
+  locator:
+    page: 1
+    table: Key Parameters
+  note: Row "Virtual Junction Temperature"
+- quantity: vbr_dss
+  symbol: V(BR)DSS
+  min: 1200
+  unit: V
+  element: transistor
+  basis: per_switch
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: -40
+      unit: °C
+  conditions_printed: 'VGS = 0 V, TVJ = -40 °C; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+- quantity: vgs_th
+  symbol: VGS(th)
+  min: 1.8
+  typ: 2.5
+  max: 3.6
+  unit: V
+  element: transistor
+  basis: per_switch
+  conditions:
+    drain_current:
+      value: 127
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = VGS, ID = 127 mA; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: vgs_th
+  symbol: VGS(th)
+  typ: 2.0
+  unit: V
+  element: transistor
+  basis: per_switch
+  conditions:
+    drain_current:
+      value: 127
+      unit: mA
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VDS = VGS, ID = 127 mA, TVJ = 175 °C; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+- quantity: idss
+  symbol: IDSS
+  typ: 12.8
+  max: 1692
+  unit: μA
+  element: transistor
+  basis: per_switch
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, VDS = 1200 V; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: igss
+  symbol: IGSS
+  typ: 60
+  max: 600
+  unit: nA
+  element: transistor
+  basis: per_switch
+  conditions:
+    gate_voltage:
+      value: 15
+      unit: V
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 15 V, VDS = 0 V; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 2.7
+  max: 3.5
+  unit: mΩ
+  element: transistor
+  basis: per_switch
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 15 V, ID = 530 A; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+  note: Row "Drain-Source On-State Resistance (Devices Only)"
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 4.3
+  unit: mΩ
+  element: transistor
+  basis: per_switch
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: 'VGS = 15 V, ID = 530 A, TVJ = 150 °C; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "Drain-Source On-State Resistance (Devices Only)"
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 4.8
+  unit: mΩ
+  element: transistor
+  basis: per_switch
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VGS = 15 V, ID = 530 A, TVJ = 175 °C; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "Drain-Source On-State Resistance (Devices Only)"
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 2.4
+  unit: mΩ
+  element: transistor
+  basis: per_switch
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 18 V, ID = 530 A; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+  note: Row "Drain-Source On-State Resistance (Devices Only)"
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 4.1
+  unit: mΩ
+  element: transistor
+  basis: per_switch
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: 'VGS = 18 V, ID = 530 A, TVJ = 150 °C; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "Drain-Source On-State Resistance (Devices Only)"
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 4.6
+  unit: mΩ
+  element: transistor
+  basis: per_switch
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'VGS = 18 V, ID = 530 A, TVJ = 175 °C; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "Drain-Source On-State Resistance (Devices Only)"
+- quantity: eon
+  symbol: EON
+  typ: 6.6
+  unit: mJ
+  element: transistor
+  basis: per_switch
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    gate_resistance_on:
+      value: 0.5
+      unit: Ω
+    gate_resistance_off:
+      value: 0.5
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'TVJ = 25 °C; VDD = 600 V, ID = 530 A, VGS = -4 V/15 V, RG(OFF) = 0.5 Ω, RG(ON) = 0.5 Ω, L = 15.6 nH; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "Turn-On Switching Energy"; the temperature is printed in the parameter column; the inductance is printed as "L" without a name and is kept in conditions_printed only
+- quantity: eon
+  symbol: EON
+  typ: 6.0
+  unit: mJ
+  element: transistor
+  basis: per_switch
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    gate_resistance_on:
+      value: 0.5
+      unit: Ω
+    gate_resistance_off:
+      value: 0.5
+      unit: Ω
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: 'TVJ = 125 °C; VDD = 600 V, ID = 530 A, VGS = -4 V/15 V, RG(OFF) = 0.5 Ω, RG(ON) = 0.5 Ω, L = 15.6 nH; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "Turn-On Switching Energy"; the temperature is printed in the parameter column; the inductance is printed as "L" without a name and is kept in conditions_printed only
+- quantity: eon
+  symbol: EON
+  typ: 6.0
+  unit: mJ
+  element: transistor
+  basis: per_switch
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    gate_resistance_on:
+      value: 0.5
+      unit: Ω
+    gate_resistance_off:
+      value: 0.5
+      unit: Ω
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: 'TVJ = 150 °C; VDD = 600 V, ID = 530 A, VGS = -4 V/15 V, RG(OFF) = 0.5 Ω, RG(ON) = 0.5 Ω, L = 15.6 nH; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "Turn-On Switching Energy"; the temperature is printed in the parameter column; the inductance is printed as "L" without a name and is kept in conditions_printed only
+- quantity: eoff
+  symbol: EOFF
+  typ: 8.9
+  unit: mJ
+  element: transistor
+  basis: per_switch
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    gate_resistance_on:
+      value: 0.5
+      unit: Ω
+    gate_resistance_off:
+      value: 0.5
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'TVJ = 25 °C; VDD = 600 V, ID = 530 A, VGS = -4 V/15 V, RG(OFF) = 0.5 Ω, RG(ON) = 0.5 Ω, L = 15.6 nH; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "Turn-Off Switching Energy"; the temperature is printed in the parameter column; the inductance is printed as "L" without a name and is kept in conditions_printed only
+- quantity: eoff
+  symbol: EOFF
+  typ: 9.0
+  unit: mJ
+  element: transistor
+  basis: per_switch
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    gate_resistance_on:
+      value: 0.5
+      unit: Ω
+    gate_resistance_off:
+      value: 0.5
+      unit: Ω
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: 'TVJ = 125 °C; VDD = 600 V, ID = 530 A, VGS = -4 V/15 V, RG(OFF) = 0.5 Ω, RG(ON) = 0.5 Ω, L = 15.6 nH; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "Turn-Off Switching Energy"; the temperature is printed in the parameter column; the inductance is printed as "L" without a name and is kept in conditions_printed only
+- quantity: eoff
+  symbol: EOFF
+  typ: 9.0
+  unit: mJ
+  element: transistor
+  basis: per_switch
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    gate_resistance_on:
+      value: 0.5
+      unit: Ω
+    gate_resistance_off:
+      value: 0.5
+      unit: Ω
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: 'TVJ = 150 °C; VDD = 600 V, ID = 530 A, VGS = -4 V/15 V, RG(OFF) = 0.5 Ω, RG(ON) = 0.5 Ω, L = 15.6 nH; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "Turn-Off Switching Energy"; the temperature is printed in the parameter column; the inductance is printed as "L" without a name and is kept in conditions_printed only
+- quantity: rg_internal
+  symbol: RG(int)
+  typ: 1.68
+  unit: Ω
+  element: transistor
+  basis: per_switch
+  conditions:
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'f = 100 kHz; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: ciss
+  symbol: Ciss
+  typ: 38.9
+  unit: nF
+  element: transistor
+  basis: per_switch
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 800
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, VDS = 800 V, VAC = 25 mV, f = 100 kHz; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: coss
+  symbol: Coss
+  typ: 2.6
+  unit: nF
+  element: transistor
+  basis: per_switch
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 800
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, VDS = 800 V, VAC = 25 mV, f = 100 kHz; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: crss
+  symbol: Crss
+  typ: 48.5
+  unit: pF
+  element: transistor
+  basis: per_switch
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 800
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, VDS = 800 V, VAC = 25 mV, f = 100 kHz; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgs
+  symbol: QGS
+  typ: 384
+  unit: nC
+  element: transistor
+  basis: per_switch
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 800 V, VGS = -4 V/15 V, ID = 530 A, Per IEC60747-8-4 pg 21; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgd
+  symbol: QGD
+  typ: 462
+  unit: nC
+  element: transistor
+  basis: per_switch
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 800 V, VGS = -4 V/15 V, ID = 530 A, Per IEC60747-8-4 pg 21; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qg_total
+  symbol: QG
+  typ: 1362
+  unit: nC
+  element: transistor
+  basis: per_switch
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 800 V, VGS = -4 V/15 V, ID = 530 A, Per IEC60747-8-4 pg 21; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  flags:
+  - conditions_inherited_from_header
+- quantity: rth_jc
+  symbol: Rth JC
+  typ: 0.075
+  unit: °C/W
+  element: transistor
+  basis: per_switch
+  conditions: {}
+  locator:
+    page: 2
+    table: MOSFET Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "FET Thermal Resistance, Junction to Case"; no conditions printed; table title "Per Position"
+- quantity: vsd
+  symbol: VF
+  typ: 2.0
+  unit: V
+  element: diode
+  basis: per_switch
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+    source_current:
+      value: 530
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = -4 V, IF = 530 A, TVJ = 25 °C; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 3
+    table: Diode Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "Diode Forward Voltage" (VF) of the Diode Characteristics table (co-packaged Schottky diode); the current is printed as IF
+- quantity: vsd
+  symbol: VF
+  typ: 2.6
+  unit: V
+  element: diode
+  basis: per_switch
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+    source_current:
+      value: 530
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: 'VGS = -4 V, IF = 530 A, TVJ = 150 °C; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 3
+    table: Diode Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "Diode Forward Voltage" (VF) of the Diode Characteristics table (co-packaged Schottky diode); the current is printed as IF
+- quantity: trr
+  symbol: tRR
+  typ: 25.5
+  unit: ns
+  element: diode
+  basis: per_switch
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+    source_current:
+      value: 530
+      unit: A
+    reverse_voltage:
+      value: 800
+      unit: V
+    di_dt:
+      value: 18.0
+      unit: A/ns
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: 'VGS = -4 V, ISD = 530 A, VR = 800 V, di/dt = 18.0 A/ns, TVJ = 150 °C; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 3
+    table: Diode Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+- quantity: qrr
+  symbol: QRR
+  typ: 4.8
+  unit: μC
+  element: diode
+  basis: per_switch
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+    source_current:
+      value: 530
+      unit: A
+    reverse_voltage:
+      value: 800
+      unit: V
+    di_dt:
+      value: 18.0
+      unit: A/ns
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: 'VGS = -4 V, ISD = 530 A, VR = 800 V, di/dt = 18.0 A/ns, TVJ = 150 °C; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 3
+    table: Diode Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+- quantity: irrm
+  symbol: IRRM
+  typ: 324
+  unit: A
+  element: diode
+  basis: per_switch
+  conditions:
+    gate_voltage:
+      value: -4
+      unit: V
+    source_current:
+      value: 530
+      unit: A
+    reverse_voltage:
+      value: 800
+      unit: V
+    di_dt:
+      value: 18.0
+      unit: A/ns
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: 'VGS = -4 V, ISD = 530 A, VR = 800 V, di/dt = 18.0 A/ns, TVJ = 150 °C; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 3
+    table: Diode Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+- quantity: err
+  symbol: ERR
+  typ: 1.9
+  unit: mJ
+  element: diode
+  basis: per_switch
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    gate_resistance:
+      value: 0.5
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'TVJ = 25 °C; VDS = 600 V, ID = 530 A, VGS = -4 V/15 V, RG(ext) = 0.5 Ω, L = 15.6 nH; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 3
+    table: Diode Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: 'Row "Reverse Recovery Energy"; the temperature is printed in the parameter column. Note (5): SiC Schottky diodes do not have reverse recovery energy but still contribute capacitive energy; the inductance is printed as "L" without a name and is kept in conditions_printed only'
+- quantity: err
+  symbol: ERR
+  typ: 2.2
+  unit: mJ
+  element: diode
+  basis: per_switch
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    gate_resistance:
+      value: 0.5
+      unit: Ω
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: 'TVJ = 125 °C; VDS = 600 V, ID = 530 A, VGS = -4 V/15 V, RG(ext) = 0.5 Ω, L = 15.6 nH; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 3
+    table: Diode Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: 'Row "Reverse Recovery Energy"; the temperature is printed in the parameter column. Note (5): SiC Schottky diodes do not have reverse recovery energy but still contribute capacitive energy; the inductance is printed as "L" without a name and is kept in conditions_printed only'
+- quantity: err
+  symbol: ERR
+  typ: 2.2
+  unit: mJ
+  element: diode
+  basis: per_switch
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 530
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -4
+      unit: V
+    gate_resistance:
+      value: 0.5
+      unit: Ω
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: 'TVJ = 150 °C; VDS = 600 V, ID = 530 A, VGS = -4 V/15 V, RG(ext) = 0.5 Ω, L = 15.6 nH; table header: TVJ = 25 °C unless otherwise specified'
+  locator:
+    page: 3
+    table: Diode Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: 'Row "Reverse Recovery Energy"; the temperature is printed in the parameter column. Note (5): SiC Schottky diodes do not have reverse recovery energy but still contribute capacitive energy; the inductance is printed as "L" without a name and is kept in conditions_printed only'
+- quantity: rth_jc_diode
+  symbol: Rth JC
+  typ: 0.078
+  unit: °C/W
+  element: diode
+  basis: per_switch
+  conditions: {}
+  locator:
+    page: 3
+    table: Diode Characteristics (Per Position) (TVJ = 25 °C Unless Otherwise Specified)
+  note: Row "Diode Thermal Resistance, JCT. to Case"; no conditions printed; table title "Per Position"
+- quantity: r_lead
+  symbol: R3-1
+  typ: 0.9
+  unit: mΩ
+  element: module
+  basis: per_switch
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+    source_current:
+      value: 530
+      unit: A
+  conditions_printed: TC = 25 °C, ISD = 530 A, Note 6
+  locator:
+    page: 3
+    table: Module Physical Characteristics
+  note: 'Row "Package Resistance, M1 (High-Side)". Note (6): Total Effective Resistance (Per Switch Position) = MOSFET RDS(on) + Switch Position Package Resistance'
+- quantity: r_lead
+  symbol: R3-1
+  typ: 1.26
+  unit: mΩ
+  element: module
+  basis: per_switch
+  conditions:
+    case_temperature:
+      value: 125
+      unit: °C
+    source_current:
+      value: 530
+      unit: A
+  conditions_printed: TC = 125 °C, ISD = 530 A, Note 6
+  locator:
+    page: 3
+    table: Module Physical Characteristics
+  note: 'Row "Package Resistance, M1 (High-Side)". Note (6): Total Effective Resistance (Per Switch Position) = MOSFET RDS(on) + Switch Position Package Resistance'
+- quantity: r_lead
+  symbol: R1-2
+  typ: 0.97
+  unit: mΩ
+  element: module
+  basis: per_switch
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+    source_current:
+      value: 530
+      unit: A
+  conditions_printed: TC = 25 °C, ISD = 530 A, Note 6
+  locator:
+    page: 3
+    table: Module Physical Characteristics
+  note: 'Row "Package Resistance, M2 (Low-Side)". Note (6): Total Effective Resistance (Per Switch Position) = MOSFET RDS(on) + Switch Position Package Resistance'
+- quantity: r_lead
+  symbol: R1-2
+  typ: 1.36
+  unit: mΩ
+  element: module
+  basis: per_switch
+  conditions:
+    case_temperature:
+      value: 125
+      unit: °C
+    source_current:
+      value: 530
+      unit: A
+  conditions_printed: TC = 125 °C, ISD = 530 A, Note 6
+  locator:
+    page: 3
+    table: Module Physical Characteristics
+  note: 'Row "Package Resistance, M2 (Low-Side)". Note (6): Total Effective Resistance (Per Switch Position) = MOSFET RDS(on) + Switch Position Package Resistance'
+- quantity: lstray
+  symbol: LStray
+  typ: 11.1
+  unit: nH
+  element: module
+  basis: per_module
+  conditions:
+    measurement_frequency:
+      value: 10
+      unit: MHz
+  conditions_printed: Between DC- and DC+, f = 10 MHz
+  locator:
+    page: 3
+    table: Module Physical Characteristics
+- quantity: v_isolation_rms
+  symbol: Visol
+  min: 5
+  unit: kV
+  element: module
+  basis: per_module
+  conditions:
+    measurement_frequency:
+      value: 50
+      unit: Hz
+    test_duration:
+      value: 1
+      unit: min
+  conditions_printed: AC, 50 Hz, 1 minute
+  locator:
+    page: 3
+    table: Module Physical Characteristics
+  note: Row "Case Isolation Voltage", printed in the Min. column; the datasheet says "AC" and does not print "RMS"
+absent:
+- quantity: eoss
+  reason: not_stated_in_source
+  note: No Eoss or stored-energy row or figure in the document
+- quantity: td_on
+  reason: stated_only_as_figure
+  note: Figures 24, 26 and 28 (Timing vs. Source Current, Junction Temperature, External Gate Resistance)
+- quantity: tr
+  reason: stated_only_as_figure
+  note: Figures 24, 26 and 28
+- quantity: td_off
+  reason: stated_only_as_figure
+  note: Figures 24, 26 and 28
+- quantity: tf
+  reason: stated_only_as_figure
+  note: Figures 24, 26 and 28
+- quantity: if_pulse_max
+  reason: not_stated_in_source
+  note: Only the DC source-drain current of the Schottky diode is printed
+- quantity: eas
+  reason: not_stated_in_source
+notes:
+- Half-bridge module with two switch positions (circuit diagram on page 1), each a SiC MOSFET with a co-packaged SiC Schottky diode; the MOSFET and diode tables are printed per position, the Key Parameters table does not state a basis.
+- The datasheet covers HAS530M12BM3 (without pre-applied phase change thermal interface material) and HAS530M12BM3T (with it), page 11 Product Ordering Code; no table value is printed separately for the two.
+- In the Key Parameters table the drain currents, the Schottky-diode current, the pulsed current and the power dissipation stand in the Typ. column; the columns are kept as printed.
+- 'Transconductance gfs (page 2: typ 449 S at VDS = 20 V, ID = 530 A; typ 418 S at TVJ = 150 °C) cannot be held by the record format; not entered.'
+- 'Page 3: case temperature TC -40 to 125 °C, weight, mounting torque, comparative tracking index, clearance and creepage distances have no quantity key. No NTC table is printed.'
+- The summary box on page 1 prints VDS 1200 V and IDS 530 A.
+- The diode values are those of the co-packaged Schottky diode; its forward voltage is entered under vsd and its thermal resistance under rth_jc_diode (rules 30, 34).
+- The switching-energy conditions print the inductance as "L = 15.6 nH" (not Lσ); it is not structured.

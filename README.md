@@ -18,10 +18,13 @@ Its `aipe.yaml` advertises the capabilities to AIPE-Registry. The domain schema 
   licence is named ([LICENSING.md](LICENSING.md)).
 - 19 unreviewed datasheet transcriptions (Infineon, onsemi, ROHM, STMicroelectronics, Microchip, Wolfspeed)
   under `data/candidates/`.
-- 501 datasheet records of 8 manufacturers in the [datasheet tier](docs/datasheet-tier.md)
-  (`data/datasheets/`), 484 of them discrete SiC MOSFETs of Infineon, Wolfspeed, onsemi, ROHM and Vishay: table
-  values transcribed by machine, with ratings, each record stating who checked it. 421 are
-  `machine_transcribed`, 80 `sample_checked` by a second machine reading; no person has reviewed any. Rights not
+- 998 datasheet records of 8 manufacturers in the [datasheet tier](docs/datasheet-tier.md)
+  (`data/datasheets/`): 483 discrete SiC MOSFETs, 186 SiC MOSFET modules, 198 discrete IGBTs, 121 IGBT modules
+  and 10 others, of Infineon, Wolfspeed, onsemi, ROHM, Mitsubishi Electric and Vishay. Table values
+  transcribed by machine, with ratings, each record stating who checked it. 859 are
+  `machine_transcribed`, 139 `sample_checked` by a second machine reading; no person has reviewed any. For a
+  module, each value says which element it belongs to and on what basis it is printed (per switch, per
+  module, not stated); nothing is converted. Rights not
   established; the makers' published terms restrict reuse. What the makers list, what is held and what is missing
   is counted in [docs/datasheet-coverage.md](docs/datasheet-coverage.md). The package carries the tier's index;
   the values are in the data asset of the release (see below).
@@ -42,13 +45,13 @@ layer. A release carries the device records (not the original manufacturer files
 without a clone:
 
 ```sh
-python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.1"
+python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.6.0"
 aipe-devices self-test
 aipe-devices devices --query C3M0040120K
 ```
 
 The datasheet tier's values are not in the package. To read them, download
-`aipe-semiconductor-data-3.5.1.zip` from the
+`aipe-semiconductor-data-3.6.0.zip` from the
 [release](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/releases), unpack it and set
 `AIPE_DEVICES_DATA` to its `data/` directory; in a checkout, run `python scripts/generate_datasheet_records.py`.
 
@@ -114,7 +117,7 @@ validated, reviewed). See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 
 ## Project Information
 
-- Version: 3.5.1 (`pyproject.toml`, package `aipe-devices`; domain schema 3.0.0)
+- Version: 3.6.0 (`pyproject.toml`, package `aipe-devices`; domain schema 3.0.0)
 - Status: Alpha (`aipe.yaml`: status `active`, maturity `usable`; no measured evidence backs any loss
   result)
 - Developer: Fulong Li

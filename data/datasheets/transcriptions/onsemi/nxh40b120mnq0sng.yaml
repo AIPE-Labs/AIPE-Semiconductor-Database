@@ -1,0 +1,1330 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: onsemi
+part_number: NXH40B120MNQ0SNG
+technology: SiC_MOSFET
+integration: module
+package: Q0BOOST, CASE 180AJ, SOLDER PINS
+topology: Two Channel Full SiC Boost
+switch_count: 2
+datasheet:
+  url: https://www.onsemi.com/download/data-sheet/pdf/nxh40b120mnq0-d.pdf
+  document_id: NXH40B120MNQ0/D
+  revision: Rev. 2
+  date: February, 2023
+  pages: 13
+  sha256: de53ceb2f6c0d17c6bfb7f7ab8bb70ed9bd6b1157ba55f3acd976996bf8a81d4
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vds_max
+  symbol: VDS
+  max: 1200
+  unit: V
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET"
+- quantity: vgs_max
+  symbol: VGS
+  max: 25
+  unit: V
+  conditions_printed: −15/+25
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET"; printed as "−15/+25" in one Value cell
+- quantity: vgs_min
+  symbol: VGS
+  min: -15
+  unit: V
+  conditions_printed: −15/+25
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET"; printed as "−15/+25" in one Value cell
+- quantity: id_max
+  symbol: ID
+  max: 38
+  unit: A
+  conditions:
+    gate_voltage_on:
+      value: 20
+      unit: V
+    case_temperature:
+      value: 80
+      unit: °C
+  conditions_printed: (@ VGS = 20 V, TC = 80°C)
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET"
+- quantity: id_pulse_max
+  symbol: ID(Pulse)
+  max: 114
+  unit: A
+  conditions:
+    case_temperature:
+      value: 80
+      unit: °C
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: '@ TC = 80°C (TJ = 175°C)'
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET"
+- quantity: pd_max
+  symbol: Ptot
+  max: 118
+  unit: W
+  conditions:
+    case_temperature:
+      value: 80
+      unit: °C
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: '@ TC = 80°C (TJ = 175°C)'
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET"
+- quantity: tj_min
+  symbol: TJMIN
+  min: -40
+  unit: °C
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET"; row "Minimum Operating Junction Temperature"
+- quantity: tj_max
+  symbol: TJMAX
+  max: 175
+  unit: °C
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET"; row "Maximum Operating Junction Temperature"
+- quantity: vrrm
+  symbol: VRRM
+  max: 1200
+  unit: V
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE"
+- quantity: if_max
+  symbol: IF
+  max: 45
+  unit: A
+  conditions:
+    case_temperature:
+      value: 80
+      unit: °C
+  conditions_printed: '@ TC = 80°C'
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE"; row "Continuous Forward Current" (boost diode)
+- quantity: if_pulse_max
+  symbol: IFRM
+  max: 135
+  unit: A
+  conditions:
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: (TJ = 175°C, tp limited by TJmax)
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE"; row "Repetitive Peak Forward Current" (boost diode)
+- quantity: pd_max_diode
+  symbol: Ptot
+  max: 118
+  unit: W
+  conditions:
+    case_temperature:
+      value: 80
+      unit: °C
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: '@ TC = 80°C (TJ = 175°C)'
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE"
+- quantity: tj_min
+  symbol: TJMIN
+  min: -40
+  unit: °C
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE"; row "Minimum Operating Junction Temperature"
+- quantity: tj_max
+  symbol: TJMAX
+  max: 175
+  unit: °C
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE"; row "Maximum Operating Junction Temperature"
+- quantity: vrrm
+  symbol: VRRM
+  max: 1200
+  unit: V
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: rectifier_diode
+  basis: not_stated
+  note: Section "BYPASS DIODE"
+- quantity: if_max
+  symbol: IF
+  max: 50
+  unit: A
+  conditions:
+    case_temperature:
+      value: 80
+      unit: °C
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: '@ TC = 80°C (TJ = 150°C)'
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: rectifier_diode
+  basis: not_stated
+  note: Section "BYPASS DIODE"; row "Continuous Forward Current" (bypass diode)
+- quantity: if_pulse_max
+  symbol: IFRM
+  max: 150
+  unit: A
+  conditions:
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: (TJ = 150°C, tp limited by TJmax)
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: rectifier_diode
+  basis: not_stated
+  note: Section "BYPASS DIODE"; row "Repetitive Peak Forward Current" (bypass diode)
+- quantity: pd_max_diode
+  symbol: Ptot
+  max: 61
+  unit: W
+  conditions:
+    case_temperature:
+      value: 80
+      unit: °C
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: Per Diode @ TC = 80°C (TJ = 175 °C)
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: rectifier_diode
+  basis: per_switch
+  note: Section "BYPASS DIODE"; row "Power Dissipation Per Diode"; the row prints TJ = 175 °C although TJMAX of this section is 150 °C
+- quantity: tj_min
+  symbol: TJMIN
+  min: -40
+  unit: °C
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: rectifier_diode
+  basis: not_stated
+  note: Section "BYPASS DIODE"; row "Minimum Operating Junction Temperature"
+- quantity: tj_max
+  symbol: TJMAX
+  max: 150
+  unit: °C
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: rectifier_diode
+  basis: not_stated
+  note: Section "BYPASS DIODE"; row "Maximum Operating Junction Temperature"
+- quantity: v_isolation_rms
+  symbol: Vis
+  value: 3000
+  unit: Vrms
+  conditions:
+    test_duration:
+      value: 1
+      unit: s
+  conditions_printed: t = 1 sec, 60 Hz
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  element: module
+  basis: per_module
+  flags:
+  - single_value_column
+  note: Section "INSULATION PROPERTIES"; unit printed as VRMS; single "Value" column, entered as a bare value (rule 32); the test frequency 60 Hz is in conditions_printed only
+- quantity: idss
+  symbol: IDSS
+  max: 200
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 0 V, VDS = 1200 V, TJ = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 40
+  max: 55
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 20
+      unit: V
+    drain_current:
+      value: 40
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 20 V, ID = 40 A, TJ = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 60
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 20
+      unit: V
+    drain_current:
+      value: 40
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGS = 20 V, ID = 40 A, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"
+- quantity: igss
+  symbol: IGSS
+  max: 1
+  unit: µA
+  conditions:
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = −15 V / +25 V, VDS = 0 V; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "BOOST MOSFET CHARACTERISTICS"; the two gate voltages of the row are in conditions_printed only
+- quantity: td_on
+  symbol: td(on)
+  typ: 17
+  unit: ns
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    drain_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 25°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows
+- quantity: tr
+  symbol: tr
+  typ: 7.5
+  unit: ns
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    drain_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 25°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows
+- quantity: td_off
+  symbol: td(off)
+  typ: 43.8
+  unit: ns
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    drain_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 25°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows
+- quantity: tf
+  symbol: tf
+  typ: 17
+  unit: ns
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    drain_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 25°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows
+- quantity: eon
+  symbol: Eon
+  typ: 255
+  unit: µJ
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    drain_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 25°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows
+- quantity: eoff
+  symbol: Eoff
+  typ: 125.5
+  unit: µJ
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    drain_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 25°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows
+- quantity: td_on
+  symbol: td(on)
+  typ: 15.8
+  unit: ns
+  conditions:
+    junction_temperature:
+      value: 125
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    drain_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 125°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows
+- quantity: tr
+  symbol: tr
+  typ: 7
+  unit: ns
+  conditions:
+    junction_temperature:
+      value: 125
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    drain_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 125°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows
+- quantity: td_off
+  symbol: td(off)
+  typ: 46.5
+  unit: ns
+  conditions:
+    junction_temperature:
+      value: 125
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    drain_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 125°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows
+- quantity: tf
+  symbol: tf
+  typ: 13.5
+  unit: ns
+  conditions:
+    junction_temperature:
+      value: 125
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    drain_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 125°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows
+- quantity: eon
+  symbol: Eon
+  typ: 383
+  unit: µJ
+  conditions:
+    junction_temperature:
+      value: 125
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    drain_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 125°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows
+- quantity: eoff
+  symbol: Eoff
+  typ: 108.5
+  unit: µJ
+  conditions:
+    junction_temperature:
+      value: 125
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    drain_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 125°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the six switching rows
+- quantity: ciss
+  symbol: Cies
+  typ: 3227
+  unit: pF
+  conditions:
+    drain_source_voltage: &id001
+      value: 20
+      unit: V
+    gate_voltage: &id002
+      value: 0
+      unit: V
+    measurement_frequency: &id003
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 20 V, VGS = 0 V, f = 1 MHz; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the three capacitance rows; the symbols are printed as Cies, Coes, Cres
+- quantity: coss
+  symbol: Coes
+  typ: 829
+  unit: pF
+  conditions:
+    drain_source_voltage: *id001
+    gate_voltage: *id002
+    measurement_frequency: *id003
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 20 V, VGS = 0 V, f = 1 MHz; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the three capacitance rows; the symbols are printed as Cies, Coes, Cres
+- quantity: crss
+  symbol: Cres
+  typ: 19
+  unit: pF
+  conditions:
+    drain_source_voltage: *id001
+    gate_voltage: *id002
+    measurement_frequency: *id003
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 20 V, VGS = 0 V, f = 1 MHz; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "BOOST MOSFET CHARACTERISTICS"; one condition cell spans the three capacitance rows; the symbols are printed as Cies, Coes, Cres
+- quantity: qg_total
+  symbol: Qg
+  typ: 146.72
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    drain_current:
+      value: 20
+      unit: A
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VDS = 600 V, ID = 20 A, VGS = 20 V, −15 V; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "BOOST MOSFET CHARACTERISTICS"
+- quantity: rth_jc
+  symbol: RthJC
+  typ: 0.81
+  unit: K/W
+  conditions_printed: Thermal grease, Thickness = 2.1 Mil ±2%, λ = 2.9 W/mK
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; row "Thermal Resistance − Chip−to−Case"; one condition cell spans the chip-to-case and the chip-to-heatsink row
+- quantity: rth_jhs
+  symbol: RthJH
+  typ: 1.26
+  unit: K/W
+  conditions_printed: Thermal grease, Thickness = 2.1 Mil ±2%, λ = 2.9 W/mK
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: not_stated
+  note: Section "BOOST MOSFET CHARACTERISTICS"; row "Thermal Resistance − Chip−to−Heatsink"; one condition cell spans the chip-to-case and the chip-to-heatsink row
+- quantity: ir
+  symbol: IR
+  max: 400
+  unit: µA
+  conditions:
+    reverse_voltage:
+      value: 1200
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VR = 1200 V; table header: TJ = 25°C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+  note: Section "BOOST DIODE CHARACTERISTICS"
+- quantity: vsd
+  symbol: VF
+  typ: 1.5
+  max: 1.75
+  unit: V
+  conditions:
+    forward_current:
+      value: 40
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IF = 40 A, TJ = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE CHARACTERISTICS"; forward voltage of the co-packaged boost diode, printed as VF, entered under vsd (rule 34)
+- quantity: vsd
+  symbol: VF
+  typ: 2.17
+  unit: V
+  conditions:
+    forward_current:
+      value: 40
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IF = 40 A, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE CHARACTERISTICS"; forward voltage of the co-packaged boost diode, printed as VF, entered under vsd (rule 34)
+- quantity: trr
+  symbol: trr
+  typ: 16.7
+  unit: ns
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    forward_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 25°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE CHARACTERISTICS"; boost diode; the test current is printed as ID and entered as forward_current; the block also prints "Peak Rate of Fall of Recovery Current" di/dt 6684 A/µs typ.
+- quantity: qrr
+  symbol: Qrr
+  typ: 329.6
+  unit: nC
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    forward_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 25°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE CHARACTERISTICS"; boost diode; the test current is printed as ID and entered as forward_current; the block also prints "Peak Rate of Fall of Recovery Current" di/dt 6684 A/µs typ.
+- quantity: irrm
+  symbol: IRRM
+  typ: 34.3
+  unit: A
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    forward_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 25°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE CHARACTERISTICS"; boost diode; the test current is printed as ID and entered as forward_current; the block also prints "Peak Rate of Fall of Recovery Current" di/dt 6684 A/µs typ.
+- quantity: err
+  symbol: Err
+  typ: 176.6
+  unit: µJ
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    forward_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 25°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE CHARACTERISTICS"; boost diode; the test current is printed as ID and entered as forward_current; the block also prints "Peak Rate of Fall of Recovery Current" di/dt 6684 A/µs typ.
+- quantity: trr
+  symbol: trr
+  typ: 16.9
+  unit: ns
+  conditions:
+    junction_temperature:
+      value: 125
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    forward_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 125°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE CHARACTERISTICS"; boost diode; the test current is printed as ID and entered as forward_current; the block also prints "Peak Rate of Fall of Recovery Current" di/dt 8067 A/µs typ.
+- quantity: qrr
+  symbol: Qrr
+  typ: 361
+  unit: nC
+  conditions:
+    junction_temperature:
+      value: 125
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    forward_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 125°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE CHARACTERISTICS"; boost diode; the test current is printed as ID and entered as forward_current; the block also prints "Peak Rate of Fall of Recovery Current" di/dt 8067 A/µs typ.
+- quantity: irrm
+  symbol: IRRM
+  typ: 37
+  unit: A
+  conditions:
+    junction_temperature:
+      value: 125
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    forward_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 125°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE CHARACTERISTICS"; boost diode; the test current is printed as ID and entered as forward_current; the block also prints "Peak Rate of Fall of Recovery Current" di/dt 8067 A/µs typ.
+- quantity: err
+  symbol: Err
+  typ: 209.1
+  unit: µJ
+  conditions:
+    junction_temperature:
+      value: 125
+      unit: °C
+    dc_bus_voltage:
+      value: 700
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    forward_current:
+      value: 40
+      unit: A
+  conditions_printed: TJ = 125°C, VDS = 700 V, ID = 40 A, VGS = −5 V / 20 V, RG = 4.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE CHARACTERISTICS"; boost diode; the test current is printed as ID and entered as forward_current; the block also prints "Peak Rate of Fall of Recovery Current" di/dt 8067 A/µs typ.
+- quantity: rth_jc_diode
+  symbol: RthJC
+  typ: 0.7
+  unit: K/W
+  conditions_printed: Thermal grease, Thickness = 2.1 Mil ±2%, λ = 2.9 W/mK
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE CHARACTERISTICS"; row "Thermal Resistance − Chip−to−Case"; one condition cell spans the chip-to-case and the chip-to-heatsink row
+- quantity: rth_jhs_diode
+  symbol: RthJH
+  typ: 1.14
+  unit: K/W
+  conditions_printed: Thermal grease, Thickness = 2.1 Mil ±2%, λ = 2.9 W/mK
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: diode
+  basis: not_stated
+  note: Section "BOOST DIODE CHARACTERISTICS"; row "Thermal Resistance − Chip−to−Heatsink"; one condition cell spans the chip-to-case and the chip-to-heatsink row
+- quantity: ir
+  symbol: IR
+  max: 250
+  unit: µA
+  conditions:
+    reverse_voltage:
+      value: 1200
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VR = 1200 V, TJ = 25°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: rectifier_diode
+  basis: not_stated
+  note: Section "BYPASS DIODE CHARACTERISTICS"
+- quantity: vsd
+  symbol: VF
+  typ: 1.11
+  max: 1.3
+  unit: V
+  conditions:
+    forward_current:
+      value: 50
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IF = 50 A, TJ = 25°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: rectifier_diode
+  basis: not_stated
+  note: Section "BYPASS DIODE CHARACTERISTICS"; forward voltage of the co-packaged bypass diode, printed as VF, entered under vsd (rule 34)
+- quantity: vsd
+  symbol: VF
+  typ: 1.0
+  unit: V
+  conditions:
+    forward_current:
+      value: 50
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: IF = 50 A, TJ = 150°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: rectifier_diode
+  basis: not_stated
+  note: Section "BYPASS DIODE CHARACTERISTICS"; forward voltage of the co-packaged bypass diode, printed as VF, entered under vsd (rule 34)
+- quantity: rth_jc_diode
+  symbol: RthJC
+  typ: 1.15
+  unit: K/W
+  conditions_printed: Thermal grease, Thickness = 2.1 Mil ±2%, λ = 2.9 W/mK
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: rectifier_diode
+  basis: not_stated
+  note: Section "BYPASS DIODE CHARACTERISTICS"; row "Thermal Resistance − Chip−to−Case"; one condition cell spans the chip-to-case and the chip-to-heatsink row
+- quantity: rth_jhs_diode
+  symbol: RthJC
+  typ: 1.75
+  unit: K/W
+  conditions_printed: Thermal grease, Thickness = 2.1 Mil ±2%, λ = 2.9 W/mK
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: rectifier_diode
+  basis: not_stated
+  note: Section "BYPASS DIODE CHARACTERISTICS"; row "Thermal Resistance − Chip−to−Heatsink"; one condition cell spans the chip-to-case and the chip-to-heatsink row; the symbol cell of this row prints RthJC; the row label decides
+- quantity: ntc_r25
+  symbol: R25
+  typ: 22
+  unit: kΩ
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: ntc
+  basis: per_module
+  note: Section "THERMISTOR CHARACTERISTICS"; row "Nominal Resistance", no test condition printed
+- quantity: ntc_b
+  symbol: B
+  typ: 3950
+  unit: K
+  conditions_printed: B (25/50), tolerance ±3%
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: ntc
+  basis: per_module
+  note: Section "THERMISTOR CHARACTERISTICS"; no symbol printed
+- quantity: ntc_b
+  symbol: B
+  typ: 3998
+  unit: K
+  conditions_printed: B (25/100), tolerance ±3%
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued)
+  element: ntc
+  basis: per_module
+  note: Section "THERMISTOR CHARACTERISTICS"; no symbol printed
+absent:
+- quantity: vgs_th
+  reason: not_stated_in_source
+  note: No threshold-voltage row and no threshold figure in this datasheet.
+- quantity: vbr_dss
+  reason: not_stated_in_source
+  note: No breakdown-voltage row; only the rating VDS is printed.
+- quantity: eoss
+  reason: not_stated_in_source
+  note: No Eoss row and no stored-energy figure.
+- quantity: qgs
+  reason: not_stated_in_source
+  note: Only the total gate charge Qg is printed in a table.
+- quantity: qgd
+  reason: not_stated_in_source
+  note: Only the total gate charge Qg is printed in a table.
+- quantity: rg_internal
+  reason: not_stated_in_source
+  note: No internal gate resistance row; RG appears only as the external resistor of the switching tests.
+- quantity: eas
+  reason: not_stated_in_source
+  note: No avalanche rating.
+- quantity: lstray
+  reason: not_stated_in_source
+  note: No stray inductance is printed (the feature list says "Low Inductive Layout" without a value).
+notes:
+- 'Title: "Silicon Carbide (SiC) Module – EliteSiC, 40 mohm SiC M1 MOSFET, 1200 V + 40 A, 1200 V SiC Diode, Two Channel Full SiC Boost, Q0 Package"; topology is copied from it. switch_count 2 counts the separately gated MOSFETs of Figure 1 (M1 with G1/S1, M2 with G2/S2).'
+- 'Every printed section is transcribed and told apart by element and note: "BOOST MOSFET" (transistor), "BOOST DIODE" (diode), "BYPASS DIODE" (rectifier_diode, because the closed element list has no closer name), "THERMISTOR" (ntc), "INSULATION PROPERTIES" (module). The section title is repeated in each note.'
+- The forward voltages of the boost diode and of the bypass diode are printed as VF and entered under vsd (rule 34, co-packaged diode). No value of the body diode of the MOSFET is printed in a table; if_max and if_pulse_max are those of the boost and bypass diodes.
+- basis is not_stated wherever the datasheet does not print what a value refers to; per_switch where it prints "Per Diode"; the isolation voltage and the thermistor values are per_module.
+- 'The text layer prints µ as "m" and Ω as "W" (symbol font) or drops them: "mA" for µA, "mW" for mΩ, "mJ"/"J" for µJ, "A/ms" for A/µs, "kW" for kΩ. The unit of every entered row was read from the rendered pages 2 to 4.'
+- The header of the rating table prints "TJ = 25°C unless otherwise noted"; it is not structured on rating rows (rule 20).
+- 'RECOMMENDED OPERATING RANGES (page 2): Module Operating Junction Temperature TJ min −40 °C, max "(TJmax −25)" °C; not entered.'
+- The peak rate of fall of recovery current di/dt of the boost diode has no quantity key and is named in the notes of the recovery rows.
+- 'Other table values without a quantity key, not entered: storage temperature Tstg −40 to 125 °C, creepage distance 12.7 mm, thermistor R100 1486 Ω typ. (T = 100°C), deviation of R25 −5 / 5 %, power dissipation 200 mW typ., power dissipation constant 2 mW/K typ.'
+- The capacitances of the MOSFET are printed with the symbols Cies, Coes, Cres at VDS = 20 V; entered under ciss, coss, crss as printed.
+- In the bypass-diode section the chip-to-heatsink row prints the symbol RthJC a second time (1.75 K/W); it is entered as rth_jhs_diode after its row label.
+- The feature list prints "1200 V Bypass and Anti−parallel Diodes".

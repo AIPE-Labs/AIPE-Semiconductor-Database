@@ -28,9 +28,9 @@ jobs:
       - run: python scripts/generate_manufacturers.py --check
       - run: python -m build
       - run: aipe-devices self-test
-      - name: Manifest validates with AIPE-Registry v0.3.1 (together with Core's manifest)
+      - name: Manifest validates with AIPE-Registry v0.4.0 (together with Core's manifest)
         run: |
-          git clone --depth 1 --branch v0.3.1 https://github.com/AIPE-Labs/AIPE-Registry.git ../AIPE-Registry
+          git clone --depth 1 --branch v0.4.0 https://github.com/AIPE-Labs/AIPE-Registry.git ../AIPE-Registry
           git clone --depth 1 --branch v0.2.2 https://github.com/AIPE-Labs/AIPE-Core.git ../AIPE-Core-manifest
           python -m pip install pyyaml jsonschema
           python ../AIPE-Registry/scripts/validate.py ../AIPE-Core-manifest/aipe.yaml aipe.yaml

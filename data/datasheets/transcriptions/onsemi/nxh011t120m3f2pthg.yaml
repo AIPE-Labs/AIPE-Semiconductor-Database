@@ -1,0 +1,876 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: onsemi
+part_number: NXH011T120M3F2PTHG
+also_covers:
+- NXH011T120M3F2P1THG
+technology: SiC_MOSFET
+integration: module
+package: PIM29 56.7x42.5 (PRESS FIT), CASE 180HR; F2 package
+topology: TNPC
+switch_count: 4
+datasheet:
+  url: https://www.onsemi.com/download/data-sheet/pdf/nxh011t120m3f2-d.pdf
+  document_id: NXH011T120M3F2/D
+  revision: Rev. 0
+  date: October, 2026
+  pages: 18
+  sha256: 783fddbc41f78431cff0661819c537dc3280ef8af0e365b8111647dcc0bf6685
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vds_max
+  symbol: VDSS
+  max: 1200
+  unit: V
+  conditions_printed: Drain-Source Voltage
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+  note: section SiC MOSFET
+- quantity: vgs_max
+  symbol: VGS
+  max: 22
+  unit: V
+  conditions_printed: Gate-Source Voltage; printed +22/−10
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+- quantity: vgs_min
+  symbol: VGS
+  min: -10
+  unit: V
+  conditions_printed: Gate-Source Voltage; printed +22/−10
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+- quantity: id_max
+  symbol: ID
+  max: 91
+  unit: A
+  conditions:
+    case_temperature:
+      value: 80
+      unit: °C
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: Continuous Drain Current @ Tc = 80 °C (TJ = 175 °C)
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+- quantity: id_pulse_max
+  symbol: IDpulse
+  max: 273
+  unit: A
+  conditions:
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: Pulsed Drain Current (TJ = 175 °C) (Note 2)
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+- quantity: pd_max
+  symbol: Ptot
+  max: 272
+  unit: W
+  conditions:
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: Maximum Power Dissipation (TJ = 175 °C)
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+- quantity: tj_min
+  symbol: TJMIN
+  min: -40
+  unit: °C
+  conditions_printed: Minimum Operating Junction Temperature
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+- quantity: tj_max
+  symbol: TJMAX
+  max: 175
+  unit: °C
+  conditions_printed: Maximum Operating Junction Temperature
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: transistor
+  basis: not_stated
+- quantity: v_isolation_rms
+  symbol: Vis
+  value: 4800
+  unit: V
+  conditions:
+    test_duration:
+      value: 1
+      unit: s
+  conditions_printed: Isolation test voltage, t = 1 sec, 60 Hz; unit printed VRMS
+  locator:
+    page: 3
+    table: MAXIMUM RATINGS
+  element: module
+  basis: per_module
+  note: section INSULATION PROPERTIES
+  flags:
+  - single_value_column
+- quantity: idss
+  symbol: IDSS
+  max: 300
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    junction_temperature: &id001
+      value: 25
+      unit: °C
+  conditions_printed: 'VGS = 0 V, VDS = 1200 V; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS, TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  flags: &id002
+  - conditions_inherited_from_header
+- quantity: rds_on
+  symbol: RDS(ON)
+  typ: 11.9
+  max: 16
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 70
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = 18 V, ID = 70 A, TJ = 25 °C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS, TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+- quantity: rds_on
+  symbol: RDS(ON)
+  typ: 21.5
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 70
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: VGS = 18 V, ID = 70 A, TJ = 125 °C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS, TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+- quantity: rds_on
+  symbol: RDS(ON)
+  typ: 24.1
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 70
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: VGS = 18 V, ID = 70 A, TJ = 150 °C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS, TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+- quantity: rds_on
+  symbol: RDS(ON)
+  typ: 28.1
+  unit: mΩ
+  conditions:
+    gate_voltage_on:
+      value: 18
+      unit: V
+    drain_current:
+      value: 70
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGS = 18 V, ID = 70 A, TJ = 175 °C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS, TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+- quantity: vgs_th
+  symbol: VGS(TH)
+  min: 1.8
+  typ: 2.8
+  max: 4.4
+  unit: V
+  conditions:
+    drain_current:
+      value: 40
+      unit: mA
+    junction_temperature: *id001
+  conditions_printed: 'VGS = VDS, ID = 40 mA; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS, TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  flags: *id002
+- quantity: igss
+  symbol: IGSS
+  min: -600
+  max: 600
+  unit: nA
+  conditions:
+    drain_source_voltage:
+      value: 0
+      unit: V
+    junction_temperature: *id001
+  conditions_printed: 'VGS = −10 V / 20 V, VDS = 0 V; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS, TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  flags: *id002
+- quantity: ciss
+  symbol: CISS
+  typ: 6331
+  unit: pF
+  conditions: &id003
+    drain_source_voltage:
+      value: 800
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature: *id001
+  conditions_printed: 'VDS = 800 V, VGS = 0 V, f = 100 kHz; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS, TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  flags: *id002
+- quantity: crss
+  symbol: CRSS
+  typ: 29
+  unit: pF
+  conditions: *id003
+  conditions_printed: 'VDS = 800 V, VGS = 0 V, f = 100 kHz; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS, TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  flags: *id002
+- quantity: coss
+  symbol: COSS
+  typ: 354
+  unit: pF
+  conditions: *id003
+  conditions_printed: 'VDS = 800 V, VGS = 0 V, f = 100 kHz; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS, TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  flags: *id002
+- quantity: qg_total
+  symbol: QG(TOTAL)
+  typ: 306
+  unit: nC
+  conditions: &id004
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    gate_voltage_on:
+      value: 20
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    drain_current:
+      value: 200
+      unit: A
+    junction_temperature: *id001
+  conditions_printed: 'VDS = 800 V, VGS = −5/20 V, ID = 200 A; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  flags: *id002
+- quantity: qgs
+  symbol: QGS
+  typ: 31
+  unit: nC
+  conditions: *id004
+  conditions_printed: 'VDS = 800 V, VGS = −5/20 V, ID = 200 A; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  flags: *id002
+- quantity: qgd
+  symbol: QGD
+  typ: 78
+  unit: nC
+  conditions: *id004
+  conditions_printed: 'VDS = 800 V, VGS = −5/20 V, ID = 200 A; header: TJ = 25 °C unless otherwise noted'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  flags: *id002
+- quantity: td_on
+  symbol: td(on)
+  typ: 40.1
+  unit: ns
+  conditions: &id005
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    drain_current:
+      value: 70
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance:
+      value: 2.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25 °C, VDS= 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"
+- quantity: tr
+  symbol: tr
+  typ: 14.5
+  unit: ns
+  conditions: *id005
+  conditions_printed: TJ = 25 °C, VDS= 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"
+- quantity: td_off
+  symbol: td(off)
+  typ: 111.3
+  unit: ns
+  conditions: *id005
+  conditions_printed: TJ = 25 °C, VDS= 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"
+- quantity: tf
+  symbol: tf
+  typ: 10.4
+  unit: ns
+  conditions: *id005
+  conditions_printed: TJ = 25 °C, VDS= 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"
+- quantity: eon
+  symbol: EON
+  typ: 0.33
+  unit: mJ
+  conditions: *id005
+  conditions_printed: TJ = 25 °C, VDS= 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"; switching loss per pulse
+- quantity: eoff
+  symbol: EOFF
+  typ: 0.13
+  unit: mJ
+  conditions: *id005
+  conditions_printed: TJ = 25 °C, VDS= 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"; switching loss per pulse
+- quantity: td_on
+  symbol: td(on)
+  typ: 38
+  unit: ns
+  conditions: &id006
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    drain_current:
+      value: 70
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance:
+      value: 2.7
+      unit: Ω
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: TJ = 150 °C, VDS = 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"
+- quantity: tr
+  symbol: tr
+  typ: 12.81
+  unit: ns
+  conditions: *id006
+  conditions_printed: TJ = 150 °C, VDS = 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"
+- quantity: td_off
+  symbol: td(off)
+  typ: 124
+  unit: ns
+  conditions: *id006
+  conditions_printed: TJ = 150 °C, VDS = 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"
+- quantity: tf
+  symbol: tf
+  typ: 12.2
+  unit: ns
+  conditions: *id006
+  conditions_printed: TJ = 150 °C, VDS = 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"
+- quantity: eon
+  symbol: EON
+  typ: 0.38
+  unit: mJ
+  conditions: *id006
+  conditions_printed: TJ = 150 °C, VDS = 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"; switching loss per pulse
+- quantity: eoff
+  symbol: EOFF
+  typ: 0.17
+  unit: mJ
+  conditions: *id006
+  conditions_printed: TJ = 150 °C, VDS = 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"; switching loss per pulse
+- quantity: td_on
+  symbol: td(on)
+  typ: 40.8
+  unit: ns
+  conditions: &id007
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    drain_current:
+      value: 70
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_resistance:
+      value: 2.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25 °C, VDS= 400 V, ID = 70 A, VGS = −5 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Neutral Point Commutation Path"
+- quantity: tr
+  symbol: tr
+  typ: 13.8
+  unit: ns
+  conditions: *id007
+  conditions_printed: TJ = 25 °C, VDS= 400 V, ID = 70 A, VGS = −5 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Neutral Point Commutation Path"
+- quantity: td_off
+  symbol: td(off)
+  typ: 112.6
+  unit: ns
+  conditions: *id007
+  conditions_printed: TJ = 25 °C, VDS= 400 V, ID = 70 A, VGS = −5 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Neutral Point Commutation Path"
+- quantity: tf
+  symbol: tf
+  typ: 8.7
+  unit: ns
+  conditions: *id007
+  conditions_printed: TJ = 25 °C, VDS= 400 V, ID = 70 A, VGS = −5 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Neutral Point Commutation Path"
+- quantity: eon
+  symbol: EON
+  typ: 0.34
+  unit: mJ
+  conditions: *id007
+  conditions_printed: TJ = 25 °C, VDS= 400 V, ID = 70 A, VGS = −5 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Neutral Point Commutation Path"; switching loss per pulse
+- quantity: eoff
+  symbol: EOFF
+  typ: 0.18
+  unit: mJ
+  conditions: *id007
+  conditions_printed: TJ = 25 °C, VDS= 400 V, ID = 70 A, VGS = −5 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Neutral Point Commutation Path"; switching loss per pulse
+- quantity: td_on
+  symbol: td(on)
+  typ: 38.4
+  unit: ns
+  conditions: &id008
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    drain_current:
+      value: 70
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_resistance:
+      value: 2.7
+      unit: Ω
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: TJ = 150 °C, VDS = 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Neutral Point Commutation Path"
+- quantity: tr
+  symbol: tr
+  typ: 12.0
+  unit: ns
+  conditions: *id008
+  conditions_printed: TJ = 150 °C, VDS = 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Neutral Point Commutation Path"
+- quantity: td_off
+  symbol: td(off)
+  typ: 137
+  unit: ns
+  conditions: *id008
+  conditions_printed: TJ = 150 °C, VDS = 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Neutral Point Commutation Path"
+- quantity: tf
+  symbol: tf
+  typ: 8.9
+  unit: ns
+  conditions: *id008
+  conditions_printed: TJ = 150 °C, VDS = 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Neutral Point Commutation Path"
+- quantity: eon
+  symbol: EON
+  typ: 0.38
+  unit: mJ
+  conditions: *id008
+  conditions_printed: TJ = 150 °C, VDS = 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Neutral Point Commutation Path"; switching loss per pulse
+- quantity: eoff
+  symbol: EOFF
+  typ: 0.23
+  unit: mJ
+  conditions: *id008
+  conditions_printed: TJ = 150 °C, VDS = 400 V, ID = 70 A, VGS = −3 V / 18 V, RG = 2.7 Ω
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Neutral Point Commutation Path"; switching loss per pulse
+- quantity: vsd
+  symbol: VSD
+  typ: 5.18
+  max: 6.5
+  unit: V
+  conditions:
+    source_current:
+      value: 70
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_voltage:
+      value: -3
+      unit: V
+  conditions_printed: ID = 70 A, TJ = 25 °C, VGS = −3 V
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: diode
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"; Diode Forward Voltage; the current is printed as ID and entered as source_current
+- quantity: vsd
+  symbol: VSD
+  typ: 4.78
+  unit: V
+  conditions:
+    source_current:
+      value: 70
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+    gate_voltage:
+      value: -3
+      unit: V
+  conditions_printed: ID = 70 A, TJ = 125 °C, VGS = −3 V
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: diode
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"; Diode Forward Voltage; the current is printed as ID and entered as source_current
+- quantity: vsd
+  symbol: VSD
+  typ: 4.72
+  unit: V
+  conditions:
+    source_current:
+      value: 70
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: ID = 70 A, TJ = 150 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: diode
+  basis: not_stated
+  note: section "SiC MOSFET CHARACTERISTICS − Halfbridge Commutation Path"; Diode Forward Voltage; the current is printed as ID and entered as source_current; this row prints no gate voltage
+- quantity: rth_jc
+  symbol: RthJC
+  typ: 0.349
+  unit: °C/W
+  conditions_printed: T1, T2, T3, T4; Thermal Resistance − Chip-to-Case
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: the row names the switches T1, T2, T3, T4 and does not say per switch or per module
+- quantity: rth_jhs
+  symbol: RthJH
+  typ: 0.548
+  unit: °C/W
+  conditions_printed: Thermal grease, Thickness = 2 Mil +2%, A = 2.8 W/mK; Thermal Resistance − Chip-to-Heatsink
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: transistor
+  basis: not_stated
+  note: the conductivity symbol is printed 'A' (λ)
+- quantity: ntc_r25
+  symbol: R25
+  typ: 5
+  unit: kΩ
+  conditions_printed: TNTC = 25 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: ntc
+  basis: per_module
+  note: section THERMISTOR CHARACTERISTICS, row "Nominal Resistance"; unit kΩ confirmed on the rendered page
+- quantity: ntc_b
+  symbol: B(25/50)
+  typ: 3375
+  unit: K
+  conditions_printed: B(25/50), tolerance ±2%
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: ntc
+  basis: per_module
+  note: section THERMISTOR CHARACTERISTICS
+- quantity: ntc_b
+  symbol: B(25/100)
+  typ: 3436
+  unit: K
+  conditions_printed: B(25/100), tolerance ±2%
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS (continued), TJ = 25 °C unless otherwise noted
+  element: ntc
+  basis: per_module
+  note: section THERMISTOR CHARACTERISTICS
+absent:
+- quantity: rg_internal
+  reason: not_stated_in_source
+- quantity: eoss
+  reason: not_stated_in_source
+- quantity: qrr
+  reason: not_stated_in_source
+- quantity: trr
+  reason: not_stated_in_source
+- quantity: irrm
+  reason: not_stated_in_source
+- quantity: vbr_dss
+  reason: not_stated_in_source
+  note: only the rating VDSS is printed
+- quantity: if_max
+  reason: not_stated_in_source
+  note: no body-diode current rating is printed
+- quantity: if_pulse_max
+  reason: not_stated_in_source
+- quantity: eas
+  reason: not_stated_in_source
+- quantity: lstray
+  reason: not_stated_in_source
+notes:
+- The tables do not say whether the values are per switch; basis is not_stated. The schematic (Figure 1) and the pin table show four separately gated switches T1 to T4 of a T-type neutral point clamped (TNPC) leg; the datasheet prints one set of static values for all four and switching values for two commutation paths (Halfbridge, Neutral Point), told apart in note.
+- The Neutral Point Commutation Path rows print VGS = −5 V / 18 V at TJ = 25 °C and VGS = −3 V / 18 V at TJ = 150 °C; both are entered as printed.
+- The row "Pulsed Drain Current" refers to Note 2, which reads "Height difference between horizontal plane and substrate copper bottom." (the substrate warpage note); copied as printed.
+- The thermal resistance rows RthJC and RthJH stand inside the Halfbridge Commutation Path section and name T1, T2, T3, T4.
+- The datasheet covers NXH011T120M3F2PTHG and NXH011T120M3F2P1THG (both press-fit pins with pre-applied thermal interface material); the tables print one set of values for both.
+- No internal gate resistance row and no reverse recovery values are printed in tables. The typical-characteristics figures are titled "M1/M2 SIC MOSFET CHARACTERISTIC".
+- 'Printed in tables without a quantity key, not entered: Tstg −40 to 150 °C, creepage distance 12.7 mm, CTI 600, substrate ceramic material HPS 0.38 mm, substrate warpage max 0.18 mm, recommended module operating junction temperature TJ −40 to 150 °C, NTC R100 493 Ω, R150 159.5 Ω, deviation ΔR/R at 100 °C ±5 %, NTC power dissipation (recommended limit 0.1 mW at 0.15 mA, absolute maximum 34.2 mW at 5 mA, constant 1.4 mW/K).'

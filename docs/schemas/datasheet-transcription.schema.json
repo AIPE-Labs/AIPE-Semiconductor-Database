@@ -351,6 +351,47 @@
         "locator": {
           "$ref": "#/$defs/Locator"
         },
+        "element": {
+          "anyOf": [
+            {
+              "enum": [
+                "transistor",
+                "diode",
+                "brake_transistor",
+                "brake_diode",
+                "rectifier_diode",
+                "ntc",
+                "module"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Element"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "enum": [
+                "per_switch",
+                "per_arm",
+                "per_leg",
+                "per_module",
+                "per_device",
+                "not_stated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Basis"
+        },
         "flags": {
           "default": [],
           "items": {
@@ -396,7 +437,10 @@
   "additionalProperties": false,
   "properties": {
     "schema": {
-      "const": "aipe-datasheet-transcription/0.2",
+      "enum": [
+        "aipe-datasheet-transcription/0.2",
+        "aipe-datasheet-transcription/0.3"
+      ],
       "title": "Schema",
       "type": "string"
     },
@@ -444,6 +488,39 @@
       ],
       "default": null,
       "title": "Configuration"
+    },
+    "also_covers": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Also Covers",
+      "type": "array"
+    },
+    "topology": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Topology"
+    },
+    "switch_count": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Switch Count"
     },
     "datasheet": {
       "$ref": "#/$defs/TDocument"

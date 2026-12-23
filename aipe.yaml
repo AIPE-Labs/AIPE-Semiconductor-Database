@@ -11,6 +11,35 @@
   "maturity": "usable",
   "repository": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database",
   "license": "MIT",
+  "data_rights": [
+    {
+      "scope": "Wolfspeed model tables (163 canonical records)",
+      "status": "owner_determination",
+      "licence": "NOASSERTION",
+      "basis": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/LICENSING.md"
+    },
+    {
+      "scope": "Values transcribed from manufacturers' datasheets (datasheet tier, 998 records)",
+      "status": "source_terms_restrict_reuse",
+      "licence": "NOASSERTION",
+      "basis": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/LICENSING.md",
+      "reviewed": "machine"
+    },
+    {
+      "scope": "Datasheet candidates of makers whose terms were read (15 records)",
+      "status": "source_terms_restrict_reuse",
+      "licence": "NOASSERTION",
+      "basis": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/LICENSING.md",
+      "reviewed": "none"
+    },
+    {
+      "scope": "Datasheet candidates of makers whose terms were not read (4 records)",
+      "status": "not_established",
+      "licence": "NOASSERTION",
+      "basis": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/LICENSING.md",
+      "reviewed": "none"
+    }
+  ],
   "capabilities": [
     "semiconductor-data",
     "semiconductor-query",
@@ -135,7 +164,7 @@
       "limitations": [
         "Physical models require separate validation.",
         "Loss evaluation uses manufacturer model/datasheet data; no measured evidence backs it.",
-      "Reverse-recovery energy is not evaluated: the records carry none."
+        "Reverse-recovery energy is not evaluated: the records carry none."
       ]
     },
     {
@@ -292,14 +321,14 @@
       "Identity/source mapping only; detailed ratings and curves stay in V3 records.",
       "Manufacturer model data is not converted into measured evidence.",
       "Code is MIT. Manufacturer data keep their owners' rights. Wolfspeed model data: redistribution rests on the repository owner's determination of 2026-12-08; no licence is named. Datasheet values: rights not established; for the makers whose published terms were read, the terms restrict reuse and no consent was obtained, and the repository owner decided to publish the values labelled so (LICENSING.md).",
-      "Datasheet tier (501 records on 2026-12-19, mostly discrete SiC MOSFETs): transcribed by machine from manufacturers' datasheets; 20 % of the batch's datasheets were re-read by a second machine reading (80 records sample_checked); no person has reviewed any record; values printed only as curves are not included.",
+      "Datasheet tier (998 records on 2026-12-23: SiC MOSFET and IGBT, discretes and modules): transcribed by machine from manufacturers' datasheets; 20 % of each batch's datasheets were re-read by a second machine reading (139 records sample_checked); no person has reviewed any record; values printed only as curves are not included.",
       "The wheel alone lists the datasheet tier from its index; the full datasheet records are in the release data asset read through AIPE_DEVICES_DATA.",
       "DAB losses derive from manufacturer PLECS tensors and datasheet points; ZVS turn-on loss is zero by assumption without Coss/Eoss evidence.",
       "Candidate device records are unreviewed datasheet transcriptions and are not canonical evidence."
     ]
   },
   "quickstart": {
-    "install": "python -m pip install \"aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.1\"",
+    "install": "python -m pip install \"aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.6.0\"",
     "requires": [
       "python>=3.10",
       "git"
@@ -326,13 +355,13 @@
       },
       {
         "kind": "documentation",
-        "url": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/agents.md"
+        "url": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/agents.md"
       }
     ]
   },
   "tasks": [
     {
-      "task": "Look up device records (Wolfspeed SiC model tables; datasheet values, mostly SiC MOSFET discretes, few IGBT, Si, GaN, diode) with unit, source and rights",
+      "task": "Look up device records (Wolfspeed SiC model tables; datasheet values of SiC MOSFET and IGBT discretes and modules) with unit, source and rights",
       "capability": "semiconductor-query"
     },
     {

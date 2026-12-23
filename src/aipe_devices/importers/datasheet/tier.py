@@ -10,8 +10,9 @@ profile expects is either present or listed as absent with one reason from a clo
 The record's ``quality.review_status`` says who checked what:
 
 ``machine_transcribed``  one automated reading of the datasheet; nobody compared it.
-``sample_checked``       an independent second reading re-read this datasheet and every
-                         difference was resolved against the document. Not a person.
+``sample_checked``       an independent second reading re-read this datasheet and found no
+                         difference left open (a datasheet with one stays
+                         machine_transcribed). Not a person.
 ``reviewed``             a named person compared the transcription with the datasheet.
 
 A datasheet record is never merged with a canonical model record of the same part; it
@@ -39,7 +40,20 @@ from aipe_devices.schema.enums import Availability, Lifecycle, Origin, Statistic
 from aipe_devices.services.validation import validate_device
 from aipe_devices.storage.artifact_store import atomic_write
 
-TIER_SCHEMA = "aipe-datasheet-transcription/0.2"
+TIER_SCHEMA = "aipe-datasheet-transcription/0.3"
+# 0.3 adds, for modules: the header fields `topology` and `switch_count`, and per value
+# `element` (which part of the module the value belongs to) and `basis` (per switch, per arm
+# or per module, as the datasheet prints it). 0.2 files stay valid.
+Element = Literal[
+    "transistor",
+    "diode",
+    "brake_transistor",
+    "brake_diode",
+    "rectifier_diode",
+    "ntc",
+    "module",
+]
+Basis = Literal["per_switch", "per_arm", "per_leg", "per_module", "per_device", "not_stated"]
 ID_PREFIX = "datasheet_"
 
 AbsentReason = Literal[
@@ -61,7 +75,10 @@ REVIEW_STATUSES = {
     "machine_transcribed": "One automated reading of the datasheet. Nobody has compared it "
     "with the document.",
     "sample_checked": "An independent automated second reading re-read this datasheet and "
-    "every difference was resolved against the document. No person has checked it.",
+    "found no difference left open; the check recorded in the transcription says what was "
+    "compared and what, if anything, was entered afterwards. A datasheet with an open "
+    "difference stays machine_transcribed and its differences are listed, not resolved. "
+    "No person has checked it.",
     "reviewed": "A named person compared the transcription with the datasheet; the review "
     "says what was checked.",
 }
@@ -103,10 +120,18 @@ QUANTITIES = {
     "ias": ("ratings", "ias", "A", "Avalanche current rating"),
     "dv_dt_max": ("ratings", "dv_dt_max", "V/s", "dv/dt ruggedness rating"),
     "tsc": ("ratings", "tsc", "s", "Short-circuit withstand time"),
+    "isc": ("ratings", "isc", "A", "Short-circuit current (printed with its withstand time)"),
+    "ic_nom": ("ratings", "ic_nom", "A", "Nominal collector current of an IGBT module"),
     "v_isolation_rms": ("ratings", "v_isolation_rms", "V", "Isolation test voltage (RMS)"),
     # static
     "rds_on": ("conduction", "rds_on", "Ohm", "On-state resistance"),
     "vce_sat": ("conduction", "vce_sat", "V", "Collector-emitter saturation voltage"),
+    "vds_on": (
+        "conduction",
+        "vds_on",
+        "V",
+        "Drain-source on-state voltage (printed instead of, or beside, RDS(on))",
+    ),
     "vbr_dss": ("conduction", "vbr_dss", "V", "Drain-source breakdown voltage"),
     "vbr_ces": ("conduction", "vbr_ces", "V", "Collector-emitter breakdown voltage"),
     "vgs_th": ("conduction", "vgs_th", "V", "Gate threshold voltage (MOSFET, GaN)"),
@@ -270,6 +295,8 @@ class TValue(Model):
     conditions: dict[str, TQuantity] = {}
     conditions_printed: str | None = None
     locator: Locator
+    element: Element | None = None
+    basis: Basis | None = None
     flags: tuple[str, ...] = ()
     note: str | None = None
 
@@ -339,13 +366,19 @@ class DatasheetTranscription(Model):
     model_config = ConfigDict(
         extra="forbid", frozen=True, allow_inf_nan=False, populate_by_name=True
     )
-    transcription_schema: Literal["aipe-datasheet-transcription/0.2"] = Field(alias="schema")
+    transcription_schema: Literal[
+        "aipe-datasheet-transcription/0.2", "aipe-datasheet-transcription/0.3"
+    ] = Field(alias="schema")
     manufacturer: str = Field(min_length=1)
     part_number: str = Field(min_length=1)
     technology: Technology
     integration: Literal["discrete", "module"]
     package: str | None = None
     configuration: str | None = None
+    # Other part names the same datasheet covers, as its ordering table prints them.
+    also_covers: tuple[str, ...] = ()
+    topology: str | None = None  # as the datasheet names it: half-bridge, six-pack, chopper, ...
+    switch_count: int | None = Field(default=None, ge=1)
     datasheet: TDocument
     transcribed_on: str
     method: str
@@ -389,6 +422,9 @@ class DatasheetDossier(Model):
     manufacturer: str
     part_number: str
     configuration: str | None
+    topology: str | None = None
+    switch_count: int | None = None
+    also_covers: tuple[str, ...] = ()
     datasheet: TDocument
     transcribed_on: str
     method: str
@@ -517,6 +553,12 @@ def build_record(
                 quantity = Quantity(value=-quantity.value, unit=unit)
                 flags.append("sign_convention:third_quadrant_negative_voltage_drop")
             condition = _condition(value, flags)
+            if value.element:
+                flags.append(f"element:{value.element}")
+            if value.basis:
+                flags.append(
+                    f"value_basis:{value.basis}"
+                )  # not "basis:", which names the source of a candidate value
             if value.conditions_printed:
                 flags.append(f"conditions_printed:{value.conditions_printed}")
             if value.note:
@@ -554,12 +596,18 @@ def build_record(
     flags = ["datasheet_tier", "not_canonical", f"review:{t.review.status}"]
     if not t.values:
         flags.append("identity_only:datasheet_not_retrievable")
+    if t.topology:
+        flags.append(f"topology:{t.topology}")
+    if t.switch_count:
+        flags.append(f"switch_count:{t.switch_count}")
     flags.extend(f"absent:{a.quantity}:{a.reason}" for a in t.absent)
     if link:
         flags.append(f"linked_canonical:{link['device_id']}")
     device = PowerSemiconductorDevice(
         device_id=device_id,
-        identity=DeviceIdentity(manufacturer=t.manufacturer, part_number=t.part_number),
+        identity=DeviceIdentity(
+            manufacturer=t.manufacturer, part_number=t.part_number, aliases=t.also_covers
+        ),
         classification=Classification(technology=t.technology, integration=t.integration),
         ratings=tuple(groups["ratings"]),
         package=DevicePackage(name=t.package, parasitics=tuple(groups["package"])),
@@ -580,6 +628,9 @@ def build_record(
         manufacturer=t.manufacturer,
         part_number=t.part_number,
         configuration=t.configuration,
+        topology=t.topology,
+        switch_count=t.switch_count,
+        also_covers=t.also_covers,
         datasheet=doc,
         transcribed_on=t.transcribed_on,
         method=t.method,
@@ -607,6 +658,8 @@ def tier_index(records) -> dict:
                 "technology": str(item.device.classification.technology),
                 "integration": item.device.classification.integration,
                 "package": item.device.package.name,
+                "topology": d.topology,
+                "also_covers": list(d.also_covers),
                 "review_status": d.review.status,
                 "datasheet": d.datasheet.model_dump(mode="json", exclude_none=True),
                 "values": sum(1 for _ in _scalars(item.device)),

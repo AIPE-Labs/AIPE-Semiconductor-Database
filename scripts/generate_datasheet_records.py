@@ -99,17 +99,24 @@ def render_coverage(records) -> str:
         "",
         "## Records per manufacturer",
         "",
-        "| Manufacturer | Records | Parts |",
-        "| --- | --- | --- |",
+        "One record per datasheet. A datasheet that covers several part names (variants of one "
+        "part) is one record; the names it covers are counted in the third column.",
+        "",
+        "| Manufacturer | Records (datasheets) | Part names covered | By technology and integration |",
+        "| --- | --- | --- | --- |",
     ]
     for name in names:
-        parts = ", ".join(
-            f"{r.dossier.part_number} ({r.device.classification.technology}, "
-            f"{r.device.classification.integration})"
-            for r in records
-            if r.dossier.manufacturer == name
+        mine = [r for r in records if r.dossier.manufacturer == name]
+        kinds: dict[str, int] = {}
+        for r in mine:
+            kind = f"{r.device.classification.technology} {r.device.classification.integration}"
+            kinds[kind] = kinds.get(kind, 0) + 1
+        covered = sum(1 + len(r.dossier.also_covers) for r in mine)
+        lines.append(
+            f"| {name} | {len(mine)} | {covered} | "
+            + ", ".join(f"{n} {k}" for k, n in sorted(kinds.items()))
+            + " |"
         )
-        lines.append(f"| {name} | {makers[name]['records']} | {parts} |")
     lines += part_list_section(records)
     lines += [
         "",
@@ -144,7 +151,12 @@ def part_list_section(records) -> list[str]:
     files = sorted(PARTLISTS.glob("*.json"))
     if not files:
         return []
-    held = {(r.dossier.manufacturer, r.dossier.part_number): r for r in records}
+    held = {}
+    for r in records:
+        for part in r.dossier.also_covers:
+            held[(r.dossier.manufacturer, part)] = r
+    for r in records:  # a part's own datasheet goes before one that also names it
+        held[(r.dossier.manufacturer, r.dossier.part_number)] = r
     lines = [
         "",
         "## What the makers list and what is held",
@@ -153,8 +165,8 @@ def part_list_section(records) -> list[str]:
         'site on the date given. "Identity only" are parts whose datasheet could not be '
         "retrieved: the record exists and every quantity is absent as `source_not_retrievable`.",
         "",
-        "| Manufacturer | Scope | Listed (date) | Selected | Transcribed | Identity only | Left out |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "| Manufacturer | Scope | Listed (date) | Selected | Held (part names) | Datasheets | Identity only | Left out |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for path in files:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -163,6 +175,7 @@ def part_list_section(records) -> list[str]:
         mine = [held.get((data["manufacturer"], p["part_number"])) for p in selected]
         done = sum(1 for r in mine if r is not None and r.dossier.present)
         empty = sum(1 for r in mine if r is not None and not r.dossier.present)
+        sheets = len({r.dossier.device_id for r in mine if r is not None and r.dossier.present})
         reasons: dict[str, int] = {}
         for p in parts:
             if not p["selected"]:
@@ -170,7 +183,7 @@ def part_list_section(records) -> list[str]:
         left = ", ".join(f"{n} {r}" for r, n in sorted(reasons.items())) or "none"
         lines.append(
             f"| {data['manufacturer']} | {data['scope']} | {len(parts)} ({data['retrieved_on']}) | "
-            f"{len(selected)} | {done} | {empty} | {left} |"
+            f"{len(selected)} | {done} | {sheets} | {empty} | {left} |"
         )
     return lines
 

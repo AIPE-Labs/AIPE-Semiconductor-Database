@@ -1,0 +1,1214 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: onsemi
+part_number: NFVF97565L1ZT1
+technology: IGBT
+integration: module
+package: ASPMCA-A16 (CASE MODGH)
+configuration: two IGBTs (Q1, Q2) with antiparallel diodes (D1, D2) and two FRDs (D3, D4)
+topology: Full Bridge Inverter
+switch_count: 2
+datasheet:
+  url: https://www.onsemi.com/download/data-sheet/pdf/nfvf97565l1zt1-d.pdf
+  document_id: NFVF97565L1ZT1/D
+  revision: Rev. 1
+  date: September, 2023
+  pages: 12
+  sha256: b3afb2a2311669c3392344648a2c3bdede85507fd3a2358adcb8787cdde2d7ab
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vces_max
+  symbol: VCES
+  max: 650
+  unit: V
+  conditions: {}
+  conditions_printed: 'IGBT AND FRD PART: IGBT Collector − Emitter Voltage; TC = 25°C, Unless Otherwise Specified'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: transistor
+  basis: per_switch
+- quantity: ic_max
+  symbol: IC
+  max: 150
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART: Each IGBT Collector Current, TC = 25°C, TJ ≤ 175°C (Note 1: These values had been made an acquisition by the calculation considered to design factor, and Pulse width and period are limited due to junction temperature.)'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: transistor
+  basis: per_switch
+- quantity: ic_max
+  symbol: IC
+  max: 75
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART: Each IGBT Collector Current, TC = 100°C, TJ ≤ 175°C (Note 1: These values had been made an acquisition by the calculation considered to design factor, and Pulse width and period are limited due to junction temperature.)'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: transistor
+  basis: per_switch
+- quantity: ic_pulse_max
+  symbol: ICM
+  max: 225
+  unit: A
+  conditions: {}
+  conditions_printed: 'IGBT AND FRD PART: Each IGBT Pulsed Collector Current, TJ ≤ 175°C, Under 1 ms Pulse Width (Note 2: Repetitive rating : Pulse width limited by max junction temperature.); TC = 25°C, Unless Otherwise Specified'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: transistor
+  basis: per_switch
+- quantity: vrrm
+  symbol: VRRM
+  max: 650
+  unit: V
+  conditions: {}
+  conditions_printed: 'IGBT AND FRD PART: FRD Repetitive Reverse Voltage; TC = 25°C, Unless Otherwise Specified'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: diode
+  basis: per_switch
+  note: Printed for the FRDs without naming D1 to D4.
+- quantity: if_max
+  symbol: IF (D3, D4)
+  max: 150
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART: Each FRD Forward Current, TC = 25°C, TJ ≤ 175°C (Note 1: These values had been made an acquisition by the calculation considered to design factor, and Pulse width and period are limited due to junction temperature.)'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2).
+- quantity: if_max
+  symbol: IF (D3, D4)
+  max: 75
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART: Each FRD Forward Current, TC = 100°C, TJ ≤ 175°C (Note 1: These values had been made an acquisition by the calculation considered to design factor, and Pulse width and period are limited due to junction temperature.)'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2).
+- quantity: if_pulse_max
+  symbol: IFM (D3, D4)
+  max: 225
+  unit: A
+  conditions: {}
+  conditions_printed: 'IGBT AND FRD PART: Each FRD Pulsed Forward Current, TJ ≤ 175°C, Under 1ms Pulse Width (Note 2: Repetitive rating : Pulse width limited by max junction temperature.); TC = 25°C, Unless Otherwise Specified'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2).
+- quantity: if_max
+  symbol: IF (D1, D2)
+  max: 30
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART: Each FRD Forward Current, TC = 25°C, TJ ≤ 175°C (Note 1: These values had been made an acquisition by the calculation considered to design factor, and Pulse width and period are limited due to junction temperature.)'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: diode
+  basis: per_switch
+  note: FRD D1, D2 (the diodes antiparallel to Q1 and Q2 in Figure 2).
+- quantity: if_max
+  symbol: IF (D1, D2)
+  max: 15
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART: Each FRD Forward Current, TC = 100°C, TJ ≤ 175°C (Note 1: These values had been made an acquisition by the calculation considered to design factor, and Pulse width and period are limited due to junction temperature.)'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: diode
+  basis: per_switch
+  note: FRD D1, D2 (the diodes antiparallel to Q1 and Q2 in Figure 2).
+- quantity: if_pulse_max
+  symbol: IFM (D1, D2)
+  max: 45
+  unit: A
+  conditions: {}
+  conditions_printed: 'IGBT AND FRD PART: Each FRD Pulsed Forward Current, TJ ≤ 175°C, Under 1ms Pulse Width (Note 2: Repetitive rating : Pulse width limited by max junction temperature.); TC = 25°C, Unless Otherwise Specified'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: diode
+  basis: per_switch
+  note: FRD D1, D2 (the diodes antiparallel to Q1 and Q2 in Figure 2).
+- quantity: vges_max
+  symbol: VGE
+  max: 20
+  unit: V
+  conditions: {}
+  conditions_printed: 'IGBT AND FRD PART: Transient Gate−Emitter Voltage ±20; TC = 25°C, Unless Otherwise Specified'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: transistor
+  basis: per_switch
+  flags:
+  - transient_rating
+  note: Printed as ±20. The table prints only this transient gate rating, without a pulse condition; no static gate rating is printed.
+- quantity: pd_max
+  symbol: PC
+  max: 483
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART: IGBT Power Dissipation, TC = 25°C per One Chip (Note 3)'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: transistor
+  basis: per_switch
+- quantity: pd_max_diode
+  symbol: PK
+  max: 375
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART: FRD (D3, D4) Part Power Dissipation, TC = 25°C per One Chip (Note 3)'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2).
+- quantity: pd_max_diode
+  symbol: PK
+  max: 74.6
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART: FRD (D1, D2) Part Power Dissipation, TC = 25°C per One Chip (Note 3)'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: diode
+  basis: per_switch
+  note: FRD D1, D2 (the diodes antiparallel to Q1 and Q2 in Figure 2).
+- quantity: tj_min
+  symbol: TJ
+  min: -40
+  unit: °C
+  conditions: {}
+  conditions_printed: 'IGBT AND FRD PART: Operating Junction Temperature −40~175'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: transistor
+  basis: not_stated
+  note: Printed once in the section IGBT AND FRD PART, which covers the IGBTs and the FRDs; entered with element transistor.
+- quantity: tj_max
+  symbol: TJ
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: 'IGBT AND FRD PART: Operating Junction Temperature −40~175'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: transistor
+  basis: not_stated
+  note: Printed once in the section IGBT AND FRD PART, which covers the IGBTs and the FRDs; entered with element transistor.
+- quantity: tsc
+  symbol: TSC
+  max: 6
+  unit: µs
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+  conditions_printed: 'TOTAL SYSTEM: Short Circuit Withstand Time, VGE = 15 V, VCE ≤ 450 V, TJ ≤ 175°C'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: module
+  basis: not_stated
+  note: Printed in the Rating column of the maximum-ratings table, section TOTAL SYSTEM (hence element module); it is the short-circuit withstand time of the IGBTs. The bounds VCE ≤ 450 V and TJ ≤ 175°C stay in conditions_printed.
+- quantity: v_isolation_rms
+  symbol: VISO
+  value: 2500
+  unit: Vrms
+  conditions:
+    test_duration:
+      value: 1
+      unit: min
+  conditions_printed: 'TOTAL SYSTEM: Isolation Voltage, 60 Hz, Sinusoidal, AC 1 minute, Connection Pins to Heat Sink Plate'
+  locator:
+    page: 4
+    table: ABSOLUTE MAXIMUM RATINGS (TC = 25°C, Unless Otherwise Specified)
+  element: module
+  basis: per_module
+  flags:
+  - single_value_column
+  note: Printed in the single Rating column; a test value (rule 32).
+- quantity: rth_jc
+  symbol: Rth(j−c)Q
+  max: 0.31
+  unit: °C/W
+  conditions: {}
+  conditions_printed: Junction to Case Thermal Resistance (Note 3), IGBT part
+  locator:
+    page: 4
+    table: THERMAL RESISTANCE
+  element: transistor
+  basis: not_stated
+- quantity: rth_jc_diode
+  symbol: Rth(j−c)F
+  max: 0.4
+  unit: °C/W
+  conditions: {}
+  conditions_printed: Junction to Case Thermal Resistance (Note 3), FWD (D3, D4) Part
+  locator:
+    page: 4
+    table: THERMAL RESISTANCE
+  element: diode
+  basis: not_stated
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2).
+- quantity: rth_jc_diode
+  symbol: Rth(j−c)F
+  max: 2.01
+  unit: °C/W
+  conditions: {}
+  conditions_printed: Junction to Case Thermal Resistance (Note 3), FWD (D1, D2) Part
+  locator:
+    page: 4
+    table: THERMAL RESISTANCE
+  element: diode
+  basis: not_stated
+  note: FRD D1, D2 (the diodes antiparallel to Q1 and Q2 in Figure 2).
+- quantity: lstray
+  symbol: Lσ
+  value: 20
+  unit: nH
+  conditions: {}
+  conditions_printed: 'Package Stray Inductance, B+ to B− (Note 5: Stray inductance measured per IEC 60747−15.)'
+  locator:
+    page: 4
+    table: THERMAL RESISTANCE
+  element: module
+  basis: per_module
+  flags:
+  - single_value_column
+  note: The value is printed in one cell merged across the Min./Typ./Max columns; entered as a bare value.
+- quantity: vce_sat
+  symbol: VCE(SAT) (Q1, Q2)
+  min: 1.3
+  typ: 1.55
+  max: 1.95
+  unit: V
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): VGE = 15 V, IC = 75 A, TJ = 25°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: vce_sat
+  symbol: VCE(SAT) (Q1, Q2)
+  min: 1.5
+  typ: 1.7
+  max: 2.25
+  unit: V
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): VGE = 15 V, IC = 75 A, TJ = 175°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: vf_diode
+  symbol: VF (D3, D4)
+  typ: 2.1
+  max: 2.7
+  unit: V
+  conditions:
+    forward_current:
+      value: 50
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IF = 50 A, TJ = 25°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2).
+- quantity: vf_diode
+  symbol: VF (D3, D4)
+  typ: 1.9
+  unit: V
+  conditions:
+    forward_current:
+      value: 50
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IF = 50 A, TJ = 175°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2).
+- quantity: vf_diode
+  symbol: VF (D1, D2)
+  typ: 1.8
+  max: 2.4
+  unit: V
+  conditions:
+    forward_current:
+      value: 15
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IF = 15 A, TJ = 25°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: per_switch
+  note: FRD D1, D2 (the diodes antiparallel to Q1 and Q2 in Figure 2).
+- quantity: vf_diode
+  symbol: VF (D1, D2)
+  typ: 1.7
+  unit: V
+  conditions:
+    forward_current:
+      value: 15
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IF = 15 A, TJ = 175°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: per_switch
+  note: FRD D1, D2 (the diodes antiparallel to Q1 and Q2 in Figure 2).
+- quantity: vge_th
+  symbol: VGE(TH)
+  min: 4.2
+  typ: 5.25
+  max: 7.5
+  unit: V
+  conditions:
+    collector_current:
+      value: 75
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): VGE = VCE, IC = 75 mA, TJ = 25°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: qg_total
+  symbol: Qg
+  typ: 500
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): VCE = 400 V, VGE = 15V, IC = 75 A'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgs
+  symbol: Qge
+  typ: 30
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): VCE = 400 V, VGE = 15V, IC = 75 A'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgd
+  symbol: Qgc
+  typ: 250
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): VCE = 400 V, VGE = 15V, IC = 75 A'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+  flags:
+  - conditions_inherited_from_header
+- quantity: cies
+  symbol: Cies
+  typ: 6350
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 30
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): VCE = 30 V, VGE = 0 V, fsw = 1 MHz'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+  flags:
+  - conditions_inherited_from_header
+  note: The frequency is printed with the symbol fsw; entered as measurement_frequency.
+- quantity: coes
+  symbol: Coes
+  typ: 230
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 30
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): VCE = 30 V, VGE = 0 V, fsw = 1 MHz'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+  flags:
+  - conditions_inherited_from_header
+  note: The frequency is printed with the symbol fsw; entered as measurement_frequency.
+- quantity: cres
+  symbol: Cres
+  typ: 105
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 30
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): VCE = 30 V, VGE = 0 V, fsw = 1 MHz'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+  flags:
+  - conditions_inherited_from_header
+  note: The frequency is printed with the symbol fsw; entered as measurement_frequency.
+- quantity: rg_internal
+  symbol: Rg
+  typ: 1.2
+  max: 10
+  unit: Ω
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): Internal IGBT Gate Resistor, TJ = 25°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: iges
+  symbol: IGES
+  max: 1000
+  unit: nA
+  conditions:
+    collector_emitter_voltage:
+      value: 0
+      unit: V
+    gate_voltage:
+      value: 20
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): VCE = 0 V, VGE = 20 V, TJ = 25°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: td_on
+  symbol: td(on)
+  typ: 130
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_resistance:
+      value: 8
+      unit: Ω
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IGBT Switching Times and Losses: VCE = 400 V, VGE = 15 V, IC = 75 A, TJ = 25°C, Rg = 8 Ω, Inductive Load See Figure 13'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: tr
+  symbol: tr
+  typ: 70
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_resistance:
+      value: 8
+      unit: Ω
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IGBT Switching Times and Losses: VCE = 400 V, VGE = 15 V, IC = 75 A, TJ = 25°C, Rg = 8 Ω, Inductive Load See Figure 13'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: eon
+  symbol: EON
+  typ: 2.5
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_resistance:
+      value: 8
+      unit: Ω
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IGBT Switching Times and Losses: VCE = 400 V, VGE = 15 V, IC = 75 A, TJ = 25°C, Rg = 8 Ω, Inductive Load See Figure 13'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: td_off
+  symbol: td(OFF)
+  typ: 500
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_resistance:
+      value: 8
+      unit: Ω
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IGBT Switching Times and Losses: VCE = 400 V, VGE = 15 V, IC = 75 A, TJ = 25°C, Rg = 8 Ω, Inductive Load See Figure 13'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: tf
+  symbol: tf
+  typ: 70
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_resistance:
+      value: 8
+      unit: Ω
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IGBT Switching Times and Losses: VCE = 400 V, VGE = 15 V, IC = 75 A, TJ = 25°C, Rg = 8 Ω, Inductive Load See Figure 13'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: eoff
+  symbol: EOFF
+  typ: 3.8
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+    gate_resistance:
+      value: 8
+      unit: Ω
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IGBT Switching Times and Losses: VCE = 400 V, VGE = 15 V, IC = 75 A, TJ = 25°C, Rg = 8 Ω, Inductive Load See Figure 13'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: td_on
+  symbol: td(on)
+  typ: 150
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_resistance:
+      value: 8
+      unit: Ω
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IGBT Switching Times and Losses: VCE = 400 V, VGE = 15 V, IC = 75 A, TJ = 175°C, Rg = 8 Ω, Inductive Load See Figure 13'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: tr
+  symbol: tr
+  typ: 74
+  unit: µs
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_resistance:
+      value: 8
+      unit: Ω
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IGBT Switching Times and Losses: VCE = 400 V, VGE = 15 V, IC = 75 A, TJ = 175°C, Rg = 8 Ω, Inductive Load See Figure 13'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+  flags:
+  - unit_as_printed_differs_from_neighbouring_rows
+  note: The unit cell of this row prints µs (74 µs) on the rendered page, while tr at 25°C (70 ns) and the other times of this block are printed in ns. Entered as printed; a reviewer should check it against the manufacturer.
+- quantity: eon
+  symbol: EON
+  typ: 3.7
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_resistance:
+      value: 8
+      unit: Ω
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IGBT Switching Times and Losses: VCE = 400 V, VGE = 15 V, IC = 75 A, TJ = 175°C, Rg = 8 Ω, Inductive Load See Figure 13'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: td_off
+  symbol: td(OFF)
+  typ: 575
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_resistance:
+      value: 8
+      unit: Ω
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IGBT Switching Times and Losses: VCE = 400 V, VGE = 15 V, IC = 75 A, TJ = 175°C, Rg = 8 Ω, Inductive Load See Figure 13'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: tf
+  symbol: tf
+  typ: 74
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_resistance:
+      value: 8
+      unit: Ω
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IGBT Switching Times and Losses: VCE = 400 V, VGE = 15 V, IC = 75 A, TJ = 175°C, Rg = 8 Ω, Inductive Load See Figure 13'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: eoff
+  symbol: EOFF
+  typ: 3.9
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_resistance:
+      value: 8
+      unit: Ω
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): IGBT Switching Times and Losses: VCE = 400 V, VGE = 15 V, IC = 75 A, TJ = 175°C, Rg = 8 Ω, Inductive Load See Figure 13'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: trr
+  symbol: trr
+  typ: 50
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    gate_resistance:
+      value: 8
+      unit: Ω
+    forward_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): FRD Switching Times and Losses (D3, D4): VAK = 400 V, Rg = 8 Ω, IA = 75 A, TJ = 25°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2). Printed symbols VAK and IA; entered as reverse_voltage and forward_current.
+- quantity: qrr
+  symbol: Qrr
+  typ: 200
+  unit: nC
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    gate_resistance:
+      value: 8
+      unit: Ω
+    forward_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): FRD Switching Times and Losses (D3, D4): VAK = 400 V, Rg = 8 Ω, IA = 75 A, TJ = 25°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2). Printed symbols VAK and IA; entered as reverse_voltage and forward_current.
+- quantity: irrm
+  symbol: IRRM
+  typ: 8
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    gate_resistance:
+      value: 8
+      unit: Ω
+    forward_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): FRD Switching Times and Losses (D3, D4): VAK = 400 V, Rg = 8 Ω, IA = 75 A, TJ = 25°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2). Printed symbols VAK and IA; entered as reverse_voltage and forward_current.
+- quantity: err
+  symbol: Err
+  typ: 150
+  unit: µJ
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    gate_resistance:
+      value: 8
+      unit: Ω
+    forward_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): FRD Switching Times and Losses (D3, D4): VAK = 400 V, Rg = 8 Ω, IA = 75 A, TJ = 25°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2). Printed symbols VAK and IA; entered as reverse_voltage and forward_current. The unit is printed as µJ on the rendered page.
+- quantity: trr
+  symbol: trr
+  typ: 60
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    gate_resistance:
+      value: 8
+      unit: Ω
+    forward_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): FRD Switching Times and Losses (D3, D4): VAK = 400 V, Rg = 8 Ω, IA = 75 A, TJ = 175°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2). Printed symbols VAK and IA; entered as reverse_voltage and forward_current.
+- quantity: qrr
+  symbol: Qrr
+  typ: 240
+  unit: nC
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    gate_resistance:
+      value: 8
+      unit: Ω
+    forward_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): FRD Switching Times and Losses (D3, D4): VAK = 400 V, Rg = 8 Ω, IA = 75 A, TJ = 175°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2). Printed symbols VAK and IA; entered as reverse_voltage and forward_current.
+- quantity: irrm
+  symbol: IRRM
+  typ: 9.6
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    gate_resistance:
+      value: 8
+      unit: Ω
+    forward_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): FRD Switching Times and Losses (D3, D4): VAK = 400 V, Rg = 8 Ω, IA = 75 A, TJ = 175°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2). Printed symbols VAK and IA; entered as reverse_voltage and forward_current.
+- quantity: err
+  symbol: Err
+  typ: 180
+  unit: µJ
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    gate_resistance:
+      value: 8
+      unit: Ω
+    forward_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): FRD Switching Times and Losses (D3, D4): VAK = 400 V, Rg = 8 Ω, IA = 75 A, TJ = 175°C'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: per_switch
+  note: FRD D3, D4 (the diodes in the bridge arms opposite Q1 and Q2 in Figure 2). Printed symbols VAK and IA; entered as reverse_voltage and forward_current. The unit is printed as µJ on the rendered page.
+- quantity: ices
+  symbol: ICES
+  max: 250
+  unit: µA
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): TJ = 25°C, VCE = VCES'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+  note: The collector-emitter voltage is printed as the symbol VCES, not as a number.
+- quantity: ir
+  symbol: IR
+  max: 250
+  unit: µA
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IGBT AND FRD PART (TJ = 25°C as specified): Anode−Cathode Leakage Current, TJ = 25°C, VAK = VCES'
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS
+  element: diode
+  basis: per_switch
+  note: Leakage of the FRDs (not said which of D1 to D4); the voltage is printed as the symbol VCES. Entered under the diode key ir, the only leakage key for a diode.
+- quantity: ntc_r25
+  symbol: RTH
+  typ: 47
+  unit: kΩ
+  conditions: {}
+  conditions_printed: 'Resistance of Thermistor, @TTH = 25°C (Note 6: TTH is the temperature of thermistor itself.)'
+  locator:
+    page: 9
+    table: NTC THERMISTOR
+  element: ntc
+  basis: per_module
+absent: []
+notes:
+- 'Topology as printed in the feature list: ''650 V − 75 A Full Bridge Inverter''. Figure 2 shows two gated IGBTs (Q1 between B+ and AC1, Q2 between AC2 and B−), each with an antiparallel diode (D1, D2), and two FRDs D3 (AC2 to B+) and D4 (B− to AC1); switch_count 2 is what the diagram shows.'
+- Two kinds of diode are printed, FRD (D3, D4) and FRD (D1, D2); both are entered with element diode and told apart in note. Recovery values are printed for D3, D4 only.
+- 'Printed in tables but not entered: I2t for FRD (D3, D4) 200 A2s and for FRD (D1, D2) 30 A2s (value corresponding to 1 cycle of half wave 60 Hz, surge on-state current, TJ = 85°C; no unit in the record format, rule 25), TSTG −40~150 °C, module case operation temperature TC −40~150 °C (Note 4), temperature coefficient of breakdown voltage ΔBVCES/ΔTJ 0.6 V/°C typ (VGE = 0 V, IC = 1 mA), thermistor resistance 2.9 kΩ typ at TTH = 100°C, device flatness 0 to 150 µm.'
+- No collector-emitter breakdown voltage row, no static gate-emitter voltage rating, no NTC B value and no short-circuit current are printed in a table.
+- The characteristics section header prints 'TJ = 25°C as specified'; it is structured (flag conditions_inherited_from_header) on the gate-charge and capacitance rows, which print no temperature. The maximum-ratings header TC = 25°C is not structured on rating rows (rule 20).
+- Thermal resistances are printed for 'IGBT part', 'FWD (D3, D4) Part' and 'FWD (D1, D2) Part' without the words per chip or per module; basis not_stated.
+- Supply voltage of the switching and gate-charge tests is printed as VCE = 400 V; entered as dc_bus_voltage (rule 6).
+- 'µ, Ω and Δ are lost in the text layer (symbol font: ''ms'' for µs, ''mJ'' for µJ, ''mA'' for µA, ''W'' for Ω, ''kW'' for kΩ); all units were read from the rendered pages 4, 5, 9 and 10.'

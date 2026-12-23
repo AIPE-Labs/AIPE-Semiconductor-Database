@@ -43,7 +43,7 @@ def build(out: Path, data: Path | None = None, contributed: Path | None = None) 
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(ROOT / "site", out, ignore=shutil.ignore_patterns("README.md"))
-    devices = database.list_devices(limit=1000)
+    devices = database.list_devices(limit=10000)
     summary = database.summary()
     summary["reviewed_devices"] = sum(d["review_status"] == "reviewed" for d in devices)
     summary["build"] = {

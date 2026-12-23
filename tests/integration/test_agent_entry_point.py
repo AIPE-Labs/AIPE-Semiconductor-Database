@@ -34,7 +34,7 @@ def test_summary_states_classes_and_rights(db):
 
 
 def test_every_value_carries_unit_class_source_and_rights(db):
-    for item in db.list_devices(limit=1000):
+    for item in db.list_devices(limit=10000):
         device = db.get_device(item["device_id"])
         assert device["sources"]
         for entry in device["records"]:

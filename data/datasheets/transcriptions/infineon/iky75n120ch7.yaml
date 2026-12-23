@@ -1,0 +1,1015 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: Infineon
+part_number: IKY75N120CH7
+technology: IGBT
+integration: discrete
+package: PG-TO247-4-PLUS-NN5.1
+configuration: single switch (IGBT with antiparallel diode)
+datasheet:
+  url: https://www.infineon.com/assets/row/public/documents/24/49/infineon-iky75n120ch7-datasheet-en.pdf
+  revision: Revision 1.20
+  date: '2023-07-03'
+  pages: 17
+  sha256: 079881a89f415932e19a199d8d2129f98f03eabfe57533e6ad8a4c1ba3433e2d
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: rth_ja
+  symbol: Rth(j-a)
+  max: 40
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 1 Characteristic values
+  note: Row "Thermal resistance, junction-ambient"
+- quantity: rth_jc
+  symbol: Rth(j-c)
+  typ: 0.21
+  max: 0.27
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 1 Characteristic values
+  note: Row "IGBT thermal resistance, junction-case"
+- quantity: rth_jc_diode
+  symbol: Rth(j-c)
+  typ: 0.37
+  max: 0.48
+  unit: K/W
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 1 Characteristic values
+  note: Row "Diode thermal resistance, junction-case"
+- quantity: vces_max
+  symbol: VCE
+  max: 1200
+  unit: V
+  conditions: {}
+  conditions_printed: Tvj ≥ 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "Collector-emitter voltage"; the bound stays in conditions_printed
+- quantity: ic_max
+  symbol: IC
+  max: 83
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: limited by bondwire, Tc = 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "DC collector current, limited by Tvjmax"
+- quantity: ic_max
+  symbol: IC
+  max: 75
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: limited by bondwire, Tc = 100 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "DC collector current, limited by Tvjmax"
+- quantity: ic_pulse_max
+  symbol: ICpulse
+  max: 300
+  unit: A
+  conditions: {}
+  conditions_printed: tp limited by Tvjmax
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "Pulsed collector current, tp limited by Tvjmax"
+- quantity: vges_max
+  symbol: VGE
+  max: 20
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "Gate-emitter voltage"; printed as ±20
+- quantity: vges_max
+  symbol: VGE
+  max: 25
+  unit: V
+  conditions: {}
+  conditions_printed: tp ≤ 0.5 µs, D < 0.001
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: Row "Transient gate-emitter voltage"; printed as ±25
+  flags:
+  - transient_rating
+- quantity: pd_max
+  symbol: Ptot
+  max: 549
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tc = 25 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: IGBT section, row "Power dissipation"
+- quantity: pd_max
+  symbol: Ptot
+  max: 275
+  unit: W
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Tc = 100 °C
+  locator:
+    page: 3
+    table: Table 2 Maximum rated values
+  note: IGBT section, row "Power dissipation"
+- quantity: vce_sat
+  symbol: VCEsat
+  typ: 1.7
+  max: 2.15
+  unit: V
+  conditions:
+    collector_current:
+      value: 75
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IC = 75 A, VGE = 15 V, Tvj = 25 °C
+  locator:
+    page: 3
+    table: Table 3 Characteristic values
+- quantity: vce_sat
+  symbol: VCEsat
+  typ: 2
+  unit: V
+  conditions:
+    collector_current:
+      value: 75
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IC = 75 A, VGE = 15 V, Tvj = 175 °C
+  locator:
+    page: 3
+    table: Table 3 Characteristic values
+- quantity: vge_th
+  symbol: VGEth
+  min: 4.7
+  typ: 5.5
+  max: 6.2
+  unit: V
+  conditions:
+    collector_current:
+      value: 1.2
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IC = 1.2 mA, VCE = VGE; Note: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified.'
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  flags: &id001
+  - conditions_inherited_from_header
+- quantity: ices
+  symbol: ICES
+  max: 40
+  unit: µA
+  conditions:
+    collector_emitter_voltage:
+      value: 1200
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 1200 V, VGE = 0 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: ices
+  symbol: ICES
+  typ: 4600
+  unit: µA
+  conditions:
+    collector_emitter_voltage:
+      value: 1200
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VCE = 1200 V, VGE = 0 V, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  note: Printed in the Typ. column
+- quantity: iges
+  symbol: IGES
+  max: 100
+  unit: nA
+  conditions:
+    collector_emitter_voltage:
+      value: 0
+      unit: V
+    gate_voltage:
+      value: 20
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE = 0 V, VGE = 20 V; Note: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified.'
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  flags: *id001
+- quantity: cies
+  symbol: Cies
+  typ: 9.6
+  unit: nF
+  conditions:
+    collector_emitter_voltage:
+      value: 25
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE = 25 V, VGE = 0 V, f = 100 kHz; Note: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified.'
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  flags: *id001
+- quantity: coes
+  symbol: Coes
+  typ: 184
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 25
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE = 25 V, VGE = 0 V, f = 100 kHz; Note: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified.'
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  flags: *id001
+- quantity: cres
+  symbol: Cres
+  typ: 54
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 25
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE = 25 V, VGE = 0 V, f = 100 kHz; Note: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified.'
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  flags: *id001
+- quantity: qg_total
+  symbol: QG
+  typ: 550
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 960
+      unit: V
+    collector_current:
+      value: 75
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC = 960 V, IC = 75 A, VGE = 15 V; Note: Electrical Characteristic, at Tvj = 25°C, unless otherwise specified.'
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+  flags: *id001
+- quantity: td_on
+  symbol: td(on)
+  typ: 42
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    gate_resistance_off:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 75
+      unit: A
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 5.3 Ω, RG(off) = 5.3 Ω, Tvj = 25 °C, IC = 75 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: td_on
+  symbol: td(on)
+  typ: 40
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    gate_resistance_off:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    collector_current:
+      value: 75
+      unit: A
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 5.3 Ω, RG(off) = 5.3 Ω, Tvj = 175 °C, IC = 75 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: tr
+  symbol: tr
+  typ: 14
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    gate_resistance_off:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 75
+      unit: A
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 5.3 Ω, RG(off) = 5.3 Ω, Tvj = 25 °C, IC = 75 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: tr
+  symbol: tr
+  typ: 18
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    gate_resistance_off:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    collector_current:
+      value: 75
+      unit: A
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 5.3 Ω, RG(off) = 5.3 Ω, Tvj = 175 °C, IC = 75 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: td_off
+  symbol: td(off)
+  typ: 367
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    gate_resistance_off:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 75
+      unit: A
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 5.3 Ω, RG(off) = 5.3 Ω, Tvj = 25 °C, IC = 75 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: td_off
+  symbol: td(off)
+  typ: 446
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    gate_resistance_off:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    collector_current:
+      value: 75
+      unit: A
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 5.3 Ω, RG(off) = 5.3 Ω, Tvj = 175 °C, IC = 75 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: tf
+  symbol: tf
+  typ: 38
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    gate_resistance_off:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 75
+      unit: A
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 5.3 Ω, RG(off) = 5.3 Ω, Tvj = 25 °C, IC = 75 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: tf
+  symbol: tf
+  typ: 111
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    gate_resistance_off:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    collector_current:
+      value: 75
+      unit: A
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 5.3 Ω, RG(off) = 5.3 Ω, Tvj = 175 °C, IC = 75 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: eon
+  symbol: Eon
+  typ: 1.81
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    gate_resistance_off:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 75
+      unit: A
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 5.3 Ω, RG(off) = 5.3 Ω, Tvj = 25 °C, IC = 75 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: eon
+  symbol: Eon
+  typ: 3.1
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    gate_resistance_off:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    collector_current:
+      value: 75
+      unit: A
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 5.3 Ω, RG(off) = 5.3 Ω, Tvj = 175 °C, IC = 75 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: eoff
+  symbol: Eoff
+  typ: 2.02
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    gate_resistance_off:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    collector_current:
+      value: 75
+      unit: A
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 5.3 Ω, RG(off) = 5.3 Ω, Tvj = 25 °C, IC = 75 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: eoff
+  symbol: Eoff
+  typ: 4.15
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: 0
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    gate_resistance_off:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    collector_current:
+      value: 75
+      unit: A
+  conditions_printed: VCC = 600 V, VGE = 0/15 V, RG(on) = 5.3 Ω, RG(off) = 5.3 Ω, Tvj = 175 °C, IC = 75 A
+  locator:
+    page: 4
+    table: Table 3 (continued) Characteristic values
+- quantity: tj_min
+  symbol: Tvj
+  min: -40
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+  note: IGBT section, row "Operating junction temperature" (Min. column)
+- quantity: tj_max
+  symbol: Tvj
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 3 (continued) Characteristic values
+  note: IGBT section, row "Operating junction temperature" (Max. column)
+- quantity: if_max
+  symbol: IF
+  max: 78
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: limited by bondwire, Tc = 25 °C
+  locator:
+    page: 5
+    table: Table 4 Maximum rated values
+  note: Antiparallel diode; row "Diode forward current, limited by Tvjmax"
+- quantity: if_max
+  symbol: IF
+  max: 75
+  unit: A
+  conditions:
+    case_temperature:
+      value: 97
+      unit: °C
+  conditions_printed: limited by bondwire, Tc = 97 °C
+  locator:
+    page: 5
+    table: Table 4 Maximum rated values
+  note: Antiparallel diode; row "Diode forward current, limited by Tvjmax"
+- quantity: if_pulse_max
+  symbol: IFpulse
+  max: 300
+  unit: A
+  conditions: {}
+  conditions_printed: tp limited by Tvjmax
+  locator:
+    page: 5
+    table: Table 4 Maximum rated values
+  note: Antiparallel diode; row "Diode pulsed current, tp limited by Tvjmax"
+- quantity: pd_max_diode
+  symbol: Ptot
+  max: 312
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tc = 25 °C
+  locator:
+    page: 5
+    table: Table 4 Maximum rated values
+  note: Diode section, row "Power dissipation"
+- quantity: pd_max_diode
+  symbol: Ptot
+  max: 156
+  unit: W
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Tc = 100 °C
+  locator:
+    page: 5
+    table: Table 4 Maximum rated values
+  note: Diode section, row "Power dissipation"
+- quantity: vf_diode
+  symbol: VF
+  typ: 2.5
+  max: 3
+  unit: V
+  conditions:
+    forward_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IF = 75 A, Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+- quantity: vf_diode
+  symbol: VF
+  typ: 2.3
+  unit: V
+  conditions:
+    forward_current:
+      value: 75
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IF = 75 A, Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+- quantity: trr
+  symbol: trr
+  typ: 90
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    forward_current:
+      value: 75
+      unit: A
+  conditions_printed: VR = 600 V, RG(on) = 5.3 Ω, Tvj = 25 °C, IF = 75 A
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+- quantity: trr
+  symbol: trr
+  typ: 169
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    forward_current:
+      value: 75
+      unit: A
+  conditions_printed: VR = 600 V, RG(on) = 5.3 Ω, Tvj = 175 °C, IF = 75 A
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+- quantity: qrr
+  symbol: Qrr
+  typ: 2.55
+  unit: µC
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    forward_current:
+      value: 75
+      unit: A
+  conditions_printed: VR = 600 V, RG(on) = 5.3 Ω, Tvj = 25 °C, IF = 75 A
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+- quantity: qrr
+  symbol: Qrr
+  typ: 7.29
+  unit: µC
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    forward_current:
+      value: 75
+      unit: A
+  conditions_printed: VR = 600 V, RG(on) = 5.3 Ω, Tvj = 175 °C, IF = 75 A
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+- quantity: irrm
+  symbol: Irrm
+  typ: 84
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    forward_current:
+      value: 75
+      unit: A
+  conditions_printed: VR = 600 V, RG(on) = 5.3 Ω, Tvj = 25 °C, IF = 75 A
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+- quantity: irrm
+  symbol: Irrm
+  typ: 130
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    forward_current:
+      value: 75
+      unit: A
+  conditions_printed: VR = 600 V, RG(on) = 5.3 Ω, Tvj = 175 °C, IF = 75 A
+  locator:
+    page: 5
+    table: Table 5 Characteristic values
+- quantity: err
+  symbol: Erec
+  typ: 0.91
+  unit: mJ
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+    forward_current:
+      value: 75
+      unit: A
+  conditions_printed: VR = 600 V, RG(on) = 5.3 Ω, Tvj = 25 °C, IF = 75 A
+  locator:
+    page: 6
+    table: Table 5 (continued) Characteristic values
+- quantity: err
+  symbol: Erec
+  typ: 2.93
+  unit: mJ
+  conditions:
+    reverse_voltage:
+      value: 600
+      unit: V
+    gate_resistance_on:
+      value: 5.3
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+    forward_current:
+      value: 75
+      unit: A
+  conditions_printed: VR = 600 V, RG(on) = 5.3 Ω, Tvj = 175 °C, IF = 75 A
+  locator:
+    page: 6
+    table: Table 5 (continued) Characteristic values
+- quantity: tj_min
+  symbol: Tvj
+  min: -40
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 6
+    table: Table 5 (continued) Characteristic values
+  note: Diode section, row "Operating junction temperature" (Min. column)
+- quantity: tj_max
+  symbol: Tvj
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 6
+    table: Table 5 (continued) Characteristic values
+  note: Diode section, row "Operating junction temperature" (Max. column)
+absent: []
+notes:
+- IGBT co-packed with an antiparallel diode; the diode quantities come from the section "3 Diode".
+- 'Printed in tables but not transcribed because the format has no quantity key: internal emitter inductance LE (typ 13 nH), storage temperature Tstg (-55 ... 150 °C), soldering temperature Tsold (max 260 °C, wave soldering 1.6 mm from case for 10 s), turn-off safe operating area (300 A at VCC ≤ 800 V, VCE,peak < 1200 V, VGE = 0/15 V, RGoff ≥ 18 Ω, Tvj ≤ 175 °C), total switching energy Ets (typ 3.83 mJ at 25 °C, 7.25 mJ at 175 °C; not entered, no sum is formed either), diode peak rate of fall of reverse recovery current dirr/dt (typ -3200 A/µs at 25 °C, -2640 A/µs at 175 °C). Transconductance gfs (typ 192 S at IC = 75 A, VCE = 20 V) has no unit in the record format (rule 25).'
+- 'The note below Table 5 states for the dynamic tests: "Dynamic test circuit, parasitic inductance Lσ = 30 nH, Cσ = 18 pF"; it is not printed in the condition cells and therefore not structured on the switching and recovery entries.'
+- Where a characteristic row of Table 3 prints no temperature, the note below the table ("Electrical Characteristic, at Tvj = 25°C, unless otherwise specified.") is appended to conditions_printed and structured with the flag conditions_inherited_from_header.
+- The operating junction temperature is printed in the IGBT section and in the diode section; both are entered.
+- The features list on page 1 names VCE = 1200 V, IC = 75 A, Tvjmax = 175°C and VCEsat = 1.7 V at Tvj = 25°C; the nominal current has no row in the maximum ratings and is not entered as a rating.
+- The second diode forward current rating is printed at Tc = 97 °C (not 100 °C); entered as printed.

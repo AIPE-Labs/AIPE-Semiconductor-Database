@@ -1,0 +1,1407 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: onsemi
+part_number: FGHL40T65LQDT
+technology: IGBT
+integration: discrete
+package: TO-247-3L (CASE 340CX)
+configuration: single switch with antiparallel diode
+datasheet:
+  url: https://www.onsemi.com/download/data-sheet/pdf/fghl40t65lqdt-d.pdf
+  document_id: FGHL40T65LQDT/D
+  revision: Rev. 0
+  date: August, 2021
+  pages: 9
+  sha256: 0f668f26081cbf88714b94000af8aaf59d79121e3833ee74d7301b319a636d4c
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vces_max
+  symbol: VCES
+  max: 650
+  unit: V
+  conditions: {}
+  conditions_printed: Collector-to-Emitter Voltage
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS
+- quantity: vges_max
+  symbol: VGES
+  max: 20
+  unit: V
+  conditions: {}
+  conditions_printed: Gate-to-Emitter Voltage ±20
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS
+  note: Printed as ±20.
+- quantity: vges_max
+  symbol: VGES
+  max: 30
+  unit: V
+  conditions: {}
+  conditions_printed: Transient Gate-to-Emitter Voltage ±30
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS
+  flags:
+  - transient_rating
+  note: Printed as ±30; the row prints no pulse condition.
+- quantity: ic_max
+  symbol: IC
+  max: 60
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Collector Current (Note 1: Value limit by bond wire) @ TC = 25°C'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS
+- quantity: ic_max
+  symbol: IC
+  max: 40
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: 'Collector Current (Note 1: Value limit by bond wire) @ TC = 100°C'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS
+- quantity: pd_max
+  symbol: PD
+  max: 273
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Maximum Power Dissipation @ TC = 25°C
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS
+- quantity: pd_max
+  symbol: PD
+  max: 136
+  unit: W
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Maximum Power Dissipation @ TC = 100°C
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS
+- quantity: ic_pulse_max
+  symbol: ICM
+  max: 160
+  unit: A
+  conditions: {}
+  conditions_printed: 'Pulsed Collector Current (Note 3: Repetitive rating: pulse width limited by max. junction temperature)'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS
+- quantity: if_max
+  symbol: IF
+  max: 60
+  unit: A
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Diode Forward Current @ TC = 25°C
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS
+  note: Antiparallel diode.
+- quantity: if_max
+  symbol: IF
+  max: 40
+  unit: A
+  conditions:
+    case_temperature:
+      value: 100
+      unit: °C
+  conditions_printed: Diode Forward Current @ TC = 100°C
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS
+  note: Antiparallel diode.
+- quantity: if_pulse_max
+  symbol: IFM
+  max: 160
+  unit: A
+  conditions: {}
+  conditions_printed: Pulsed Diode Maximum Forward Current
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS
+  note: Antiparallel diode.
+- quantity: tj_max
+  symbol: TJ
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: 'Operating Junction and Storage Temperature Range, TJ, TSTG: −55 to +175'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS
+- quantity: tj_min
+  symbol: TJ
+  min: -55
+  unit: °C
+  conditions: {}
+  conditions_printed: 'Operating Junction and Storage Temperature Range, TJ, TSTG: −55 to +175'
+  locator:
+    page: 1
+    table: MAXIMUM RATINGS
+- quantity: rth_jc
+  symbol: RθJC
+  value: 0.55
+  unit: °C/W
+  conditions: {}
+  conditions_printed: Thermal resistance junction−to−case, for IGBT
+  locator:
+    page: 2
+    table: THERMAL CHARACTERISTICS
+  flags:
+  - single_value_column
+- quantity: rth_jc_diode
+  symbol: RθJC
+  value: 0.91
+  unit: °C/W
+  conditions: {}
+  conditions_printed: Thermal resistance junction−to−case, for Diode
+  locator:
+    page: 2
+    table: THERMAL CHARACTERISTICS
+  flags:
+  - single_value_column
+- quantity: rth_ja
+  symbol: RθJA
+  value: 40
+  unit: °C/W
+  conditions: {}
+  conditions_printed: Thermal resistance junction−to−ambient
+  locator:
+    page: 2
+    table: THERMAL CHARACTERISTICS
+  flags:
+  - single_value_column
+- quantity: vbr_ces
+  symbol: BVCES
+  min: 650
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    collector_current:
+      value: 1
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 0 V, IC = 1 mA; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: ices
+  symbol: ICES
+  max: 250
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    collector_emitter_voltage:
+      value: 650
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 0 V, VCE = 650 V; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: iges
+  symbol: IGES
+  max: 400
+  unit: nA
+  conditions:
+    gate_voltage:
+      value: 20
+      unit: V
+    collector_emitter_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 20 V, VCE = 0 V; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+  note: Printed as ±400.
+- quantity: vge_th
+  symbol: VGE(th)
+  min: 3.0
+  typ: 4.5
+  max: 6.0
+  unit: V
+  conditions:
+    collector_current:
+      value: 40
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = VCE, IC = 40 mA; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: vce_sat
+  symbol: VCE(sat)
+  typ: 1.15
+  max: 1.35
+  unit: V
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 15 V, IC = 40 A, TJ = 25°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: vce_sat
+  symbol: VCE(sat)
+  typ: 1.22
+  unit: V
+  conditions:
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VGE = 15 V, IC = 40 A, TJ = 175°C
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: cies
+  symbol: Cies
+  typ: 8263
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 30
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 30 V, VGE = 0 V, f = 1 MHz; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: coes
+  symbol: Coes
+  typ: 93
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 30
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 30 V, VGE = 0 V, f = 1 MHz; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: cres
+  symbol: Cres
+  typ: 41
+  unit: pF
+  conditions:
+    collector_emitter_voltage:
+      value: 30
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 30 V, VGE = 0 V, f = 1 MHz; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qg_total
+  symbol: Qg
+  typ: 414
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 400 V, IC = 40 A, VGE = 15 V; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgs
+  symbol: Qge
+  typ: 43
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 400 V, IC = 40 A, VGE = 15 V; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: qgd
+  symbol: Qgc
+  typ: 134
+  unit: nC
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCE = 400 V, IC = 40 A, VGE = 15 V; TJ = 25°C unless otherwise noted
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_on
+  symbol: td(on)
+  typ: 24
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 20
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VCC = 400 V, IC = 20 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: td_off
+  symbol: td(off)
+  typ: 336
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 20
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VCC = 400 V, IC = 20 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: tr
+  symbol: tr
+  typ: 12
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 20
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VCC = 400 V, IC = 20 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: tf
+  symbol: tf
+  typ: 128
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 20
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VCC = 400 V, IC = 20 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: eon
+  symbol: Eon
+  typ: 0.31
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 20
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VCC = 400 V, IC = 20 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.66
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 20
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VCC = 400 V, IC = 20 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: td_on
+  symbol: td(on)
+  typ: 28
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VCC = 400 V, IC = 40 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: td_off
+  symbol: td(off)
+  typ: 328
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VCC = 400 V, IC = 40 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: tr
+  symbol: tr
+  typ: 24
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VCC = 400 V, IC = 40 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: tf
+  symbol: tf
+  typ: 108
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VCC = 400 V, IC = 40 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: eon
+  symbol: Eon
+  typ: 0.75
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VCC = 400 V, IC = 40 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: eoff
+  symbol: Eoff
+  typ: 1.19
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VCC = 400 V, IC = 40 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 2
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: td_on
+  symbol: td(on)
+  typ: 24
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 20
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VCC = 400 V, IC = 20 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: td_off
+  symbol: td(off)
+  typ: 364
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 20
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VCC = 400 V, IC = 20 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: tr
+  symbol: tr
+  typ: 13
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 20
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VCC = 400 V, IC = 20 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: tf
+  symbol: tf
+  typ: 200
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 20
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VCC = 400 V, IC = 20 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: eon
+  symbol: Eon
+  typ: 0.62
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 20
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VCC = 400 V, IC = 20 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: eoff
+  symbol: Eoff
+  typ: 1.03
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 20
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VCC = 400 V, IC = 20 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: td_on
+  symbol: td(on)
+  typ: 28
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VCC = 400 V, IC = 40 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: td_off
+  symbol: td(off)
+  typ: 360
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VCC = 400 V, IC = 40 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: tr
+  symbol: tr
+  typ: 24
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VCC = 400 V, IC = 40 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: tf
+  symbol: tf
+  typ: 160
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VCC = 400 V, IC = 40 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: eon
+  symbol: Eon
+  typ: 1.16
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VCC = 400 V, IC = 40 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: eoff
+  symbol: Eoff
+  typ: 1.84
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 40
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VCC = 400 V, IC = 40 A, RG = 4.7 Ω, VGE = 15 V
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted)
+- quantity: vf_diode
+  symbol: VFM
+  typ: 1.7
+  max: 2.15
+  unit: V
+  conditions:
+    forward_current:
+      value: 40
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IF = 40 A, TJ = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: vf_diode
+  symbol: VFM
+  typ: 1.65
+  unit: V
+  conditions:
+    forward_current:
+      value: 40
+      unit: A
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IF = 40 A, TJ = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: err
+  symbol: Erec
+  typ: 55
+  unit: µJ
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 20
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VR = 400 V, IF = 20 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: trr
+  symbol: Trr
+  typ: 42
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 20
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VR = 400 V, IF = 20 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: qrr
+  symbol: Qrr
+  typ: 322
+  unit: nC
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 20
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VR = 400 V, IF = 20 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: irrm
+  symbol: Irr
+  typ: 16
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 20
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VR = 400 V, IF = 20 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: err
+  symbol: Erec
+  typ: 116
+  unit: µJ
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 40
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VR = 400 V, IF = 40 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: trr
+  symbol: Trr
+  typ: 84
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 40
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VR = 400 V, IF = 40 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: qrr
+  symbol: Qrr
+  typ: 648
+  unit: nC
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 40
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VR = 400 V, IF = 40 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: irrm
+  symbol: Irr
+  typ: 16
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 40
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TJ = 25°C, VR = 400 V, IF = 40 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: err
+  symbol: Erec
+  typ: 320
+  unit: µJ
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 20
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VR = 400 V, IF = 20 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: trr
+  symbol: Trr
+  typ: 98
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 20
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VR = 400 V, IF = 20 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: qrr
+  symbol: Qrr
+  typ: 1262
+  unit: nC
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 20
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VR = 400 V, IF = 20 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: irrm
+  symbol: Irr
+  typ: 26
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 20
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VR = 400 V, IF = 20 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: err
+  symbol: Erec
+  typ: 464
+  unit: µJ
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 40
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VR = 400 V, IF = 40 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: trr
+  symbol: Trr
+  typ: 126
+  unit: ns
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 40
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VR = 400 V, IF = 40 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: qrr
+  symbol: Qrr
+  typ: 1652
+  unit: nC
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 40
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VR = 400 V, IF = 40 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+- quantity: irrm
+  symbol: Irr
+  typ: 26
+  unit: A
+  conditions:
+    reverse_voltage:
+      value: 400
+      unit: V
+    forward_current:
+      value: 40
+      unit: A
+    di_dt:
+      value: 1000
+      unit: A/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: TJ = 175°C, VR = 400 V, IF = 40 A, diF/dt = 1000 A/µs
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS (TJ = 25°C unless otherwise noted), DIODE CHARACTERISTICS
+absent:
+- quantity: tsc
+  reason: not_stated_in_source
+- quantity: isc
+  reason: not_stated_in_source
+- quantity: rg_internal
+  reason: not_stated_in_source
+notes:
+- 'Printed in tables but without a quantity key, not transcribed: Pulsed Collector Current ILM = 160 A (Note 2: VCC = 400 V, VGE = 15 V, IC = 160 A, Inductive Load, 100% tested), TSTG (−55 to +175 °C), TL = 260 °C (1/8″ from case for 5 s), ΔBVCES/ΔTJ = 0.6 V/°C typ (VGE = 0 V, IC = 1 mA), Ets = 0.97 mJ and 1.94 mJ (TJ = 25°C), 1.64 mJ and 3.00 mJ (TJ = 175°C).'
+- The maximum ratings table has no header temperature; ICM and IFM are printed without a case temperature or pulse width.
+- The switching conditions print VGE = 15 V only; no off-state gate voltage is printed.
+- The page-1 heading prints '40 A, 650 V, VCE(Sat) = 1.15 V'; these quantities are entered from the proper tables.
+- Both junction-to-case rows carry the symbol RθJC; the row labels ('for IGBT', 'for Diode') decide.
+- µ and Ω are lost in the text layer (symbol font); every prefixed unit was confirmed on the rendered pages 1 to 3.

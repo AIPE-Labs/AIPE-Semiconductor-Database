@@ -1,0 +1,1718 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: Infineon
+part_number: FF6MR12W2M1H-B70
+technology: SiC_MOSFET
+integration: module
+package: EasyDUAL
+switch_count: 2
+datasheet:
+  url: https://www.infineon.com/assets/row/public/documents/24/49/infineon-ff6mr12w2m1h-b70-datasheet-en.pdf
+  document_id: IFX-ABE422-003
+  revision: Revision 1.00
+  date: '2025-03-14'
+  pages: 18
+  sha256: a8d39df324e8b3bfcb6c3766b0625295b0594e340c2933bd77f5add356deb809
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: sample_checked
+  checks:
+    - kind: independent_machine_reread
+      "on": "2026-12-23"
+      by: "automated second reader that saw the rendered datasheet pages, the field list and the transcription rules, not the transcription"
+      scope: "all table values of the quantities in the field list; datasheet drawn at random (seed 20261223, 20 % per maker and scope)"
+      values_compared: 79
+      differences: 0
+      outcome: "no difference"
+values:
+- quantity: v_isolation_rms
+  symbol: VISOL
+  value: 3.0
+  unit: kV
+  conditions:
+    test_duration:
+      value: 1
+      unit: min
+  conditions_printed: RMS, f = 50 Hz, t = 1 min
+  locator:
+    page: 3
+    table: Table 1 Insulation coordination
+  element: module
+  basis: per_module
+  flags:
+  - single_value_column
+  note: Row "Isolation test voltage"; single "Values" column, entered as a bare value (rule 32); the test frequency 50 Hz is in conditions_printed only
+- quantity: v_isolation_rms
+  symbol: VISOL(NTC)
+  value: 3.0
+  unit: kV
+  conditions:
+    test_duration:
+      value: 1
+      unit: min
+  conditions_printed: RMS, f = 50 Hz, t = 1 min
+  locator:
+    page: 3
+    table: Table 1 Insulation coordination
+  element: ntc
+  basis: not_stated
+  flags:
+  - single_value_column
+  note: Row "Isolation test voltage NTC"; single "Values" column, entered as a bare value (rule 32); the test frequency 50 Hz is in conditions_printed only
+- quantity: lstray
+  symbol: LsCE
+  typ: 8
+  unit: nH
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 2 Characteristic values
+  element: module
+  basis: per_module
+  note: Row "Stray inductance module"
+- quantity: r_lead
+  symbol: RCC'+EE'
+  typ: 1.4
+  unit: mΩ
+  conditions:
+    heatsink_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TH = 25 °C, per switch
+  locator:
+    page: 3
+    table: Table 2 Characteristic values
+  element: module
+  basis: per_switch
+  note: Row "Module lead resistance, terminals - chip"
+- quantity: vds_max
+  symbol: VDSS
+  max: 1200
+  unit: V
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tvj = 25 °C
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+- quantity: id_max
+  symbol: IDDC
+  max: 150
+  unit: A
+  conditions:
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_voltage_on:
+      value: 18
+      unit: V
+    heatsink_temperature:
+      value: 90
+      unit: °C
+  conditions_printed: Tvj = 175 °C, VGS = 18 V, TH = 90 °C
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  note: Row "Continuous DC drain current"
+- quantity: id_pulse_max
+  symbol: IDRM
+  max: 300
+  unit: A
+  conditions: {}
+  conditions_printed: verified by design, tp limited by Tvjmax
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  note: Row "Repetitive peak drain current"
+- quantity: vgs_max
+  symbol: VGS
+  max: 23
+  unit: V
+  conditions: {}
+  conditions_printed: D < 0.01
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  flags:
+  - transient_rating
+  note: Printed as "-10/23" in one Values cell, row "Gate-source voltage, max. transient voltage"; the duty-cycle bound D < 0.01 is in conditions_printed only
+- quantity: vgs_min
+  symbol: VGS
+  min: -10
+  unit: V
+  conditions: {}
+  conditions_printed: D < 0.01
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  flags:
+  - transient_rating
+  note: Printed as "-10/23" in one Values cell, row "Gate-source voltage, max. transient voltage"; the duty-cycle bound D < 0.01 is in conditions_printed only
+- quantity: vgs_max
+  symbol: VGS
+  max: 20
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  note: Printed as "-7/20" in one Values cell, row "Gate-source voltage, max. static voltage"
+- quantity: vgs_min
+  symbol: VGS
+  min: -7
+  unit: V
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 3
+    table: Table 3 Maximum rated values
+  element: transistor
+  basis: not_stated
+  note: Printed as "-7/20" in one Values cell, row "Gate-source voltage, max. static voltage"
+- quantity: vgs_on_recommended
+  symbol: VGS(on)
+  min: 15
+  max: 18
+  unit: V
+  conditions: {}
+  conditions_printed: 15...18
+  locator:
+    page: 3
+    table: Table 4 Recommended values
+  element: transistor
+  basis: not_stated
+  note: Printed as the range "15...18" in one Values cell; entered as min and max
+- quantity: vgs_off_recommended
+  symbol: VGS(off)
+  min: -5
+  max: 0
+  unit: V
+  conditions: {}
+  conditions_printed: -5...0
+  locator:
+    page: 4
+    table: Table 4 (continued) Recommended values
+  element: transistor
+  basis: not_stated
+  note: Printed as the range "-5...0" in one Values cell; entered as min and max
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 5.4
+  max: 8
+  unit: mΩ
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 150 A, VGS = 18 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 8.7
+  unit: mΩ
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 150 A, VGS = 18 V, Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 11.6
+  unit: mΩ
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 150 A, VGS = 18 V, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+- quantity: rds_on
+  symbol: RDS(on)
+  typ: 6.5
+  unit: mΩ
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 150 A, VGS = 15 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+- quantity: vgs_th
+  symbol: VGS(th)
+  min: 3.45
+  typ: 4.3
+  max: 5.15
+  unit: V
+  conditions:
+    drain_current:
+      value: 60
+      unit: mA
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 60 mA, VDS = VGS, Tvj = 25 °C, (tested after 1ms pulse at VGS = +20 V)
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: VDS = VGS and the pre-conditioning pulse are in conditions_printed only
+- quantity: qg_total
+  symbol: QG
+  typ: 0.446
+  unit: µC
+  conditions:
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDD = 800 V, VGS = -3/18 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+- quantity: rg_internal
+  symbol: RGint
+  typ: 1.4
+  unit: Ω
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+- quantity: ciss
+  symbol: CISS
+  typ: 13.2
+  unit: nF
+  conditions:
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    drain_source_voltage:
+      value: 800
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: f = 100 kHz, VDS = 800 V, VGS = 0 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+- quantity: coss
+  symbol: COSS
+  typ: 0.63
+  unit: nF
+  conditions:
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    drain_source_voltage:
+      value: 800
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: f = 100 kHz, VDS = 800 V, VGS = 0 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+- quantity: crss
+  symbol: Crss
+  typ: 0.042
+  unit: nF
+  conditions:
+    measurement_frequency:
+      value: 100
+      unit: kHz
+    drain_source_voltage:
+      value: 800
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: f = 100 kHz, VDS = 800 V, VGS = 0 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+- quantity: eoss
+  symbol: EOSS
+  typ: 258
+  unit: µJ
+  conditions:
+    drain_source_voltage:
+      value: 800
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS = 800 V, VGS = -3/18 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "COSS stored energy"; the printed "VGS = -3/18 V" is in conditions_printed only
+- quantity: idss
+  symbol: IDSS
+  typ: 0.09
+  max: 530
+  unit: µA
+  conditions:
+    drain_source_voltage:
+      value: 1200
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS = 1200 V, VGS = -3 V, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+- quantity: igss
+  symbol: IGSS
+  max: 400
+  unit: nA
+  conditions:
+    drain_source_voltage:
+      value: 0
+      unit: V
+    gate_voltage:
+      value: 20
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VDS = 0 V, Tvj = 25 °C, VGS = 20 V
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+- quantity: td_on
+  symbol: td on
+  typ: 31
+  unit: ns
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_resistance_on:
+      value: 2.7
+      unit: Ω
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 150 A, RGon = 2.7 Ω, VDD = 600 V, VGS = -3/18 V, tdead = 1000 ns, 0.1 VGS to 0.1 ID, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: The dead time and the measurement points are in conditions_printed only
+- quantity: td_on
+  symbol: td on
+  typ: 31
+  unit: ns
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_resistance_on:
+      value: 2.7
+      unit: Ω
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 150 A, RGon = 2.7 Ω, VDD = 600 V, VGS = -3/18 V, tdead = 1000 ns, 0.1 VGS to 0.1 ID, Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: The dead time and the measurement points are in conditions_printed only
+- quantity: td_on
+  symbol: td on
+  typ: 32
+  unit: ns
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_resistance_on:
+      value: 2.7
+      unit: Ω
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 150 A, RGon = 2.7 Ω, VDD = 600 V, VGS = -3/18 V, tdead = 1000 ns, 0.1 VGS to 0.1 ID, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: The dead time and the measurement points are in conditions_printed only
+- quantity: tr
+  symbol: tr
+  typ: 13
+  unit: ns
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_resistance_on:
+      value: 2.7
+      unit: Ω
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 150 A, RGon = 2.7 Ω, VDD = 600 V, VGS = -3/18 V, tdead = 1000 ns, 0.1 ID to 0.9 ID, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: The dead time and the measurement points are in conditions_printed only
+- quantity: tr
+  symbol: tr
+  typ: 13
+  unit: ns
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_resistance_on:
+      value: 2.7
+      unit: Ω
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 150 A, RGon = 2.7 Ω, VDD = 600 V, VGS = -3/18 V, tdead = 1000 ns, 0.1 ID to 0.9 ID, Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: The dead time and the measurement points are in conditions_printed only
+- quantity: tr
+  symbol: tr
+  typ: 14
+  unit: ns
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_resistance_on:
+      value: 2.7
+      unit: Ω
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 150 A, RGon = 2.7 Ω, VDD = 600 V, VGS = -3/18 V, tdead = 1000 ns, 0.1 ID to 0.9 ID, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: The dead time and the measurement points are in conditions_printed only
+- quantity: td_off
+  symbol: td off
+  typ: 35
+  unit: ns
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 150 A, RGoff = 0.51 Ω, VDD = 600 V, VGS = -3/18 V, 0.9 VGS to 0.9 ID, Tvj = 25 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: The dead time and the measurement points are in conditions_printed only
+- quantity: td_off
+  symbol: td off
+  typ: 38
+  unit: ns
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 150 A, RGoff = 0.51 Ω, VDD = 600 V, VGS = -3/18 V, 0.9 VGS to 0.9 ID, Tvj = 125 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: The dead time and the measurement points are in conditions_printed only
+- quantity: td_off
+  symbol: td off
+  typ: 41
+  unit: ns
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 150 A, RGoff = 0.51 Ω, VDD = 600 V, VGS = -3/18 V, 0.9 VGS to 0.9 ID, Tvj = 175 °C
+  locator:
+    page: 4
+    table: Table 5 Characteristic values
+  element: transistor
+  basis: not_stated
+  note: The dead time and the measurement points are in conditions_printed only
+- quantity: tf
+  symbol: tf
+  typ: 11
+  unit: ns
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 150 A, RGoff = 0.51 Ω, VDD = 600 V, VGS = -3/18 V, 0.9 ID to 0.1 ID, Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: The dead time and the measurement points are in conditions_printed only
+- quantity: tf
+  symbol: tf
+  typ: 12
+  unit: ns
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 150 A, RGoff = 0.51 Ω, VDD = 600 V, VGS = -3/18 V, 0.9 ID to 0.1 ID, Tvj = 125 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: The dead time and the measurement points are in conditions_printed only
+- quantity: tf
+  symbol: tf
+  typ: 16
+  unit: ns
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 150 A, RGoff = 0.51 Ω, VDD = 600 V, VGS = -3/18 V, 0.9 ID to 0.1 ID, Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: The dead time and the measurement points are in conditions_printed only
+- quantity: eon
+  symbol: Eon
+  typ: 2.12
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    stray_inductance:
+      value: 8
+      unit: nH
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance_on:
+      value: 2.7
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 150 A, VDD = 600 V, Lσ = 8 nH, VGS = -3/18 V, RGon = 2.7 Ω, di/dt = 13.5 kA/µs (Tvj = 175 °C), tdead = 1000 ns, Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "Turn-on energy loss per pulse"; the printed di/dt is stated for Tvj = 175 °C only and is not structured for this temperature; the dead time is in conditions_printed only
+- quantity: eon
+  symbol: Eon
+  typ: 2.35
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    stray_inductance:
+      value: 8
+      unit: nH
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance_on:
+      value: 2.7
+      unit: Ω
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 150 A, VDD = 600 V, Lσ = 8 nH, VGS = -3/18 V, RGon = 2.7 Ω, di/dt = 13.5 kA/µs (Tvj = 175 °C), tdead = 1000 ns, Tvj = 125 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "Turn-on energy loss per pulse"; the printed di/dt is stated for Tvj = 175 °C only and is not structured for this temperature; the dead time is in conditions_printed only
+- quantity: eon
+  symbol: Eon
+  typ: 2.67
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    stray_inductance:
+      value: 8
+      unit: nH
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance_on:
+      value: 2.7
+      unit: Ω
+    di_dt:
+      value: 13.5
+      unit: kA/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 150 A, VDD = 600 V, Lσ = 8 nH, VGS = -3/18 V, RGon = 2.7 Ω, di/dt = 13.5 kA/µs (Tvj = 175 °C), tdead = 1000 ns, Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "Turn-on energy loss per pulse"; the dead time is in conditions_printed only
+- quantity: eon
+  symbol: Eon,o
+  typ: 1.28
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    stray_inductance:
+      value: 8
+      unit: nH
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance_on:
+      value: 1.5
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 150 A, VDD = 600 V, Lσ = 8 nH, VGS = -3/18 V, RGon,o = 1.5 Ω, di/dt = 18.1 kA/µs (Tvj = 175 °C), tdead = 100 ns, Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "Turn-on energy loss per pulse, optimized (Eon,o), with the gate resistor RGon,o"; the printed di/dt is stated for Tvj = 175 °C only and is not structured for this temperature; the dead time is in conditions_printed only
+- quantity: eon
+  symbol: Eon,o
+  typ: 1.3
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    stray_inductance:
+      value: 8
+      unit: nH
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance_on:
+      value: 1.5
+      unit: Ω
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 150 A, VDD = 600 V, Lσ = 8 nH, VGS = -3/18 V, RGon,o = 1.5 Ω, di/dt = 18.1 kA/µs (Tvj = 175 °C), tdead = 100 ns, Tvj = 125 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "Turn-on energy loss per pulse, optimized (Eon,o), with the gate resistor RGon,o"; the printed di/dt is stated for Tvj = 175 °C only and is not structured for this temperature; the dead time is in conditions_printed only
+- quantity: eon
+  symbol: Eon,o
+  typ: 1.35
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    stray_inductance:
+      value: 8
+      unit: nH
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance_on:
+      value: 1.5
+      unit: Ω
+    di_dt:
+      value: 18.1
+      unit: kA/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 150 A, VDD = 600 V, Lσ = 8 nH, VGS = -3/18 V, RGon,o = 1.5 Ω, di/dt = 18.1 kA/µs (Tvj = 175 °C), tdead = 100 ns, Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "Turn-on energy loss per pulse, optimized (Eon,o), with the gate resistor RGon,o"; the dead time is in conditions_printed only
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.41
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    stray_inductance:
+      value: 8
+      unit: nH
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ID = 150 A, VDD = 600 V, Lσ = 8 nH, VGS = -3/18 V, RGoff = 0.51 Ω, dv/dt = 42.5 kV/µs (Tvj = 175 °C), Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "Turn-off energy loss per pulse"; the printed dv/dt is stated for Tvj = 175 °C only and is not structured for this temperature
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.434
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    stray_inductance:
+      value: 8
+      unit: nH
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ID = 150 A, VDD = 600 V, Lσ = 8 nH, VGS = -3/18 V, RGoff = 0.51 Ω, dv/dt = 42.5 kV/µs (Tvj = 175 °C), Tvj = 125 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "Turn-off energy loss per pulse"; the printed dv/dt is stated for Tvj = 175 °C only and is not structured for this temperature
+- quantity: eoff
+  symbol: Eoff
+  typ: 0.445
+  unit: mJ
+  conditions:
+    drain_current:
+      value: 150
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    stray_inductance:
+      value: 8
+      unit: nH
+    gate_voltage_off:
+      value: -3
+      unit: V
+    gate_voltage_on:
+      value: 18
+      unit: V
+    gate_resistance_off:
+      value: 0.51
+      unit: Ω
+    dv_dt:
+      value: 42.5
+      unit: kV/µs
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ID = 150 A, VDD = 600 V, Lσ = 8 nH, VGS = -3/18 V, RGoff = 0.51 Ω, dv/dt = 42.5 kV/µs (Tvj = 175 °C), Tvj = 175 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "Turn-off energy loss per pulse"
+- quantity: isc
+  symbol: ISC
+  typ: 1260
+  unit: A
+  conditions:
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    gate_resistance:
+      value: 10
+      unit: Ω
+    pulse_width:
+      value: 2
+      unit: µs
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VGS = -5/15 V, VDD = 800 V, VDSmax = VDSS-LsDS*di/dt, RG = 10 Ω, tP = 2 µs, Tvj = 25 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "SC data"; the pulse duration tP = 2 µs is printed as a test condition and is structured as pulse_width
+- quantity: isc
+  symbol: ISC
+  typ: 1230
+  unit: A
+  conditions:
+    gate_voltage_off:
+      value: -5
+      unit: V
+    gate_voltage_on:
+      value: 15
+      unit: V
+    dc_bus_voltage:
+      value: 800
+      unit: V
+    gate_resistance:
+      value: 10
+      unit: Ω
+    pulse_width:
+      value: 2
+      unit: µs
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: VGS = -5/15 V, VDD = 800 V, VDSmax = VDSS-LsDS*di/dt, RG = 10 Ω, tP = 2 µs, Tvj = 150 °C
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "SC data"; the pulse duration tP = 2 µs is printed as a test condition and is structured as pulse_width
+- quantity: rth_jhs
+  symbol: RthJH
+  typ: 0.252
+  unit: K/W
+  conditions: {}
+  conditions_printed: per MOSFET, λgrease = 1 W/(m·K)
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: per_switch
+  note: Row "Thermal resistance, junction to heat sink"; printed in the Typ. column
+- quantity: tj_min
+  symbol: Tvj op
+  min: -40
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "Temperature under switching conditions" (Tvj op) of the MOSFET table
+- quantity: tj_max
+  symbol: Tvj op
+  max: 175
+  unit: °C
+  conditions: {}
+  conditions_printed: ''
+  locator:
+    page: 5
+    table: Table 5 (continued) Characteristic values
+  element: transistor
+  basis: not_stated
+  note: Row "Temperature under switching conditions" (Tvj op) of the MOSFET table; the note below the table allows Tvj,op > 150°C at overload conditions only
+- quantity: if_max
+  symbol: ISD
+  max: 85
+  unit: A
+  conditions:
+    junction_temperature:
+      value: 175
+      unit: °C
+    gate_voltage:
+      value: -3
+      unit: V
+    heatsink_temperature:
+      value: 90
+      unit: °C
+  conditions_printed: Tvj = 175 °C, VGS = -3 V, TH = 90 °C
+  locator:
+    page: 5
+    table: Table 6 Maximum rated values
+  element: diode
+  basis: not_stated
+  note: Body diode; row "DC body diode forward current"
+- quantity: vsd
+  symbol: VSD
+  typ: 4.2
+  max: 5.35
+  unit: V
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ISD = 150 A, VGS = -3 V, Tvj = 25 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+- quantity: vsd
+  symbol: VSD
+  typ: 3.9
+  unit: V
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ISD = 150 A, VGS = -3 V, Tvj = 125 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+- quantity: vsd
+  symbol: VSD
+  typ: 3.8
+  unit: V
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ISD = 150 A, VGS = -3 V, Tvj = 175 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+- quantity: irrm
+  symbol: Irrm
+  typ: 106
+  unit: A
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    di_dt:
+      value: 13.5
+      unit: kA/µs
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ISD = 150 A, dis/dt = 13.5 kA/µs, VDD = 600 V, VGS = -3 V, tdead = 1000 ns, Tvj = 25 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: The dead time is in conditions_printed only
+- quantity: irrm
+  symbol: Irrm
+  typ: 155
+  unit: A
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    di_dt:
+      value: 13.5
+      unit: kA/µs
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ISD = 150 A, dis/dt = 13.5 kA/µs, VDD = 600 V, VGS = -3 V, tdead = 1000 ns, Tvj = 125 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: The dead time is in conditions_printed only
+- quantity: irrm
+  symbol: Irrm
+  typ: 175
+  unit: A
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    di_dt:
+      value: 13.5
+      unit: kA/µs
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ISD = 150 A, dis/dt = 13.5 kA/µs, VDD = 600 V, VGS = -3 V, tdead = 1000 ns, Tvj = 175 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: The dead time is in conditions_printed only
+- quantity: qrr
+  symbol: Qrr
+  typ: 1.36
+  unit: µC
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    di_dt:
+      value: 13.5
+      unit: kA/µs
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ISD = 150 A, dis/dt = 13.5 kA/µs, VDD = 600 V, VGS = -3 V, tdead = 1000 ns, Tvj = 25 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: The dead time is in conditions_printed only
+- quantity: qrr
+  symbol: Qrr
+  typ: 2.47
+  unit: µC
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    di_dt:
+      value: 13.5
+      unit: kA/µs
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ISD = 150 A, dis/dt = 13.5 kA/µs, VDD = 600 V, VGS = -3 V, tdead = 1000 ns, Tvj = 125 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: The dead time is in conditions_printed only
+- quantity: qrr
+  symbol: Qrr
+  typ: 3.2
+  unit: µC
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    di_dt:
+      value: 13.5
+      unit: kA/µs
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ISD = 150 A, dis/dt = 13.5 kA/µs, VDD = 600 V, VGS = -3 V, tdead = 1000 ns, Tvj = 175 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: The dead time is in conditions_printed only
+- quantity: err
+  symbol: Erec
+  typ: 0.521
+  unit: mJ
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ISD = 150 A, dis/dt = 13.5 kA/µs (Tvj = 175 °C), VDD = 600 V, VGS = -3 V, tdead = 1000 ns, Tvj = 25 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Row "Reverse recovery energy"; the printed dis/dt is stated for Tvj = 175 °C only and is not structured for this temperature; the dead time is in conditions_printed only
+- quantity: err
+  symbol: Erec
+  typ: 0.863
+  unit: mJ
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ISD = 150 A, dis/dt = 13.5 kA/µs (Tvj = 175 °C), VDD = 600 V, VGS = -3 V, tdead = 1000 ns, Tvj = 125 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Row "Reverse recovery energy"; the printed dis/dt is stated for Tvj = 175 °C only and is not structured for this temperature; the dead time is in conditions_printed only
+- quantity: err
+  symbol: Erec
+  typ: 1.16
+  unit: mJ
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    di_dt:
+      value: 13.5
+      unit: kA/µs
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ISD = 150 A, dis/dt = 13.5 kA/µs (Tvj = 175 °C), VDD = 600 V, VGS = -3 V, tdead = 1000 ns, Tvj = 175 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Row "Reverse recovery energy"; the dead time is in conditions_printed only
+- quantity: err
+  symbol: Erec,o
+  typ: 0.764
+  unit: mJ
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: ISD = 150 A, dis/dt = 18.1 kA/µs (Tvj = 175 °C), VDD = 600 V, VGS = -3 V, tdead = 100 ns, Tvj = 25 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Row "Reverse recovery energy, optimized"; the printed dis/dt is stated for Tvj = 175 °C only and is not structured for this temperature; the dead time is in conditions_printed only
+- quantity: err
+  symbol: Erec,o
+  typ: 0.816
+  unit: mJ
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: ISD = 150 A, dis/dt = 18.1 kA/µs (Tvj = 175 °C), VDD = 600 V, VGS = -3 V, tdead = 100 ns, Tvj = 125 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Row "Reverse recovery energy, optimized"; the printed dis/dt is stated for Tvj = 175 °C only and is not structured for this temperature; the dead time is in conditions_printed only
+- quantity: err
+  symbol: Erec,o
+  typ: 0.963
+  unit: mJ
+  conditions:
+    source_current:
+      value: 150
+      unit: A
+    di_dt:
+      value: 18.1
+      unit: kA/µs
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    gate_voltage:
+      value: -3
+      unit: V
+    junction_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: ISD = 150 A, dis/dt = 18.1 kA/µs (Tvj = 175 °C), VDD = 600 V, VGS = -3 V, tdead = 100 ns, Tvj = 175 °C
+  locator:
+    page: 6
+    table: Table 7 Characteristic values
+  element: diode
+  basis: not_stated
+  note: Row "Reverse recovery energy, optimized"; the dead time is in conditions_printed only
+- quantity: ntc_r25
+  symbol: R25
+  typ: 5
+  unit: kΩ
+  conditions: {}
+  conditions_printed: TNTC = 25 °C
+  locator:
+    page: 6
+    table: Table 8 Characteristic values
+  element: ntc
+  basis: not_stated
+  note: Row "Rated resistance"; unit kΩ confirmed on the rendered page
+- quantity: ntc_b
+  symbol: B25/50
+  typ: 3375
+  unit: K
+  conditions: {}
+  conditions_printed: R2 = R25 exp[B25/50(1/T2-1/(298,15 K))]
+  locator:
+    page: 6
+    table: Table 8 Characteristic values
+  element: ntc
+  basis: not_stated
+- quantity: ntc_b
+  symbol: B25/80
+  typ: 3411
+  unit: K
+  conditions: {}
+  conditions_printed: R2 = R25 exp[B25/80(1/T2-1/(298,15 K))]
+  locator:
+    page: 6
+    table: Table 8 Characteristic values
+  element: ntc
+  basis: not_stated
+- quantity: ntc_b
+  symbol: B25/100
+  typ: 3433
+  unit: K
+  conditions: {}
+  conditions_printed: R2 = R25 exp[B25/100(1/T2-1/(298,15 K))]
+  locator:
+    page: 6
+    table: Table 8 Characteristic values
+  element: ntc
+  basis: not_stated
+absent:
+- quantity: pd_max
+  reason: not_stated_in_source
+  note: No power dissipation rating of the MOSFET in the document
+- quantity: qgs
+  reason: not_stated_in_source
+  note: Only the total gate charge QG is printed
+- quantity: qgd
+  reason: not_stated_in_source
+  note: Only the total gate charge QG is printed
+- quantity: vbr_dss
+  reason: not_stated_in_source
+  note: No breakdown-voltage row; VDSS is the rating
+- quantity: if_pulse_max
+  reason: not_stated_in_source
+  note: No pulsed body-diode current rating
+- quantity: eas
+  reason: not_stated_in_source
+  note: No avalanche rating
+- quantity: trr
+  reason: not_stated_in_source
+  note: The body-diode table prints Irrm, Qrr and Erec, no recovery time
+- quantity: rth_jc
+  reason: not_stated_in_source
+  note: Only junction to heat sink (RthJH) is printed; entered as rth_jhs
+notes:
+- 'Sections transcribed: "Package", "MOSFET", "Body diode (MOSFET)", "NTC-Thermistor".'
+- 'The datasheet prints no word for the circuit (title: EasyDUAL module with CoolSiC™ Trench MOSFET and PressFIT / NTC); topology is therefore left out. switch_count 2 counts the MOSFET symbols with their own gate terminals (T1, T2, gate terminals G1 and G2) in the circuit diagram on page 14.'
+- basis is not_stated wherever the datasheet does not print what a value refers to; it is per_switch where the datasheet prints "per MOSFET" or "per switch".
+- Table 3 Maximum rated values has no row "Implemented drain current"; IDN = 150 A / IDRM = 300 A is printed in the feature list of page 1 only (IDRM also in Table 3) and IDN is not entered.
+- The current and voltage slopes of the switching-energy rows are printed for Tvj = 175 °C only and are structured on the 175 °C entries only.
+- 'Short circuit: the row "SC data" prints the current ISC (typ) with tP = 2 µs as a test condition; no withstand time is printed as a value, so tsc is not entered. The condition "VDSmax = VDSS-LsDS*di/dt" stays in conditions_printed.'
+- The isolation test voltage of the NTC (VISOL(NTC)) is entered as a second v_isolation_rms with element ntc.
+- 'Printed in tables but without a quantity key, not entered: storage temperature Tstg (-40 / 125 °C), mounting force per clamp (40 / 80 N), weight (39 g), CTI (> 200), RTI (140 °C), internal isolation (AlN), NTC deviation of R100 (-5 / 5 %, TNTC = 100 °C, R100 = 493 Ω), NTC power dissipation P25 (max 20 mW).'
+- 'Printed as a note below Table 2 and not entered: "The current under continuous operation is limited to 25 A rms per connector pin."'
+- The part number is printed in the datasheet as "FF6MR12W2M1H_B70".
+- The datasheet is marked "Final datasheet".

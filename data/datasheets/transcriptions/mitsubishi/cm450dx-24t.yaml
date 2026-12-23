@@ -1,0 +1,928 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: Mitsubishi Electric
+part_number: CM450DX-24T
+also_covers:
+- CM450DXP-24T
+technology: IGBT
+integration: module
+package: 'insulated type, flat base type, copper base plate (nickel-plating); DX: tin-plating pin terminals, DXP: tin-plating pressfit terminals'
+topology: dual switch (half-bridge)
+switch_count: 2
+datasheet:
+  url: https://www.mitsubishielectric.com/semiconductors/powerdevices/datasheets/igbt/t_series/cm450dx-24t_e.pdf
+  date: January 2025
+  pages: 14
+  sha256: 4279cbb2b0c2fe05277ff12ffa3ad864efa3e529ed9b88633cabd48f4eaf981d
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vces_max
+  symbol: VCES
+  max: 1200
+  unit: V
+  conditions_printed: 'G-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+- quantity: vges_max
+  symbol: VGES
+  max: 20
+  unit: V
+  conditions_printed: 'C-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  note: printed as ± 20
+- quantity: ic_max
+  symbol: IC
+  max: 450
+  unit: A
+  conditions:
+    case_temperature:
+      value: 118
+      unit: °C
+  conditions_printed: 'DC, TC=118 °C (Note2, 4); header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+- quantity: ic_pulse_max
+  symbol: ICRM
+  max: 900
+  unit: A
+  conditions_printed: 'Pulse, Repetitive (Note3); header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+- quantity: pd_max
+  symbol: Ptot
+  max: 2500
+  unit: W
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'TC=25 °C (Note2, 4); header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+- quantity: if_max
+  symbol: IE
+  max: 450
+  unit: A
+  conditions_printed: 'DC (Note2); header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: diode
+  basis: not_stated
+  note: emitter current of the anti-parallel free-wheeling diode (Note1)
+- quantity: if_pulse_max
+  symbol: IERM
+  max: 900
+  unit: A
+  conditions_printed: 'Pulse, Repetitive (Note3); header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: diode
+  basis: not_stated
+  note: emitter current of the anti-parallel free-wheeling diode (Note1)
+- quantity: v_isolation_rms
+  symbol: Visol
+  value: 2500
+  unit: V
+  conditions:
+    test_duration:
+      value: 1
+      unit: min
+  conditions_printed: 'Terminals to base plate, RMS, f=60 Hz, AC 1 min; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified), MODULE
+  element: module
+  basis: per_module
+  flags:
+  - single_value_column
+  note: printed in the single Rating column of the maximum-ratings table; entered as a bare value (rule 32)
+- quantity: tj_max
+  symbol: Tvjmax
+  max: 175
+  unit: °C
+  conditions_printed: 'Instantaneous event (overload) (Note9); header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified), MODULE
+  element: module
+  basis: not_stated
+- quantity: tj_min
+  symbol: Tvjop
+  min: -40
+  unit: °C
+  conditions_printed: 'Continuous operation (under switching) (Note9); printed -40 ~ +150; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: MAXIMUM RATINGS (Tvj=25 °C, unless otherwise specified), MODULE
+  element: module
+  basis: not_stated
+  note: lower end of the operating junction temperature range Tvjop; its upper end (+150 °C) is not the Tvjmax rating
+- quantity: ices
+  symbol: ICES
+  max: 1.0
+  unit: mA
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE=VCES, G-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: iges
+  symbol: IGES
+  max: 0.5
+  unit: µA
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VGE=VGES, C-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: vge_th
+  symbol: VGE(th)
+  min: 5.4
+  typ: 6.0
+  max: 6.6
+  unit: V
+  conditions:
+    collector_current:
+      value: 45.0
+      unit: mA
+    collector_emitter_voltage:
+      value: 10
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'IC=45 mA, VCE=10 V; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: vce_sat
+  symbol: VCEsat (Terminal)
+  typ: 1.65
+  max: 2.05
+  unit: V
+  conditions:
+    collector_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IC=450 A, VGE=15 V, Refer to the figure of test circuit (Note5), Tvj=25 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - at_terminal
+- quantity: vce_sat
+  symbol: VCEsat (Terminal)
+  typ: 1.85
+  unit: V
+  conditions:
+    collector_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IC=450 A, VGE=15 V, Refer to the figure of test circuit (Note5), Tvj=125 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - at_terminal
+- quantity: vce_sat
+  symbol: VCEsat (Terminal)
+  typ: 1.9
+  unit: V
+  conditions:
+    collector_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: IC=450 A, VGE=15 V, Refer to the figure of test circuit (Note5), Tvj=150 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - at_terminal
+- quantity: vce_sat
+  symbol: VCEsat (Chip)
+  typ: 1.5
+  max: 1.75
+  unit: V
+  conditions:
+    collector_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IC=450 A, VGE=15 V, (Note5), Tvj=25 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - at_chip
+- quantity: vce_sat
+  symbol: VCEsat (Chip)
+  typ: 1.7
+  unit: V
+  conditions:
+    collector_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IC=450 A, VGE=15 V, (Note5), Tvj=125 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - at_chip
+- quantity: vce_sat
+  symbol: VCEsat (Chip)
+  typ: 1.75
+  unit: V
+  conditions:
+    collector_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: IC=450 A, VGE=15 V, (Note5), Tvj=150 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - at_chip
+- quantity: cies
+  symbol: Cies
+  max: 109.1
+  unit: nF
+  conditions:
+    collector_emitter_voltage:
+      value: 10
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE=10 V, G-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: coes
+  symbol: Coes
+  max: 3.1
+  unit: nF
+  conditions:
+    collector_emitter_voltage:
+      value: 10
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE=10 V, G-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: cres
+  symbol: Cres
+  max: 1.4
+  unit: nF
+  conditions:
+    collector_emitter_voltage:
+      value: 10
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCE=10 V, G-E short-circuited; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: qg_total
+  symbol: QG
+  typ: 3.4
+  unit: µC
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=450 A, VGE=15 V; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_on
+  symbol: td(on)
+  max: 600
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 1.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=450 A, VGE=±15 V, RG=1.3 Ω, Inductive load; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: tr
+  symbol: tr
+  max: 200
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 1.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=450 A, VGE=±15 V, RG=1.3 Ω, Inductive load; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: td_off
+  symbol: td(off)
+  max: 800
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 1.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=450 A, VGE=±15 V, RG=1.3 Ω, Inductive load; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: tf
+  symbol: tf
+  max: 400
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 1.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IC=450 A, VGE=±15 V, RG=1.3 Ω, Inductive load; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: vf_diode
+  symbol: VEC (Terminal)
+  typ: 1.7
+  max: 2.25
+  unit: V
+  conditions:
+    forward_current:
+      value: 450
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IE=450 A, G-E short-circuited, Refer to the figure of test circuit (Note5), Tvj=25 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: diode
+  basis: not_stated
+  flags:
+  - at_terminal
+  note: emitter-collector voltage of the free-wheeling diode (Note1)
+- quantity: vf_diode
+  symbol: VEC (Terminal)
+  typ: 1.85
+  unit: V
+  conditions:
+    forward_current:
+      value: 450
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IE=450 A, G-E short-circuited, Refer to the figure of test circuit (Note5), Tvj=125 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: diode
+  basis: not_stated
+  flags:
+  - at_terminal
+  note: emitter-collector voltage of the free-wheeling diode (Note1)
+- quantity: vf_diode
+  symbol: VEC (Terminal)
+  typ: 1.9
+  unit: V
+  conditions:
+    forward_current:
+      value: 450
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: IE=450 A, G-E short-circuited, Refer to the figure of test circuit (Note5), Tvj=150 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: diode
+  basis: not_stated
+  flags:
+  - at_terminal
+  note: emitter-collector voltage of the free-wheeling diode (Note1)
+- quantity: vf_diode
+  symbol: VEC (Chip)
+  typ: 1.5
+  max: 1.85
+  unit: V
+  conditions:
+    forward_current:
+      value: 450
+      unit: A
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IE=450 A, G-E short-circuited, (Note5), Tvj=25 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: diode
+  basis: not_stated
+  flags:
+  - at_chip
+  note: emitter-collector voltage of the free-wheeling diode (Note1)
+- quantity: vf_diode
+  symbol: VEC (Chip)
+  typ: 1.5
+  unit: V
+  conditions:
+    forward_current:
+      value: 450
+      unit: A
+    junction_temperature:
+      value: 125
+      unit: °C
+  conditions_printed: IE=450 A, G-E short-circuited, (Note5), Tvj=125 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: diode
+  basis: not_stated
+  flags:
+  - at_chip
+  note: emitter-collector voltage of the free-wheeling diode (Note1)
+- quantity: vf_diode
+  symbol: VEC (Chip)
+  typ: 1.5
+  unit: V
+  conditions:
+    forward_current:
+      value: 450
+      unit: A
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: IE=450 A, G-E short-circuited, (Note5), Tvj=150 °C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: diode
+  basis: not_stated
+  flags:
+  - at_chip
+  note: emitter-collector voltage of the free-wheeling diode (Note1)
+- quantity: trr
+  symbol: trr
+  max: 400
+  unit: ns
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 1.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IE=450 A, VGE=±15 V, RG=1.3 Ω, Inductive load; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: diode
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: qrr
+  symbol: Qrr
+  typ: 35.1
+  unit: µC
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 1.3
+      unit: Ω
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'VCC=600 V, IE=450 A, VGE=±15 V, RG=1.3 Ω, Inductive load; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: diode
+  basis: not_stated
+  flags:
+  - conditions_inherited_from_header
+- quantity: eon
+  symbol: Eon
+  typ: 43.1
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 1.3
+      unit: Ω
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: VCC=600 V, IC=IE=450 A, VGE=±15 V, RG=1.3 Ω, Tvj=150 °C, Inductive load
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  note: turn-on switching energy per pulse
+- quantity: eoff
+  symbol: Eoff
+  typ: 45
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    collector_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 1.3
+      unit: Ω
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: VCC=600 V, IC=IE=450 A, VGE=±15 V, RG=1.3 Ω, Tvj=150 °C, Inductive load
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: not_stated
+  note: turn-off switching energy per pulse
+- quantity: err
+  symbol: Err
+  typ: 32.4
+  unit: mJ
+  conditions:
+    dc_bus_voltage:
+      value: 600
+      unit: V
+    forward_current:
+      value: 450
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    gate_voltage_off:
+      value: -15
+      unit: V
+    gate_resistance:
+      value: 1.3
+      unit: Ω
+    junction_temperature:
+      value: 150
+      unit: °C
+  conditions_printed: VCC=600 V, IC=IE=450 A, VGE=±15 V, RG=1.3 Ω, Tvj=150 °C, Inductive load
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: diode
+  basis: not_stated
+  note: reverse recovery energy per pulse
+- quantity: r_lead
+  symbol: RCC'+EE'
+  typ: 0.75
+  unit: mΩ
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: Main terminals-chip, per switch, TC=25 °C (Note4)
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: module
+  basis: per_switch
+- quantity: rg_internal
+  symbol: rg
+  typ: 0.67
+  unit: Ω
+  conditions:
+    junction_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: 'Per switch; header: Tvj=25 °C, unless otherwise specified'
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS (Tvj=25 °C, unless otherwise specified), INVERTER PART IGBT/FWD
+  element: transistor
+  basis: per_switch
+  flags:
+  - conditions_inherited_from_header
+- quantity: ntc_r25
+  symbol: R25
+  min: 4.85
+  typ: 5.0
+  max: 5.15
+  unit: kΩ
+  conditions:
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: TC=25 °C (Note4)
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS (cont.; Tvj=25 °C, unless otherwise specified), NTC THERMISTOR PART
+  element: ntc
+  basis: per_module
+- quantity: ntc_b
+  symbol: B(25/50)
+  typ: 3375
+  unit: K
+  conditions_printed: Approximate by equation (Note6)
+  locator:
+    page: 5
+    table: ELECTRICAL CHARACTERISTICS (cont.; Tvj=25 °C, unless otherwise specified), NTC THERMISTOR PART
+  element: ntc
+  basis: per_module
+  note: 'Note6: B(25/50) = ln(R25/R50)/(1/T25 - 1/T50), T25 = 298.15 K, T50 = 323.15 K'
+- quantity: rth_jc
+  symbol: Rth(j-c)Q
+  max: 60
+  unit: K/kW
+  conditions_printed: Junction to case, per Inverter IGBT (Note4)
+  locator:
+    page: 5
+    table: THERMAL RESISTANCE CHARACTERISTICS
+  element: transistor
+  basis: per_switch
+- quantity: rth_jc_diode
+  symbol: Rth(j-c)D
+  max: 87
+  unit: K/kW
+  conditions_printed: Junction to case, per Inverter FWD (Note4)
+  locator:
+    page: 5
+    table: THERMAL RESISTANCE CHARACTERISTICS
+  element: diode
+  basis: per_device
+  note: per FWD
+- quantity: rth_ch
+  symbol: Rth(c-s)
+  typ: 11.5
+  unit: K/kW
+  conditions_printed: Case to heat sink, per 1 module, Thermal grease applied (Note4, 7, 9)
+  locator:
+    page: 5
+    table: THERMAL RESISTANCE CHARACTERISTICS
+  element: module
+  basis: per_module
+  note: 'contact thermal resistance; Note7: Reference value. Thermally conductive grease of thermal conductivity λ=0.9 W/(m·K) and thickness D(C-S)=50 μm.'
+- quantity: vgs_on_recommended
+  symbol: VGEon
+  min: 13.5
+  typ: 15.0
+  max: 16.5
+  unit: V
+  conditions_printed: Gate (-emitter drive) voltage; Applied across G1-E1s/G2-E2s terminals
+  locator:
+    page: 6
+    table: RECOMMENDED OPERATING CONDITIONS
+  element: transistor
+  basis: not_stated
+absent:
+- quantity: irrm
+  reason: stated_only_as_figure
+  note: page 11, FREE WHEELING DIODE REVERSE RECOVERY CHARACTERISTICS (TYPICAL), curve Irr
+- quantity: lstray
+  reason: not_stated_in_source
+  note: no stray inductance is printed; the tables give only the internal lead resistance RCC'+EE'
+notes:
+- 'The datasheet title is "CM450DX-24T/CM450DXP-24T": one document for the solder-pin (DX) and the pressfit (DXP) variant. No electrical or thermal value in the tables is printed separately for the two; only the creepage distance terminal to base plate differs (DX 16.4 mm, DXP 16.8 mm), which has no key.'
+- The files cm450dx-24t.yaml and cm450dxp-24t.yaml transcribe the same document (same SHA-256); the manufacturer serves it under both file names.
+- Diode quantities are printed with the symbols IE / VEC (emitter current, emitter-collector voltage of the free-wheeling diode, Note1); IE is entered as forward_current.
+- The maximum-ratings and electrical-characteristics tables do not say per switch; basis is not_stated there except on the rows that print 'per switch'.
+- 'Printed in tables without a quantity key, not entered: TCmax 125 °C (Note4, 9), Tvjop -40 ~ +150 °C (only its lower end is entered, as tj_min), Tstg -40 ~ +125 °C, NTC deviation of resistance ΔR/R -7.3 / +7.8 % (R100=493 Ω, TC=100 °C) and NTC power dissipation P25 max 10 mW, recommended VCC (typ 600 V, max 850 V, applied across C1-E2 terminals), recommended external RG (min 1.3 Ω, max 10 Ω, per switch), mechanical characteristics.'
+- Page 1 prints "Collector current IC 450A", "Collector-emitter voltage VCES 1200V" and "Maximum junction temperature Tvjmax 175 °C" as headline figures; the same values are entered from the maximum-ratings table.
+- Short-circuit safe operating area is printed only as a figure (page 12); no short-circuit time or current in the tables.
+- 'Option printed on page 1: PC-TIM (Phase Change Thermal Interface Material) pre-apply; VCEsat selection for parallel connection.'
+- The document carries no document number or revision; only the publication date is printed.

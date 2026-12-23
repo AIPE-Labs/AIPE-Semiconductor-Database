@@ -1,5 +1,49 @@
 # Changelog
 
+## 3.6.0 — Datasheet tier, batch 2: SiC modules and IGBT (2026-12-23)
+
+No change to the domain schema (3.0.0), to any canonical or candidate record, or to the DAB results. The 501
+datasheet records of 3.5.x keep their ids and values.
+
+**What the datasheet tier is and is not.** 998 records of 8 manufacturers: 483 discrete SiC MOSFETs, 186 SiC
+MOSFET modules, 198 discrete IGBTs, 121 IGBT modules and 10 others. They are machine transcriptions of the tables
+of the manufacturers' datasheets: 859 are `machine_transcribed` (one automated reading, nobody compared it with the
+datasheet) and 139 are `sample_checked` (an independent automated second reading found no difference); **no record
+has been reviewed by a person**. Curves printed as figures are not digitised. The rights in the values are not
+established: where a manufacturer's published terms were read, they restrict reuse of its site content and no
+consent was obtained (`source_terms_restrict_reuse_no_consent`). The 497 new records are published under that same
+label by the repository owner's decision at the merge of this release; `data/rights.json` is unchanged.
+
+- **Batch 2.** Eleven part lists from the makers' own sites (2 016 names of Infineon, onsemi, ROHM, Wolfspeed and
+  Mitsubishi Electric). SiC MOSFET modules: every listed part that is not an automotive variant. IGBT discretes
+  and modules: a part chosen by a written rule (voltage class, topology, newest generation first, random draw with
+  seed 20261223 where the budget ended); the rule and the reason of every part left out are in the list files and
+  counted in `docs/datasheet-coverage.md`. 562 names selected, printed in 493 datasheets, all retrieved; 12 names
+  without a retrievable datasheet are identity-only records.
+- **Transcription format 0.3** (0.2 files stay valid): `topology` as printed, `switch_count`, `also_covers` (one
+  record per datasheet, with every part name it covers), and per value the `element` (transistor, diode, brake
+  transistor, NTC, module ...) and the `basis` it is printed on (per switch, per arm, per leg, per module, per
+  device, not stated). New quantities `ic_nom`, `isc`, `vds_on`; units kΩ, V rms, °C/kW. Records carry the flags
+  `element:`, `value_basis:`, `topology:`, `switch_count:`.
+- **Nothing is converted.** No code converts a module value between bases, and no evaluation or screening code
+  reads the datasheet tier; a test holds both. A value whose basis is `not_stated` must not be compared per switch.
+- **Second reading.** 110 datasheets (the 11 of the module pilot and 20 % per maker and scope, seed 20261223):
+  6 952 values compared, 129 present in one reading only or filed differently, none a different number from the
+  same cell. 59 datasheets without a difference are `sample_checked`; the differences of the others are listed in
+  `data/datasheets/second-reading-2026-12-23.json` and were not resolved.
+- **Part number against rating** (`scripts/check_part_number_encoding.py`): the voltage class agrees for 481 of 481
+  names that encode one; the current for 174 of 292. The differences are reported in `docs/datasheet-tier.md`; no
+  transcription was changed to fit a name.
+- **Manufacturer register.** Mitsubishi Electric is read and its terms are quoted; notes say why Vishay's IGBTs
+  and Semikron Danfoss are not collected and that ROHM's module list is incomplete.
+- `aipe.yaml` declares `data_rights` (AIPE-Registry v0.4.0): the model tables by the owner's determination, the
+  datasheet tier and the candidates as their sources' terms were read or not. CI validates the manifest with the
+  Registry validator of v0.4.0.
+- The description of `sample_checked` now says what is done: a second automated reading found no difference; a
+  datasheet with a difference stays `machine_transcribed` and its differences are listed, not resolved.
+- Not held: I²t and transconductance (no place in the record format; named in notes). 165 of the 307 module
+  datasheets print no topology word in their tables and carry none.
+
 ## 3.5.1 — Manifest in line with 3.5.0 (2026-12-19)
 
 No change to code behaviour, to the domain schema or to any record; the data asset holds the same 501 datasheet

@@ -239,7 +239,7 @@ def test_without_the_records_the_index_answers_and_says_where_the_values_are(tmp
     db = Database(data)
     tier = db.summary()["collections"]["datasheet"]
     assert tier["records_installed"] is False and "AIPE_DEVICES_DATA" in tier["note"]
-    listed = db.list_devices(collection="datasheet", limit=1000)
+    listed = db.list_devices(collection="datasheet", limit=10000)
     assert len(listed) == tier["devices"] > 0
     assert all(d["records_installed"] is False for d in listed)
     assert {s for d in listed for s in d["rights_status"]} <= {
@@ -269,7 +269,7 @@ def test_rights_status_tells_terms_read_from_terms_not_read():
             for s in db.get_device(d["device_id"])["sources"]
             if s["kind"] == "manufacturer"
         }
-        for d in db.list_devices(collection="candidate", limit=1000)
+        for d in db.list_devices(collection="candidate", limit=10000)
     }
     assert statuses["Infineon"] == {"source_terms_restrict_reuse_no_consent"}
     assert statuses["Microchip"] == {"not_established"}  # its terms could not be read
@@ -360,3 +360,100 @@ def test_readme_and_manifest_counts_agree_with_the_data():
         r"Datasheet tier \((\d+) records on [\d-]+.*?\((\d+) records sample_checked\)", manifest
     )
     assert stated and (int(stated.group(1)), int(stated.group(2))) == (tier, checked)
+
+
+MODULE = {
+    "schema": "aipe-datasheet-transcription/0.3",
+    "manufacturer": "Synthetic",
+    "part_number": "SYN-M1",
+    "also_covers": ["SYN-M1T"],
+    "technology": "IGBT",
+    "integration": "module",
+    "topology": "half-bridge",
+    "switch_count": 2,
+    "datasheet": {"url": "https://example.com/syn-m1.pdf", "retrieved_on": "2026-12-23"},
+    "transcribed_on": "2026-12-23",
+    "method": "unit test",
+    "values": [
+        {
+            "quantity": "rth_jc",
+            "max": 0.06,
+            "unit": "K/W",
+            "element": "transistor",
+            "basis": "not_stated",
+            "locator": {"page": 3, "table": "Thermal"},
+        },
+        {
+            "quantity": "rth_jc_diode",
+            "max": 87,
+            "unit": "K/kW",
+            "element": "diode",
+            "basis": "per_switch",
+            "locator": {"page": 3, "table": "Thermal"},
+        },
+        {
+            "quantity": "ntc_r25",
+            "typ": 5,
+            "unit": "kΩ",
+            "element": "ntc",
+            "basis": "per_module",
+            "locator": {"page": 4, "table": "NTC"},
+        },
+    ],
+}
+
+
+def module(**changes):
+    data = copy.deepcopy(MODULE)
+    data.update(changes)
+    expected = expected_quantities(Technology.IGBT, "module")
+    present = {v["quantity"] for v in data["values"]}
+    data["absent"] = [
+        {"quantity": q, "reason": "not_stated_in_source"} for q in expected if q not in present
+    ]
+    return DatasheetTranscription.model_validate(data)
+
+
+def test_module_values_keep_element_and_basis_exactly_as_printed():
+    record = build_record(module())
+    by_name = {r.name: r for r in record.device.package.parasitics}
+    # A value whose basis the datasheet does not state is stored as printed: not divided,
+    # not multiplied, and marked so that nothing can take it for a per-switch value.
+    assert by_name["rth_jc"].quantity.value == 0.06
+    assert "value_basis:not_stated" in by_name["rth_jc"].quality.flags
+    assert "element:transistor" in by_name["rth_jc"].quality.flags
+    assert by_name["rth_jc_diode"].quantity.value == pytest.approx(0.087)
+    assert by_name["ntc_r25"].quantity.value == pytest.approx(5000.0)
+    assert "topology:half-bridge" in record.device.quality.flags
+    assert record.device.identity.aliases == ("SYN-M1T",)
+    assert record.dossier.also_covers == ("SYN-M1T",)
+    with pytest.raises(ValueError):
+        bad = copy.deepcopy(MODULE["values"])
+        bad[0]["basis"] = "per_chip"
+        module(values=bad)
+
+
+def test_no_evaluation_code_reads_the_datasheet_tier_or_its_basis():
+    """Screening and loss evaluation do not read the tier; a basis is never converted."""
+    package = ROOT / "src/aipe_devices"
+    evaluation = [
+        *(package / "services/loss").rglob("*.py"),
+        *(package / "services/selection").rglob("*.py"),
+        *(package / "services/interpolation").rglob("*.py"),
+        *(package / "services/thermal").rglob("*.py"),
+        package / "services/measurement_requests.py",
+        package / "cli_dab.py",
+    ]
+    assert evaluation
+    for path in evaluation:
+        text = path.read_text(encoding="utf-8")
+        assert "datasheet.tier" not in text and "datasheets/" not in text, path.name
+        assert "value_basis" not in text and "per_switch" not in text, path.name
+    tier = (package / "importers/datasheet/tier.py").read_text(encoding="utf-8")
+    assert "switch_count *" not in tier and "/ t.switch_count" not in tier
+
+
+def test_zero_point_two_files_stay_valid():
+    old = copy.deepcopy(BASE)
+    assert old["schema"].endswith("/0.2")
+    assert build_record(DatasheetTranscription.model_validate(old)).device.device_id

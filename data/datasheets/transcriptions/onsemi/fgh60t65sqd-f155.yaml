@@ -1,0 +1,755 @@
+schema: aipe-datasheet-transcription/0.3
+manufacturer: onsemi
+part_number: FGH60T65SQD-F155
+technology: IGBT
+integration: discrete
+package: TO-247-3LD
+configuration: single switch with antiparallel diode
+datasheet:
+  url: https://www.onsemi.com/download/data-sheet/pdf/fgh60t65sqd-f155-d.pdf
+  document_id: FGH60T65SQD−F155/D
+  revision: Rev. 4
+  date: September, 2024
+  pages: 10
+  sha256: a4759bdec597c09d0e276adf1c14159d0737b87bf445a500ca2a76686bc55c32
+  retrieved_on: '2026-12-23'
+transcribed_on: '2026-12-23'
+method: automated reading of the text layer (pdftotext -layout); units confirmed on the rendered pages
+review:
+  status: machine_transcribed
+values:
+- quantity: vces_max
+  symbol: VCES
+  max: 650
+  unit: V
+  conditions_printed: Collector to Emitter Voltage
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+- quantity: vges_max
+  symbol: VGES
+  max: 20
+  unit: V
+  conditions_printed: Gate to Emitter Voltage ±20 V
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  note: Printed as ±20.
+- quantity: vges_max
+  symbol: VGES
+  max: 30
+  unit: V
+  conditions_printed: Transient Gate to Emitter Voltage ±30 V
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  flags:
+  - transient_rating
+  note: Printed as ±30; no pulse condition is printed.
+- quantity: ic_max
+  symbol: IC
+  max: 120
+  unit: A
+  conditions_printed: Collector Current @ TC < 25°C
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  note: The case temperature is printed as a bound (TC < ...) and is therefore not structured (rule 20).
+- quantity: ic_max
+  symbol: IC
+  max: 60
+  unit: A
+  conditions_printed: Collector Current @ TC < 100°C
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  note: The case temperature is printed as a bound (TC < ...) and is therefore not structured (rule 20).
+- quantity: ic_pulse_max
+  symbol: ILM
+  max: 240
+  unit: A
+  conditions_printed: Pulsed Collector Current @ TC < 25°C; (Note 1) VCC = 400 V, VGE = 15 V, IC = 240 A, RG = 21 Ω, Inductive Load.
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  note: 'Row ILM (Note 1): clamped inductive load current with the test condition of Note 1. The case temperature is printed as a bound (TC < ...) and is therefore not structured (rule 20).'
+- quantity: ic_pulse_max
+  symbol: ICM
+  max: 240
+  unit: A
+  conditions_printed: 'Pulsed Collector Current; (Note 2) Repetitive rating: Pulse width limited by max. junction temperature.'
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+- quantity: if_max
+  symbol: IF
+  max: 60
+  unit: A
+  conditions_printed: Diode Forward Current @ TC < 25°C
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  note: Antiparallel diode. The case temperature is printed as a bound (TC < ...) and is therefore not structured (rule 20).
+- quantity: if_max
+  symbol: IF
+  max: 30
+  unit: A
+  conditions_printed: Diode Forward Current @ TC < 100°C
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  note: Antiparallel diode. The case temperature is printed as a bound (TC < ...) and is therefore not structured (rule 20).
+- quantity: if_pulse_max
+  symbol: IFM
+  max: 240
+  unit: A
+  conditions_printed: 'Repetitive Forward Surge Current; (Note 2) Repetitive rating: Pulse width limited by max. junction temperature.'
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  note: Antiparallel diode.
+- quantity: pd_max
+  symbol: PD
+  max: 333
+  unit: W
+  conditions_printed: Maximum Power Dissipation @ TC < 25°C
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  note: The case temperature is printed as a bound (TC < ...) and is therefore not structured (rule 20).
+- quantity: pd_max
+  symbol: PD
+  max: 167
+  unit: W
+  conditions_printed: Maximum Power Dissipation @ TC < 100°C
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+  note: The case temperature is printed as a bound (TC < ...) and is therefore not structured (rule 20).
+- quantity: tj_max
+  symbol: TJ
+  max: 175
+  unit: °C
+  conditions_printed: Operating Junction Temperature Range −55 to +175
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+- quantity: tj_min
+  symbol: TJ
+  min: -55
+  unit: °C
+  conditions_printed: Operating Junction Temperature Range −55 to +175
+  locator:
+    page: 2
+    table: ABSOLUTE MAXIMUM RATINGS
+- quantity: rth_jc
+  symbol: RθJC (IGBT)
+  max: 0.45
+  unit: °C/W
+  conditions_printed: Thermal Resistance, Junction to Case, Max.
+  locator:
+    page: 2
+    table: THERMAL CHARACTERISTICS
+- quantity: rth_jc_diode
+  symbol: RθJC (Diode)
+  max: 1.25
+  unit: °C/W
+  conditions_printed: Thermal Resistance, Junction to Case, Max.
+  locator:
+    page: 2
+    table: THERMAL CHARACTERISTICS
+- quantity: rth_ja
+  symbol: RθJA
+  max: 40
+  unit: °C/W
+  conditions_printed: Thermal Resistance, Junction to Ambient, Max.
+  locator:
+    page: 2
+    table: THERMAL CHARACTERISTICS
+- quantity: vbr_ces
+  symbol: BVCES
+  min: 650
+  unit: V
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    collector_current:
+      value: 1
+      unit: mA
+    case_temperature: &id001
+      value: 25
+      unit: °C
+  conditions_printed: VGE = 0 V, IC = 1 mA; TC = 25°C unless otherwise noted
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+  flags: &id002
+  - conditions_inherited_from_header
+- quantity: ices
+  symbol: ICES
+  max: 250
+  unit: µA
+  conditions:
+    gate_voltage:
+      value: 0
+      unit: V
+    case_temperature: *id001
+  conditions_printed: VCE = VCES, VGE = 0 V; TC = 25°C unless otherwise noted
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+  flags: *id002
+  note: VCE = VCES is printed as a symbol, not as a number.
+- quantity: iges
+  symbol: IGES
+  max: 400
+  unit: nA
+  conditions:
+    collector_emitter_voltage:
+      value: 0
+      unit: V
+    case_temperature: *id001
+  conditions_printed: VGE = VGES, VCE = 0 V; TC = 25°C unless otherwise noted
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+  flags: *id002
+  note: Printed as ±400; VGE = VGES is printed as a symbol.
+- quantity: vge_th
+  symbol: VGE(th)
+  min: 2.6
+  typ: 4.5
+  max: 6.4
+  unit: V
+  conditions:
+    collector_current:
+      value: 60
+      unit: mA
+    case_temperature: *id001
+  conditions_printed: IC = 60 mA, VCE = VGE; TC = 25°C unless otherwise noted
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+  flags: *id002
+- quantity: vce_sat
+  symbol: VCE(sat)
+  typ: 1.6
+  max: 2.1
+  unit: V
+  conditions:
+    collector_current:
+      value: 60
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    case_temperature: *id001
+  conditions_printed: IC = 60 A, VGE = 15 V; TC = 25°C unless otherwise noted
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+  flags: *id002
+- quantity: vce_sat
+  symbol: VCE(sat)
+  typ: 1.92
+  unit: V
+  conditions:
+    collector_current:
+      value: 60
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    case_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IC = 60 A, VGE = 15 V, TC = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: cies
+  symbol: Cies
+  typ: 3813
+  unit: pF
+  conditions: &id003
+    collector_emitter_voltage:
+      value: 30
+      unit: V
+    gate_voltage:
+      value: 0
+      unit: V
+    measurement_frequency:
+      value: 1
+      unit: MHz
+    case_temperature: *id001
+  conditions_printed: VCE = 30 V, VGE = 0 V, f = 1MHz; TC = 25°C unless otherwise noted
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+  flags: *id002
+- quantity: coes
+  symbol: Coes
+  typ: 90
+  unit: pF
+  conditions: *id003
+  conditions_printed: VCE = 30 V, VGE = 0 V, f = 1MHz; TC = 25°C unless otherwise noted
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+  flags: *id002
+- quantity: cres
+  symbol: Cres
+  typ: 13
+  unit: pF
+  conditions: *id003
+  conditions_printed: VCE = 30 V, VGE = 0 V, f = 1MHz; TC = 25°C unless otherwise noted
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+  flags: *id002
+- quantity: td_on
+  symbol: td(on)
+  typ: 20.8
+  unit: ns
+  conditions: &id004
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 15
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    gate_voltage_on:
+      value: 15
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCC = 400 V, IC = 15 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: tr
+  symbol: tr
+  typ: 8
+  unit: ns
+  conditions: *id004
+  conditions_printed: VCC = 400 V, IC = 15 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: td_off
+  symbol: td(off)
+  typ: 102
+  unit: ns
+  conditions: *id004
+  conditions_printed: VCC = 400 V, IC = 15 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: tf
+  symbol: tf
+  typ: 11.2
+  unit: ns
+  conditions: *id004
+  conditions_printed: VCC = 400 V, IC = 15 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: eon
+  symbol: Eon
+  typ: 227
+  unit: µJ
+  conditions: *id004
+  conditions_printed: VCC = 400 V, IC = 15 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: eoff
+  symbol: Eoff
+  typ: 100
+  unit: µJ
+  conditions: *id004
+  conditions_printed: VCC = 400 V, IC = 15 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: td_on
+  symbol: td(on)
+  typ: 21.6
+  unit: ns
+  conditions: &id005
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    gate_voltage_on:
+      value: 15
+      unit: V
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: VCC = 400 V, IC = 30 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: tr
+  symbol: tr
+  typ: 14.4
+  unit: ns
+  conditions: *id005
+  conditions_printed: VCC = 400 V, IC = 30 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: td_off
+  symbol: td(off)
+  typ: 97.6
+  unit: ns
+  conditions: *id005
+  conditions_printed: VCC = 400 V, IC = 30 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: tf
+  symbol: tf
+  typ: 4.8
+  unit: ns
+  conditions: *id005
+  conditions_printed: VCC = 400 V, IC = 30 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: eon
+  symbol: Eon
+  typ: 585
+  unit: µJ
+  conditions: *id005
+  conditions_printed: VCC = 400 V, IC = 30 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: eoff
+  symbol: Eoff
+  typ: 167
+  unit: µJ
+  conditions: *id005
+  conditions_printed: VCC = 400 V, IC = 30 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 25°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: td_on
+  symbol: Td(on)
+  typ: 19.2
+  unit: ns
+  conditions: &id006
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 15
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    gate_voltage_on:
+      value: 15
+      unit: V
+    case_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VCC = 400 V, IC = 15 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: tr
+  symbol: Tr
+  typ: 9.6
+  unit: ns
+  conditions: *id006
+  conditions_printed: VCC = 400 V, IC = 15 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: td_off
+  symbol: Td(off)
+  typ: 115
+  unit: ns
+  conditions: *id006
+  conditions_printed: VCC = 400 V, IC = 15 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: tf
+  symbol: Tf
+  typ: 11.2
+  unit: ns
+  conditions: *id006
+  conditions_printed: VCC = 400 V, IC = 15 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: eon
+  symbol: Eon
+  typ: 448
+  unit: µJ
+  conditions: *id006
+  conditions_printed: VCC = 400 V, IC = 15 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: eoff
+  symbol: Eoff
+  typ: 199
+  unit: µJ
+  conditions: *id006
+  conditions_printed: VCC = 400 V, IC = 15 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 175°C
+  locator:
+    page: 3
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: td_on
+  symbol: Td(on)
+  typ: 20.8
+  unit: ns
+  conditions: &id007
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 30
+      unit: A
+    gate_resistance:
+      value: 4.7
+      unit: Ω
+    gate_voltage_on:
+      value: 15
+      unit: V
+    case_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: VCC = 400 V, IC = 30 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 175°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: tr
+  symbol: Tr
+  typ: 16
+  unit: ns
+  conditions: *id007
+  conditions_printed: VCC = 400 V, IC = 30 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 175°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: td_off
+  symbol: Td(off)
+  typ: 106
+  unit: ns
+  conditions: *id007
+  conditions_printed: VCC = 400 V, IC = 30 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 175°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: tf
+  symbol: Tf
+  typ: 8.8
+  unit: ns
+  conditions: *id007
+  conditions_printed: VCC = 400 V, IC = 30 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 175°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: eon
+  symbol: Eon
+  typ: 942
+  unit: µJ
+  conditions: *id007
+  conditions_printed: VCC = 400 V, IC = 30 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 175°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: eoff
+  symbol: Eoff
+  typ: 386
+  unit: µJ
+  conditions: *id007
+  conditions_printed: VCC = 400 V, IC = 30 A, RG = 4.7 Ω, VGE = 15 V, Inductive Load, TC = 175°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+- quantity: qg_total
+  symbol: Qg
+  typ: 79
+  unit: nC
+  conditions: &id008
+    dc_bus_voltage:
+      value: 400
+      unit: V
+    collector_current:
+      value: 60
+      unit: A
+    gate_voltage_on:
+      value: 15
+      unit: V
+    case_temperature: *id001
+  conditions_printed: VCE = 400 V, IC = 60 A, VGE = 15 V; TC = 25°C unless otherwise noted
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+  flags: *id002
+- quantity: qgs
+  symbol: Qge
+  typ: 22
+  unit: nC
+  conditions: *id008
+  conditions_printed: VCE = 400 V, IC = 60 A, VGE = 15 V; TC = 25°C unless otherwise noted
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+  flags: *id002
+- quantity: qgd
+  symbol: Qgc
+  typ: 27
+  unit: nC
+  conditions: *id008
+  conditions_printed: VCE = 400 V, IC = 60 A, VGE = 15 V; TC = 25°C unless otherwise noted
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE IGBT (TC = 25°C unless otherwise noted)
+  flags: *id002
+- quantity: vf_diode
+  symbol: VFM
+  typ: 2.3
+  max: 2.7
+  unit: V
+  conditions:
+    forward_current:
+      value: 30
+      unit: A
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IF = 30 A, TC = 25°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE DIODE (TC = 25°C unless otherwise noted)
+- quantity: vf_diode
+  symbol: VFM
+  typ: 1.9
+  unit: V
+  conditions:
+    forward_current:
+      value: 30
+      unit: A
+    case_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IF = 30 A, TC = 175°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE DIODE (TC = 25°C unless otherwise noted)
+- quantity: err
+  symbol: Erec
+  typ: 50
+  unit: µJ
+  conditions:
+    forward_current:
+      value: 30
+      unit: A
+    di_dt:
+      value: 200
+      unit: A/µs
+    case_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IF = 30 A, dIF/dt = 200 A/µs, TC = 175°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE DIODE (TC = 25°C unless otherwise noted)
+- quantity: trr
+  symbol: Trr
+  typ: 34.6
+  unit: ns
+  conditions:
+    forward_current:
+      value: 30
+      unit: A
+    di_dt:
+      value: 200
+      unit: A/µs
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IF = 30 A, dIF/dt = 200 A/µs, TC = 25°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE DIODE (TC = 25°C unless otherwise noted)
+- quantity: trr
+  symbol: Trr
+  typ: 197
+  unit: ns
+  conditions:
+    forward_current:
+      value: 30
+      unit: A
+    di_dt:
+      value: 200
+      unit: A/µs
+    case_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IF = 30 A, dIF/dt = 200 A/µs, TC = 175°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE DIODE (TC = 25°C unless otherwise noted)
+- quantity: qrr
+  symbol: Qrr
+  typ: 58.6
+  unit: nC
+  conditions:
+    forward_current:
+      value: 30
+      unit: A
+    di_dt:
+      value: 200
+      unit: A/µs
+    case_temperature:
+      value: 25
+      unit: °C
+  conditions_printed: IF = 30 A, dIF/dt = 200 A/µs, TC = 25°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE DIODE (TC = 25°C unless otherwise noted)
+- quantity: qrr
+  symbol: Qrr
+  typ: 810
+  unit: nC
+  conditions:
+    forward_current:
+      value: 30
+      unit: A
+    di_dt:
+      value: 200
+      unit: A/µs
+    case_temperature:
+      value: 175
+      unit: °C
+  conditions_printed: IF = 30 A, dIF/dt = 200 A/µs, TC = 175°C
+  locator:
+    page: 4
+    table: ELECTRICAL CHARACTERISTICS OF THE DIODE (TC = 25°C unless otherwise noted)
+absent:
+- quantity: irrm
+  reason: stated_only_as_figure
+  note: Figure 18. Reverse Recovery Current
+notes:
+- 'Not entered (no quantity key): temperature coefficient of breakdown voltage ΔBVCES/ΔTJ 0.6 V/°C typ (IC = 1 mA, reference to 25°C); total switching loss Ets (printed for each switching condition set); storage temperature −55 to +175 °C; maximum lead temperature for soldering 300 °C.'
+- No internal gate resistance and no short-circuit withstand time are printed in a table.
+- The maximum-ratings table prints the case temperatures as bounds (@ TC < 25°C, @ TC < 100°C).
