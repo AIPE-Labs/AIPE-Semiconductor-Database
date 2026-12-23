@@ -10,8 +10,9 @@ profile expects is either present or listed as absent with one reason from a clo
 The record's ``quality.review_status`` says who checked what:
 
 ``machine_transcribed``  one automated reading of the datasheet; nobody compared it.
-``sample_checked``       an independent second reading re-read this datasheet and every
-                         difference was resolved against the document. Not a person.
+``sample_checked``       an independent second reading re-read this datasheet and found no
+                         difference left open (a datasheet with one stays
+                         machine_transcribed). Not a person.
 ``reviewed``             a named person compared the transcription with the datasheet.
 
 A datasheet record is never merged with a canonical model record of the same part; it
@@ -74,7 +75,10 @@ REVIEW_STATUSES = {
     "machine_transcribed": "One automated reading of the datasheet. Nobody has compared it "
     "with the document.",
     "sample_checked": "An independent automated second reading re-read this datasheet and "
-    "every difference was resolved against the document. No person has checked it.",
+    "found no difference left open; the check recorded in the transcription says what was "
+    "compared and what, if anything, was entered afterwards. A datasheet with an open "
+    "difference stays machine_transcribed and its differences are listed, not resolved. "
+    "No person has checked it.",
     "reviewed": "A named person compared the transcription with the datasheet; the review "
     "says what was checked.",
 }

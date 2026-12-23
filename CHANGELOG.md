@@ -39,6 +39,8 @@ label by the repository owner's decision at the merge of this release; `data/rig
 - `aipe.yaml` declares `data_rights` (AIPE-Registry v0.4.0): the model tables by the owner's determination, the
   datasheet tier and the candidates as their sources' terms were read or not. CI validates the manifest with the
   Registry validator of v0.4.0.
+- The description of `sample_checked` now says what is done: a second automated reading found no difference; a
+  datasheet with a difference stays `machine_transcribed` and its differences are listed, not resolved.
 - Not held: I²t and transconductance (no place in the record format; named in notes). 165 of the 307 module
   datasheets print no topology word in their tables and carry none.
 

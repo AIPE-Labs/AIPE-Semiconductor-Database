@@ -16,7 +16,8 @@ What a reader must know:
 
 - **Who checked it.** `quality.review_status` of a record is `machine_transcribed` (one
   automated reading, nobody compared it with the datasheet), `sample_checked` (an independent
-  automated second reading, differences resolved against the document; no person) or
+  automated second reading found no difference; a datasheet with a difference stays
+  `machine_transcribed` and its differences are listed, not resolved; no person) or
   `reviewed` (a named person). The importer refuses `reviewed` without a named person.
 - **Missing values stay missing.** Every quantity the technology expects is present or
   listed absent with one reason: `not_stated_in_source`, `stated_only_as_figure`,
